@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function Page() {
   const containerRef = useRef<HTMLDivElement>(null);
