@@ -1220,7 +1220,77 @@
 
   </script>
 
-</div></main><aside class="fixed bottom-6 left-0 right-0 z-40 px-gutter-mobile lg:px-margin pointer-events-none"><div class="max-w-4xl mx-auto bg-surface-container-high/90 backdrop-blur-2xl rounded-full p-2 pl-4 pr-3 flex items-center justify-between gap-space-md shadow-[0_12px_36px_rgba(0,0,0,0.6)] pointer-events-auto"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-2 px-space-md py-space-xs rounded-full bg-secondary-container hover:bg-secondary text-on-secondary hover:text-on-secondary transition-all shadow-[0_4px_12px_rgba(138,34,25,0.4)]" data-path="emergency-sos" href="/emergency-sos.html"><span class="material-symbols-outlined text-[16px]">warning</span><span class="font-label-sm text-label-sm tracking-wider uppercase">SOS Mode</span></a><div class="hidden sm:flex items-center gap-2 pl-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Launch Readiness</span><span class="font-label-md text-label-md text-tertiary font-bold">87%</span><div class="w-16 h-1.5 bg-surface-container-lowest rounded-full overflow-hidden"><div class="h-full bg-tertiary rounded-full w-[87%]"></div></div></div></div><div class="flex items-center gap-space-xs flex-1 max-w-sm justify-end"><div class="relative w-full max-w-xs"><input class="w-full bg-surface-container-lowest/80 text-on-surface placeholder:text-outline text-body-sm font-body-sm rounded-full py-1.5 pl-3 pr-8 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Smart Assign command (/task @lead)..." type="text"/><button class="absolute right-1.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div></div></aside><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto px-gutter-mobile lg:px-margin flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE © 2025 Creative Project Command Center</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span><span class="hover:text-on-surface transition-colors cursor-pointer">Telemetry</span><span class="hover:text-on-surface transition-colors cursor-pointer">Studio Node v2.4</span></div></div></footer></body></html>...........
+</div></main><aside class="fixed bottom-6 left-0 right-0 z-40 px-gutter-mobile lg:px-margin pointer-events-none"><div class="max-w-4xl mx-auto bg-surface-container-high/90 backdrop-blur-2xl rounded-full p-2 pl-4 pr-3 flex items-center justify-between gap-space-md shadow-[0_12px_36px_rgba(0,0,0,0.6)] pointer-events-auto"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-2 px-space-md py-space-xs rounded-full bg-secondary-container hover:bg-secondary text-on-secondary hover:text-on-secondary transition-all shadow-[0_4px_12px_rgba(138,34,25,0.4)]" data-path="emergency-sos" href="/emergency-sos.html"><span class="material-symbols-outlined text-[16px]">warning</span><span class="font-label-sm text-label-sm tracking-wider uppercase">SOS Mode</span></a><div class="hidden sm:flex items-center gap-2 pl-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Launch Readiness</span><span class="font-label-md text-label-md text-tertiary font-bold">87%</span><div class="w-16 h-1.5 bg-surface-container-lowest rounded-full overflow-hidden"><div class="h-full bg-tertiary rounded-full w-[87%]"></div></div></div></div><div class="flex items-center gap-space-xs flex-1 max-w-sm justify-end"><div class="relative w-full max-w-xs"><input class="w-full bg-surface-container-lowest/80 text-on-surface placeholder:text-outline text-body-sm font-body-sm rounded-full py-1.5 pl-3 pr-8 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Smart Assign command (/task @lead)..." type="text"/><button class="absolute right-1.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></div></div></aside><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto px-gutter-mobile lg:px-margin flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE © 2025 Creative Project Command Center</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span><span class="hover:text-on-surface transition-colors cursor-pointer">Telemetry</span><span class="hover:text-on-surface transition-colors cursor-pointer">Studio Node v2.4</span></div></div></footer>
+<!-- Theme Toggle Script & Styles -->
+<style>
+  /* Light mode is achieved by inverting the dark mode colors and hue-rotating to preserve the original color tone */
+  html.light {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  /* Re-invert media so images and videos look normal */
+  html.light img, html.light video {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  /* Theme toggle button styles */
+  .theme-toggle-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface-container-highest, #373340);
+    color: var(--on-surface, #e8dff1);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .theme-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+  }
+</style>
+<button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme">
+  <span class="material-symbols-outlined" id="themeIcon">light_mode</span>
+</button>
+<script>
+  const htmlEl = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  
+  // Load saved theme
+  const savedTheme = localStorage.getItem('app-theme') || 'dark';
+  if (savedTheme === 'light') {
+    htmlEl.classList.remove('dark');
+    htmlEl.classList.add('light');
+    themeIcon.textContent = 'dark_mode';
+  } else {
+    htmlEl.classList.add('dark');
+    htmlEl.classList.remove('light');
+    themeIcon.textContent = 'light_mode';
+  }
+
+  themeToggle.addEventListener('click', () => {
+    if (htmlEl.classList.contains('light')) {
+      htmlEl.classList.remove('light');
+      htmlEl.classList.add('dark');
+      localStorage.setItem('app-theme', 'dark');
+      themeIcon.textContent = 'light_mode';
+    } else {
+      htmlEl.classList.remove('dark');
+      htmlEl.classList.add('light');
+      localStorage.setItem('app-theme', 'light');
+      themeIcon.textContent = 'dark_mode';
+    }
+  });
+</script>
+</body>
+</html>...........
 </USER_REQUEST>
 <ADDITIONAL_METADATA>
 The current local time is: 2026-10-01T00:14:55+05:30.

@@ -391,4 +391,74 @@
 
 </script>
 
-</body></html>......
+
+<!-- Theme Toggle Script & Styles -->
+<style>
+  /* Light mode is achieved by inverting the dark mode colors and hue-rotating to preserve the original color tone */
+  html.light {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  /* Re-invert media so images and videos look normal */
+  html.light img, html.light video {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  /* Theme toggle button styles */
+  .theme-toggle-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface-container-highest, #373340);
+    color: var(--on-surface, #e8dff1);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .theme-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+  }
+</style>
+<button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme">
+  <span class="material-symbols-outlined" id="themeIcon">light_mode</span>
+</button>
+<script>
+  const htmlEl = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  
+  // Load saved theme
+  const savedTheme = localStorage.getItem('app-theme') || 'dark';
+  if (savedTheme === 'light') {
+    htmlEl.classList.remove('dark');
+    htmlEl.classList.add('light');
+    themeIcon.textContent = 'dark_mode';
+  } else {
+    htmlEl.classList.add('dark');
+    htmlEl.classList.remove('light');
+    themeIcon.textContent = 'light_mode';
+  }
+
+  themeToggle.addEventListener('click', () => {
+    if (htmlEl.classList.contains('light')) {
+      htmlEl.classList.remove('light');
+      htmlEl.classList.add('dark');
+      localStorage.setItem('app-theme', 'dark');
+      themeIcon.textContent = 'light_mode';
+    } else {
+      htmlEl.classList.remove('dark');
+      htmlEl.classList.add('light');
+      localStorage.setItem('app-theme', 'light');
+      themeIcon.textContent = 'dark_mode';
+    }
+  });
+</script>
+</body>
+</html>......
