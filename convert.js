@@ -7,39 +7,30 @@ const html3 = fs.readFileSync('raw3.html', 'utf8');
 function convertHtmlToReact(htmlStr) {
   let body = htmlStr.match(/<body[^>]*>([\s\S]*?)<\/body>/i)[1];
   
-  // Basic replacements
-  body = body.replace(/class=/g, 'className=');
-  body = body.replace(/for=/g, 'htmlFor=');
-  body = body.replace(/<!--[\s\S]*?-->/g, ''); // remove comments
-  // Some inline styles might need conversion but let's just leave them or strip them if they cause errors, or just try to replace style="..."
-  body = body.replace(/style="([^"]*)"/g, (match, p1) => {
-    const styleObj = {};
-    p1.split(';').forEach(rule => {
-      const parts = rule.split(':');
-      if (parts.length === 2) {
-        const key = parts[0].trim().replace(/-([a-z])/g, (g) => g[1].toUpperCase());
-        const value = parts[1].trim();
-        if(key) styleObj[key] = value;
-      }
-    });
-    return `style={${JSON.stringify(styleObj)}}`;
-  });
+  // Extract scripts to put them back as text so we can run them in a useEffect if needed, but for now we just dump the HTML.
+  // Actually, scripts in innerHTML don't run. We might need to run them.
+  // We can just dump the HTML and evaluate scripts manually, or we can just ignore scripts for now as the user mentioned React/Firebase.
   
-  // self closing tags
-  const voidTags = ['img', 'br', 'hr', 'input', 'meta', 'link'];
-  voidTags.forEach(tag => {
-    const regex = new RegExp(`<${tag}([^>]*?)(?<!/)>`, 'gi');
-    body = body.replace(regex, `<${tag}$1 />`);
-  });
-
   return `
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export default function Page() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    if (containerRef.current) {
+      const scripts = containerRef.current.querySelectorAll('script');
+      scripts.forEach(script => {
+        const newScript = document.createElement('script');
+        Array.from(script.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+        newScript.appendChild(document.createTextNode(script.innerHTML));
+        script.parentNode?.replaceChild(newScript, script);
+      });
+    }
+  }, []);
+
   return (
-    <>
-      ${body}
-    </>
+    <div ref={containerRef} dangerouslySetInnerHTML={{ __html: ${JSON.stringify(body)} }} />
   );
 }
 `;
