@@ -1321,33 +1321,42 @@ void main() {
 <script>
   (function(){
     const htmlEl = document.documentElement;
-    const themeToggles = document.querySelectorAll('#navThemeToggle');
     
-    function setTheme(theme) {
-      if(theme === 'light') {
-        htmlEl.classList.remove('dark');
-        htmlEl.classList.add('light');
-        themeToggles.forEach(btn => btn.querySelector('span').textContent = 'dark_mode');
-        localStorage.setItem('app-theme', 'light');
-      } else {
-        htmlEl.classList.add('dark');
-        htmlEl.classList.remove('light');
-        themeToggles.forEach(btn => btn.querySelector('span').textContent = 'light_mode');
-        localStorage.setItem('app-theme', 'dark');
-      }
-    }
-    
-    // Load saved theme
-    const savedTheme = localStorage.getItem('app-theme') || 'dark';
-    setTheme(savedTheme);
-
-    themeToggles.forEach(btn => {
-      btn.addEventListener('click', () => {
-        setTheme(htmlEl.classList.contains('light') ? 'dark' : 'light');
-      });
     });
   })();
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const htmlEl = document.documentElement;
+    const navBtn = document.getElementById('navThemeToggle');
+    if (!navBtn) return;
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
+    } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
+    }
+    navBtn.addEventListener('click', () => {
+        if (htmlEl.classList.contains('dark')) {
+            htmlEl.classList.remove('dark');
+            htmlEl.classList.add('light');
+            localStorage.setItem('theme', 'light');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
+        } else {
+            htmlEl.classList.add('dark');
+            htmlEl.classList.remove('light');
+            localStorage.setItem('theme', 'dark');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
+        }
+    });
+});
+</script>
 </body>
+
 
 </html>.........add this as first page

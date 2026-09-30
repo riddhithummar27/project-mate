@@ -1744,27 +1744,38 @@ tailwind.config = {
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const htmlEl = document.documentElement;
+    
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const htmlEl = document.documentElement;
     const navBtn = document.getElementById('navThemeToggle');
     if (!navBtn) return;
     const currentTheme = localStorage.getItem('theme') || 'dark';
     if (currentTheme === 'light') {
         htmlEl.classList.remove('dark');
         htmlEl.classList.add('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
     } else {
         htmlEl.classList.add('dark');
         htmlEl.classList.remove('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
     }
     navBtn.addEventListener('click', () => {
         if (htmlEl.classList.contains('dark')) {
             htmlEl.classList.remove('dark');
             htmlEl.classList.add('light');
             localStorage.setItem('theme', 'light');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
         } else {
             htmlEl.classList.add('dark');
             htmlEl.classList.remove('light');
             localStorage.setItem('theme', 'dark');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
         }
     });
 });
 </script>
-</body></html>
+</body>
+</html>
