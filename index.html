@@ -1532,4 +1532,33 @@
 
 </div>
 
-</div></main><aside class="fixed bottom-6 left-0 right-0 z-40 px-gutter-mobile lg:px-margin pointer-events-none"><div class="max-w-4xl mx-auto bg-surface-container-high/90 backdrop-blur-2xl rounded-full p-2 pl-4 pr-3 flex items-center justify-between gap-space-md shadow-[0_16px_40px_rgba(0,0,0,0.7)] pointer-events-auto border border-white/10"><div class="flex items-center gap-space-sm"><a class="btn-3d flex items-center gap-2 px-space-md py-space-xs rounded-full bg-secondary-container hover:bg-secondary text-on-secondary hover:text-on-secondary transition-all shadow-[0_4px_16px_rgba(138,34,25,0.5)] font-bold" data-path="emergency-sos" href="#"><span class="material-symbols-outlined text-[16px]">warning</span><span class="font-label-sm text-label-sm tracking-wider uppercase">SOS Mode</span></a><div class="hidden sm:flex items-center gap-2 pl-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase font-medium">Launch Readiness</span><span class="font-label-md text-label-md text-tertiary font-bold">87%</span><div class="w-16 h-1.5 bg-surface-container-lowest rounded-full overflow-hidden border border-white/10"><div class="h-full bg-tertiary rounded-full w-[87%] shadow-[0_0_10px_#f59e0b]"></div></div></div></div><div class="flex items-center gap-space-xs flex-1 max-w-sm justify-end"><div class="relative w-full max-w-xs"><input class="w-full bg-surface-container-lowest/90 text-on-surface placeholder:text-outline text-body-sm font-body-sm rounded-full py-1.5 pl-3 pr-8 focus:outline-none focus:ring-1 focus:ring-primary border border-white/10 shadow-inner" placeholder="Smart Assign command (/task @lead)
+</div></main><aside class="fixed bottom-6 left-0 right-0 z-40 px-gutter-mobile lg:px-margin pointer-events-none"><div class="max-w-4xl mx-auto bg-surface-container-high/90 backdrop-blur-2xl rounded-full p-2 pl-4 pr-3 flex items-center justify-between gap-space-md shadow-[0_16px_40px_rgba(0,0,0,0.7)] pointer-events-auto border border-white/10"><div class="flex items-center gap-space-sm"><a class="btn-3d flex items-center gap-2 px-space-md py-space-xs rounded-full bg-secondary-container hover:bg-secondary text-on-secondary hover:text-on-secondary transition-all shadow-[0_4px_16px_rgba(138,34,25,0.5)] font-bold" data-path="emergency-sos" href="#"><span class="material-symbols-outlined text-[16px]">warning</span><span class="font-label-sm text-label-sm tracking-wider uppercase">SOS Mode</span></a><div class="hidden sm:flex items-center gap-2 pl-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase font-medium">Launch Readiness</span><span class="font-label-md text-label-md text-tertiary font-bold">87%</span><div class="w-16 h-1.5 bg-surface-container-lowest rounded-full overflow-hidden border border-white/10"><div class="h-full bg-tertiary rounded-full w-[87%] shadow-[0_0_10px_#f59e0b]"></div></div></div></div><div class="flex items-center gap-space-xs flex-1 max-w-sm justify-end"><div class="relative w-full max-w-xs"><input class="w-full bg-surface-container-lowest/90 text-on-surface placeholder:text-outline text-body-sm font-body-sm rounded-full py-1.5 pl-3 pr-8 focus:outline-none focus:ring-1 focus:ring-primary border border-white/10 shadow-inner" placeholder="Smart Assign command (/task @lead)"></div></div></aside>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const htmlEl = document.documentElement;
+    const navBtn = document.getElementById('navThemeToggle');
+    if (!navBtn) return;
+    
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+    } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+    }
+
+    navBtn.addEventListener('click', () => {
+        if (htmlEl.classList.contains('dark')) {
+            htmlEl.classList.remove('dark');
+            htmlEl.classList.add('light');
+            localStorage.setItem('theme', 'light');
+        } else {
+            htmlEl.classList.add('dark');
+            htmlEl.classList.remove('light');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+});
+</script>
+\n</body></html>
