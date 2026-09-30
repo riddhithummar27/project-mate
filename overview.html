@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+
+
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;background-color:#0d0b12;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+
+
+
+/* Comprehensive 3D Tilt & Specular Physics Engine */
+
+.tilt-card {
+
+  position: relative;
+
+  transform-style: preserve-3d;
+
+  will-change: transform, box-shadow;
+
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+
+}
+
+.tilt-card .sheen {
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.18) 0%, transparent 62%);
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+
+  z-index: 30;
+
+}
+
+.tilt-card:hover .sheen {
+
+  opacity: 1;
+
+}
+
+.tilt-card:hover {
+
+  box-shadow: 0 24px 50px -10px rgba(139, 92, 246, 0.32), 0 0 30px 2px rgba(245, 158, 11, 0.16);
+
+  border-color: rgba(208, 188, 255, 0.35) !important;
+
+}
+
+
+
+/* Tactile 3D Action Buttons */
+
+.btn-3d {
+
+  position: relative;
+
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  transform-style: preserve-3d;
+
+}
+
+.btn-3d:hover {
+
+  transform: translateY(-3px) scale(1.02);
+
+  box-shadow: 0 12px 28px -3px rgba(160, 120, 255, 0.55), 0 0 20px 2px rgba(245, 158, 11, 0.35);
+
+}
+
+.btn-3d:active {
+
+  transform: translateY(2px) scale(0.95);
+
+  box-shadow: 0 2px 10px -1px rgba(160, 120, 255, 0.4);
+
+}
+
+
+
+/* Hyper-Animated Volumetric 3D Floating Orbs */
+
+@keyframes floatAmbient1 {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+
+  33% { transform: translate3d(60px, -45px, 40px) scale(1.14) rotate(4deg); }
+
+  66% { transform: translate3d(-40px, 35px, -20px) scale(0.92) rotate(-4deg); }
+
+}
+
+@keyframes floatAmbient2 {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+
+  33% { transform: translate3d(-50px, 55px, -30px) scale(0.9) rotate(-6deg); }
+
+  66% { transform: translate3d(45px, -30px, 20px) scale(1.12) rotate(5deg); }
+
+}
+
+@keyframes floatAmbient3 {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+
+  50% { transform: translate3d(50px, 40px, 50px) scale(1.1); }
+
+}
+
+@keyframes floatAmbientCyan {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+
+  50% { transform: translate3d(-35px, -50px, 20px) scale(1.18); }
+
+}
+
+.ambient-drift-1 { animation: floatAmbient1 16s ease-in-out infinite; }
+
+.ambient-drift-2 { animation: floatAmbient2 20s ease-in-out infinite; }
+
+.ambient-drift-3 { animation: floatAmbient3 18s ease-in-out infinite; }
+
+.ambient-drift-cyan { animation: floatAmbientCyan 22s ease-in-out infinite; }
+
+
+
+/* Subtle floating badge sway */
+
+@keyframes floatGentle {
+
+  0%, 100% { transform: translateY(0); }
+
+  50% { transform: translateY(-7px); }
+
+}
+
+.animate-float { animation: floatGentle 4.5s ease-in-out infinite; }
+
+.animate-float-delayed { animation: floatGentle 5.5s ease-in-out 1.2s infinite; }
+
+
+
+/* 3D Radar Sweep for Fair Load Radar */
+
+@keyframes radarSweep {
+
+  0% { transform: rotate(0deg); }
+
+  100% { transform: rotate(360deg); }
+
+}
+
+.animate-radar-sweep {
+
+  animation: radarSweep 6s linear infinite;
+
+  transform-origin: 50% 50%;
+
+}
+
+
+
+/* Pulsing animated SVG connection conduits */
+
+@keyframes conduitDash {
+
+  to {
+
+    stroke-dashoffset: -40;
+
+  }
+
+}
+
+.conduit-flow {
+
+  animation: conduitDash 2s linear infinite;
+
+}
+
+
+
+/* Shimmer on Interactive Vault Cards */
+
+@keyframes vaultShimmer {
+
+  0% { transform: translateX(-150%) skewX(-15deg); }
+
+  100% { transform: translateX(250%) skewX(-15deg); }
+
+}
+
+.vault-hover-shimmer:hover .shimmer-bar {
+
+  animation: vaultShimmer 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+
+
+/* 3D Hero Title Perspective Depth */
+
+.hero-3d-text {
+
+  text-shadow: 0 10px 30px rgba(160, 120, 255, 0.3), 0 2px 4px rgba(0,0,0,0.8);
+
+  transition: transform 0.25s ease, text-shadow 0.25s ease;
+
+  transform-style: preserve-3d;
+
+}
+
+.hero-3d-text:hover {
+
+  transform: perspective(800px) rotateX(4deg) translateZ(10px);
+
+  text-shadow: 0 18px 45px rgba(208, 188, 255, 0.45), 0 0 35px rgba(245, 158, 11, 0.35);
+
+}
+
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><style>
+:root {
+  --c-on-secondary-container: 255 159 145;
+  --c-inverse-on-surface: 51 46 59;
+  --c-on-secondary-fixed: 65 0 1;
+  --c-surface: 21 17 29;
+  --c-on-surface-variant: 203 195 215;
+  --c-background: 21 17 29;
+  --c-tertiary-fixed-dim: 241 192 72;
+  --c-surface-container-high: 44 40 53;
+  --c-on-secondary: 103 5 4;
+  --c-tertiary-container: 181 138 15;
+  --c-on-primary: 60 0 145;
+  --c-surface-container-lowest: 16 12 24;
+  --c-secondary-container: 138 34 25;
+  --c-tertiary-fixed: 255 223 156;
+  --c-on-tertiary-fixed-variant: 91 67 0;
+  --c-primary-fixed: 233 221 255;
+  --c-outline-variant: 73 68 84;
+  --c-on-error: 105 0 5;
+  --c-surface-dim: 21 17 29;
+  --c-primary-container: 160 120 255;
+  --c-secondary-fixed-dim: 255 180 169;
+  --c-on-tertiary: 63 46 0;
+  --c-primary: 208 188 255;
+  --c-secondary-fixed: 255 218 213;
+  --c-surface-tint: 208 188 255;
+  --c-inverse-surface: 232 223 241;
+  --c-error-container: 147 0 10;
+  --c-primary-fixed-dim: 208 188 255;
+  --c-on-primary-container: 52 0 128;
+  --c-on-background: 232 223 241;
+  --c-inverse-primary: 109 59 215;
+  --c-on-primary-fixed: 35 0 92;
+  --c-on-secondary-fixed-variant: 135 32 23;
+  --c-tertiary: 241 192 72;
+  --c-on-primary-fixed-variant: 85 22 190;
+  --c-surface-container-low: 30 26 38;
+  --c-on-tertiary-fixed: 37 26 0;
+  --c-on-surface: 232 223 241;
+  --c-outline: 149 142 160;
+  --c-surface-container-highest: 55 51 64;
+  --c-surface-container: 34 30 42;
+  --c-error: 255 180 171;
+  --c-surface-variant: 55 51 64;
+  --c-surface-bright: 60 55 68;
+  --c-secondary: 255 180 169;
+  --c-on-error-container: 255 218 214;
+  --c-on-tertiary-container: 55 39 0;
+}
+.light {
+  --c-primary: 109 59 215;
+  --c-on-primary: 255 255 255;
+  --c-primary-container: 233 221 255;
+  --c-on-primary-container: 35 0 92;
+  --c-secondary: 169 53 42;
+  --c-on-secondary: 255 255 255;
+  --c-secondary-container: 255 218 213;
+  --c-on-secondary-container: 65 0 1;
+  --c-tertiary: 120 89 0;
+  --c-on-tertiary: 255 255 255;
+  --c-tertiary-container: 255 223 156;
+  --c-on-tertiary-container: 37 26 0;
+  --c-error: 186 26 26;
+  --c-on-error: 255 255 255;
+  --c-error-container: 255 218 214;
+  --c-on-error-container: 65 0 2;
+  --c-background: 253 247 255;
+  --c-on-background: 28 27 32;
+  --c-surface: 253 247 255;
+  --c-on-surface: 28 27 32;
+  --c-surface-variant: 232 224 235;
+  --c-on-surface-variant: 73 69 78;
+  --c-outline: 122 117 127;
+  --c-outline-variant: 203 196 207;
+  --c-inverse-surface: 49 48 53;
+  --c-inverse-on-surface: 244 239 246;
+  --c-inverse-primary: 208 188 255;
+  --c-surface-dim: 221 216 223;
+  --c-surface-bright: 253 247 255;
+  --c-surface-container-lowest: 255 255 255;
+  --c-surface-container-low: 247 242 248;
+  --c-surface-container: 241 236 243;
+  --c-surface-container-high: 235 230 237;
+  --c-surface-container-highest: 230 225 231;
+  --c-on-secondary-fixed: 65 0 1;
+  --c-tertiary-fixed-dim: 241 192 72;
+  --c-tertiary-fixed: 255 223 156;
+  --c-on-tertiary-fixed-variant: 91 67 0;
+  --c-primary-fixed: 233 221 255;
+  --c-secondary-fixed-dim: 255 180 169;
+  --c-secondary-fixed: 255 218 213;
+  --c-surface-tint: 208 188 255;
+  --c-primary-fixed-dim: 208 188 255;
+  --c-on-primary-fixed: 35 0 92;
+  --c-on-secondary-fixed-variant: 135 32 23;
+  --c-on-primary-fixed-variant: 85 22 190;
+  --c-on-tertiary-fixed: 37 26 0;
+}
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-container": "rgb(var(--c-on-secondary-container) / <alpha-value>)",
+        "inverse-on-surface": "rgb(var(--c-inverse-on-surface) / <alpha-value>)",
+        "on-secondary-fixed": "rgb(var(--c-on-secondary-fixed) / <alpha-value>)",
+        "surface": "rgb(var(--c-surface) / <alpha-value>)",
+        "on-surface-variant": "rgb(var(--c-on-surface-variant) / <alpha-value>)",
+        "background": "rgb(var(--c-background) / <alpha-value>)",
+        "tertiary-fixed-dim": "rgb(var(--c-tertiary-fixed-dim) / <alpha-value>)",
+        "surface-container-high": "rgb(var(--c-surface-container-high) / <alpha-value>)",
+        "on-secondary": "rgb(var(--c-on-secondary) / <alpha-value>)",
+        "tertiary-container": "rgb(var(--c-tertiary-container) / <alpha-value>)",
+        "on-primary": "rgb(var(--c-on-primary) / <alpha-value>)",
+        "surface-container-lowest": "rgb(var(--c-surface-container-lowest) / <alpha-value>)",
+        "secondary-container": "rgb(var(--c-secondary-container) / <alpha-value>)",
+        "tertiary-fixed": "rgb(var(--c-tertiary-fixed) / <alpha-value>)",
+        "on-tertiary-fixed-variant": "rgb(var(--c-on-tertiary-fixed-variant) / <alpha-value>)",
+        "primary-fixed": "rgb(var(--c-primary-fixed) / <alpha-value>)",
+        "outline-variant": "rgb(var(--c-outline-variant) / <alpha-value>)",
+        "on-error": "rgb(var(--c-on-error) / <alpha-value>)",
+        "surface-dim": "rgb(var(--c-surface-dim) / <alpha-value>)",
+        "primary-container": "rgb(var(--c-primary-container) / <alpha-value>)",
+        "secondary-fixed-dim": "rgb(var(--c-secondary-fixed-dim) / <alpha-value>)",
+        "on-tertiary": "rgb(var(--c-on-tertiary) / <alpha-value>)",
+        "primary": "rgb(var(--c-primary) / <alpha-value>)",
+        "secondary-fixed": "rgb(var(--c-secondary-fixed) / <alpha-value>)",
+        "surface-tint": "rgb(var(--c-surface-tint) / <alpha-value>)",
+        "inverse-surface": "rgb(var(--c-inverse-surface) / <alpha-value>)",
+        "error-container": "rgb(var(--c-error-container) / <alpha-value>)",
+        "primary-fixed-dim": "rgb(var(--c-primary-fixed-dim) / <alpha-value>)",
+        "on-primary-container": "rgb(var(--c-on-primary-container) / <alpha-value>)",
+        "on-background": "rgb(var(--c-on-background) / <alpha-value>)",
+        "inverse-primary": "rgb(var(--c-inverse-primary) / <alpha-value>)",
+        "on-primary-fixed": "rgb(var(--c-on-primary-fixed) / <alpha-value>)",
+        "on-secondary-fixed-variant": "rgb(var(--c-on-secondary-fixed-variant) / <alpha-value>)",
+        "tertiary": "rgb(var(--c-tertiary) / <alpha-value>)",
+        "on-primary-fixed-variant": "rgb(var(--c-on-primary-fixed-variant) / <alpha-value>)",
+        "surface-container-low": "rgb(var(--c-surface-container-low) / <alpha-value>)",
+        "on-tertiary-fixed": "rgb(var(--c-on-tertiary-fixed) / <alpha-value>)",
+        "on-surface": "rgb(var(--c-on-surface) / <alpha-value>)",
+        "outline": "rgb(var(--c-outline) / <alpha-value>)",
+        "surface-container-highest": "rgb(var(--c-surface-container-highest) / <alpha-value>)",
+        "surface-container": "rgb(var(--c-surface-container) / <alpha-value>)",
+        "error": "rgb(var(--c-error) / <alpha-value>)",
+        "surface-variant": "rgb(var(--c-surface-variant) / <alpha-value>)",
+        "surface-bright": "rgb(var(--c-surface-bright) / <alpha-value>)",
+        "secondary": "rgb(var(--c-secondary) / <alpha-value>)",
+        "on-error-container": "rgb(var(--c-on-error-container) / <alpha-value>)",
+        "on-tertiary-container": "rgb(var(--c-on-tertiary-container) / <alpha-value>)",
+
+      },
+      borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" },
+      spacing: { "margin-mobile": "1.25rem", "space-xs": "0.375rem", "space-xl": "3.5rem", "space-lg": "2rem", "gutter-mobile": "1rem", "space-md": "1.25rem", "gutter": "1.75rem", "space-sm": "0.75rem", "margin": "3rem" },
+      fontFamily: {
+        "body-lg": ["Plus Jakarta Sans"], "headline-md": ["Syne"], "display-xl-mobile": ["Syne"], "headline-lg": ["Syne"], "display-lg-mobile": ["Syne"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "label-md": ["Space Grotesk"], "body-sm": ["Plus Jakarta Sans"], "display-xl": ["Syne"], "display-lg": ["Syne"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Space Grotesk"]
+      },
+      fontSize: {
+        "body-lg": ["1.125rem", { lineHeight: "1.75rem", fontWeight: "400" }],
+        "headline-md": ["1.5rem", { lineHeight: "1.875rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+        "display-xl-mobile": ["2.75rem", { lineHeight: "3rem", letterSpacing: "-0.03em", fontWeight: "800" }],
+        "headline-lg": ["2rem", { lineHeight: "2.375rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "display-lg-mobile": ["2.25rem", { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "body-md": ["0.9375rem", { lineHeight: "1.5rem", fontWeight: "400" }],
+        "label-lg": ["0.875rem", { lineHeight: "1rem", letterSpacing: "0.04em", fontWeight: "600" }],
+        "label-md": ["0.75rem", { lineHeight: "0.875rem", letterSpacing: "0.06em", fontWeight: "500" }],
+        "body-sm": ["0.8125rem", { lineHeight: "1.375rem", fontWeight: "400" }],
+        "display-xl": ["4.5rem", { lineHeight: "4.75rem", letterSpacing: "-0.04em", fontWeight: "800" }],
+        "display-lg": ["3.25rem", { lineHeight: "3.5rem", letterSpacing: "-0.03em", fontWeight: "700" }],
+        "headline-sm": ["1.25rem", { lineHeight: "1.625rem", fontWeight: "600" }],
+        "label-sm": ["0.6875rem", { lineHeight: "0.75rem", letterSpacing: "0.08em", fontWeight: "500" }]
+      }
+    }
+  }
+}
+</script>
+</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-white min-h-screen relative overflow-x-hidden"><header class="fixed top-0 left-0 right-0 z-50 px-gutter-mobile lg:px-margin pt-space-sm"><div class="h-20 w-full max-w-[1800px] mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"><div class="flex items-center gap-space-sm justify-start overflow-hidden"><img alt="ProjectMate Emblem" class="h-8 w-auto object-contain transition-transform hover:scale-105 duration-300 drop-shadow-[0_0_12px_rgba(208,188,255,0.45)]" src="https://lh3.googleusercontent.com/aida/AEtjO1WR7L2-u7mjNh8k0o7Tivl3NXnjQSHm0cSn_R3mlkAWY_eqT5XJmm_4WC7dwcdR0kY6WU-ueXAPxeX7U-hUb59vRJxhFGX_R_7cQ3sxVTU1dbBZ7ZvLgc7WROohwtyCvoJKttx8lRahgvZ05tMfodgBx027JmQD8MFZ092YUhjvX5isnNmhTbbs-HIXGKB1NCVHdospV_IzoJrGbeZIX9q5m_q_oOrzta_7zZyHIv6RVtP0h5bGmKmNyrkE"/><span class="font-headline-md text-headline-md tracking-tight uppercase text-on-surface select-none">PROJECTMATE</span></div><div class="hidden xl:flex items-center bg-surface-container/70 flex-none backdrop-blur-2xl rounded-full p-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10"><nav class="flex items-center gap-1 whitespace-nowrap" data-active-classes="bg-primary-container text-white rounded-full"><a aria-current="page" class="px-3 2xl:px-4 py-1.5 font-label-md transition-all bg-primary-container text-white rounded-full shadow-[0_0_16px_rgba(139,92,246,0.6)]" data-path="overview" href="overview.html">Overview</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="command-hub" href="command-hub.html">Command Hub</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="task-constellation" href="task-constellation.html">Task Constellation</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="team-orbit" href="team-orbit.html">Team Orbit</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="journey" href="journey.html">Journey</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="emergency-sos" href="emergency-sos.html">Emergency SOS</a></nav></div><div class="flex items-center gap-2 justify-end">
+<button id="navThemeToggle" class="w-10 h-10 rounded-full bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high flex items-center justify-center border border-white/10 transition-all text-on-surface" title="Toggle Theme"><span class="material-symbols-outlined text-[18px]">light_mode</span></button>
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant hover:text-on-surface border border-white/10" type="button"><span class="material-symbols-outlined text-[18px]">search</span><kbd class="hidden md:inline font-mono text-[10px] text-on-surface">⌘K</kbd></button>
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container/80 backdrop-blur-xl rounded-full border border-white/10"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span></div>
+<a href="login.html" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-[0_0_12px_rgba(208,188,255,0.35)] hover:scale-105 transition-transform"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></a>
+</div></div></header><main class="w-full pt-20 pb-32 bg-surface"><div class="flex flex-col w-full overflow-hidden px-gutter-mobile lg:px-margin">
+
+<!-- Volumetric 3D Ambient Glowing Orbs -->
+
+<div class="relative w-full">
+
+<div class="absolute -top-40 left-1/4 w-[680px] h-[680px] bg-primary-container/25 rounded-full blur-[150px] pointer-events-none -z-10 ambient-drift-1"></div>
+
+<div class="absolute top-36 right-4 w-[540px] h-[540px] bg-tertiary/20 rounded-full blur-[140px] pointer-events-none -z-10 ambient-drift-2"></div>
+
+<div class="absolute top-[800px] left-8 w-[580px] h-[580px] bg-[#06b6d4]/15 rounded-full blur-[160px] pointer-events-none -z-10 ambient-drift-cyan"></div>
+
+<div class="absolute top-[1700px] right-1/12 w-[620px] h-[620px] bg-primary/18 rounded-full blur-[160px] pointer-events-none -z-10 ambient-drift-3"></div>
+
+<div class="absolute top-[2600px] left-1/6 w-[560px] h-[560px] bg-tertiary/18 rounded-full blur-[150px] pointer-events-none -z-10 ambient-drift-2"></div>
+
+<div class="absolute top-[3400px] right-1/4 w-[650px] h-[650px] bg-primary-container/20 rounded-full blur-[170px] pointer-events-none -z-10 ambient-drift-1"></div>
+
+<!-- HERO SECTION: Asymmetric Editorial Canvas with 3D Depth -->
+
+<section class="max-w-[1800px] mx-auto pt-space-md lg:pt-space-xl pb-space-xl">
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+
+<!-- Hero Left Column: Editorial Headline -->
+
+<div class="lg:col-span-7 flex flex-col z-10">
+
+<div class="inline-flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container-high/80 backdrop-blur-md w-fit mb-space-md shadow-lg border border-white/10 animate-float">
+
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+
+<span class="font-label-sm text-label-sm tracking-widest uppercase text-primary-fixed">Project Management for Student Teams</span>
+
+</div>
+
+<h1 class="hero-3d-text font-display-xl text-display-xl tracking-tighter uppercase text-on-surface leading-[0.92] select-none flex flex-row flex-wrap gap-x-6 cursor-default">
+
+<span>Make</span>
+
+<span class="bg-gradient-to-r from-primary-container via-primary to-tertiary bg-clip-text text-transparent drop-shadow-[0_12px_36px_rgba(139,92,246,0.45)]">Teamwork</span>
+
+<span>Actually</span>
+
+<span>Work.</span>
+
+</h1>
+
+<p class="font-headline-sm text-headline-sm text-on-surface-variant max-w-xl mt-space-md mb-space-lg leading-relaxed font-normal">
+
+            Plan the work. Balance the workload. Survive the deadline.
+
+            <span class="block text-body-md font-body-md text-outline mt-1 font-normal">Because high-stakes group projects shouldn’t depend on a single exhausted student.</span>
+
+</p>
+
+<!-- Tactile 3D Buttons & Proof Metric -->
+
+<div class="flex flex-wrap items-center gap-space-md">
+
+<a class="btn-3d group relative px-7 py-3.5 rounded-full bg-primary text-on-primary font-label-lg text-label-lg tracking-wider uppercase shadow-[0_6px_0_0_#6d3bd7,0_14px_30px_-4px_rgba(139,92,246,0.55)] flex items-center gap-2" href="command-hub.html">
+
+<span>Start a Project</span>
+
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform duration-200">bolt</span>
+
+</a>
+
+<button class="btn-3d px-7 py-3.5 rounded-full bg-surface-container/70 hover:bg-surface-container-high backdrop-blur-xl text-on-surface font-label-lg text-label-lg tracking-wider uppercase shadow-lg border border-white/10 flex items-center gap-2 hover:border-tertiary/40" type="button">
+
+<span class="material-symbols-outlined text-[18px] text-tertiary animate-pulse">play_circle</span>
+
+<span>Explore ProjectMate</span>
+
+</button>
+
+</div>
+
+<div class="flex items-center gap-space-lg mt-space-xl pt-space-md">
+
+<div class="tilt-card p-3 rounded-2xl bg-surface-container/60 backdrop-blur-md border border-white/5 flex flex-col cursor-default">
+
+<div class="sheen"></div>
+
+<span class="font-label-lg text-label-lg text-tertiary font-bold drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]">14,200+</span>
+
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Studio Crits Aced</span>
+
+</div>
+
+<div class="h-8 w-px bg-surface-container-highest"></div>
+
+<div class="tilt-card p-3 rounded-2xl bg-surface-container/60 backdrop-blur-md border border-white/5 flex flex-col cursor-default">
+
+<div class="sheen"></div>
+
+<span class="font-label-lg text-label-lg text-secondary font-bold drop-shadow-[0_0_8px_rgba(255,180,169,0.35)]">0 All-Nighters</span>
+
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Engineered Metric</span>
+
+</div>
+
+<div class="h-8 w-px bg-surface-container-highest"></div>
+
+<div class="tilt-card p-3 rounded-2xl bg-surface-container/60 backdrop-blur-md border border-white/5 flex flex-col cursor-default">
+
+<div class="sheen"></div>
+
+<span class="font-label-lg text-label-lg text-primary font-bold drop-shadow-[0_0_8px_rgba(208,188,255,0.4)]">99.4%</span>
+
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Fair Equity Score</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Hero Right Column: WebGL Preview Console & Floating Depth Cards -->
+
+<div class="lg:col-span-5 relative mt-space-lg lg:mt-0">
+
+<div class="tilt-card relative w-full h-[520px] rounded-3xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] bg-surface-container-lowest flex items-center justify-center border border-white/10">
+
+<div class="sheen"></div>
+
+<!-- Central Holographic Grid Console Artwork -->
+
+<div class="absolute inset-0 bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:24px_24px] opacity-25"></div>
+
+<div class="relative flex flex-col items-center justify-center text-center p-6">
+
+<div class="w-36 h-36 rounded-full bg-gradient-to-tr from-primary-container via-tertiary to-secondary/60 opacity-80 blur-2xl absolute animate-pulse"></div>
+
+<div class="w-28 h-28 rounded-full border-2 border-primary/40 flex items-center justify-center relative shadow-[0_0_32px_rgba(208,188,255,0.3)] bg-surface/50 backdrop-blur-md">
+
+<span class="material-symbols-outlined text-[48px] text-primary">view_in_ar</span>
+
+</div>
+
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold mt-4">Arch 402 / Hyperion Pavilion</span>
+
+<span class="font-label-sm text-label-sm text-outline">Real-Time Team Node Active</span>
+
+</div>
+
+<!-- Decorative Specular Inner Ambient Ring -->
+
+<div class="absolute inset-0 pointer-events-none rounded-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)]"></div>
+
+<!-- Floating Optical Glass Node 1: Top-Left -->
+
+<div class="tilt-card absolute top-6 left-6 z-20 px-3.5 py-2.5 rounded-2xl bg-surface-container/85 backdrop-blur-2xl shadow-xl flex items-center gap-2.5 transform -rotate-1 hover:rotate-0 transition-transform border border-white/10 animate-float">
+
+<div class="sheen"></div>
+
+<div class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#d0bcff]"></div>
+
+<div class="flex flex-col">
+
+<span class="font-label-sm text-label-sm text-on-surface font-semibold"></span>
+
+<span class="font-label-sm text-[11px] text-tertiary font-bold"></span>
+
+</div>
+
+</div>
+
+<!-- Floating Optical Glass Node 2: Top-Right -->
+
+<div class="tilt-card absolute top-12 right-6 z-20 px-3.5 py-2 rounded-2xl bg-surface-container-high/90 backdrop-blur-2xl shadow-xl flex items-center gap-2 transform rotate-2 hover:rotate-0 transition-transform border border-white/10 animate-float-delayed">
+
+<div class="sheen"></div>
+
+<span class="material-symbols-outlined text-[16px] text-primary">hub</span>
+
+<span class="font-label-sm text-label-sm text-on-surface font-medium tracking-wide"></span>
+
+</div>
+
+<!-- Floating Optical Glass Node 3: Bottom-Left -->
+
+<div class="tilt-card absolute bottom-8 left-8 z-20 px-4 py-2.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-2xl shadow-2xl flex items-center gap-3 border border-white/10">
+
+<div class="sheen"></div>
+
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary shadow-md">
+
+<span class="material-symbols-outlined text-[18px]">alarm</span>
+
+</div>
+
+<div class="flex flex-col">
+
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider"></span>
+
+<span class="font-label-md text-label-md text-secondary font-bold"></span>
+
+</div>
+
+</div>
+
+<!-- Floating Optical Glass Node 4: Bottom-Right -->
+
+<div class="tilt-card absolute bottom-16 right-6 z-20 px-3.5 py-2 rounded-full bg-surface-container-lowest/90 backdrop-blur-xl shadow-lg flex items-center gap-2 border border-white/10">
+
+<div class="sheen"></div>
+
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#f59e0b]"></span>
+
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium"></span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EDITORIAL IMMERSIVE STORYTELLING MODULE -->
+
+<section class="max-w-[1800px] mx-auto py-space-xl">
+
+<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-space-xl">
+
+<span class="font-label-sm text-label-sm tracking-widest uppercase text-tertiary mb-space-xs font-semibold">Systemic Project Evolution</span>
+
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface">From Entropy to Unified Triumph</h2>
+
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Follow the kinetic trajectory of an unstructured design cohort as chaos gets structured into synchronized momentum.</p>
+
+</div>
+
+<!-- STORY PHASE 1: EVERY PROJECT STARTS WITH CHAOS -->
+
+<div class="mb-space-xl relative">
+
+<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
+
+<div class="flex items-center gap-3">
+
+<span class="font-headline-md text-headline-md text-outline-variant font-bold">01</span>
+
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Every Project Starts With Chaos</h3>
+
+</div>
+
+<div class="px-3 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm border border-secondary/20 shadow-sm">
+
+            Status: Unassigned & Fragmented
+
+          </div>
+
+</div>
+
+<!-- Scattered Perspective Cards with 3D Tilt -->
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md p-space-lg rounded-3xl bg-surface-container-lowest relative overflow-hidden border border-white/10 shadow-2xl">
+
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container/15 via-transparent to-primary/5 pointer-events-none"></div>
+
+<!-- Card 1: User Research -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div class="flex items-center justify-between mb-space-sm">
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Field Survey</span>
+
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">Unclaimed</span>
+
+</div>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">User Research Interviews</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Conduct 12 in-depth ethnographic sessions with campus commuter students.</p>
+
+<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
+
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">warning</span> High Friction</span>
+
+<span>Est. 18 hrs</span>
+
+</div>
+
+</div>
+
+<!-- Card 2: Interactive UI Polish -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div class="flex items-center justify-between mb-space-sm">
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Interface Dev</span>
+
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/40 text-tertiary font-label-sm text-[11px] font-semibold border border-tertiary/20">Half-Baked</span>
+
+</div>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Design System & UI Kits</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Color tokens, typographic scale, and tactile glass component kit in Figma.</p>
+
+<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
+
+<span class="flex items-center gap-1 text-tertiary"><span class="material-symbols-outlined text-[14px]">hourglass_empty</span> Scope Creep</span>
+
+<span>12 Variants</span>
+
+</div>
+
+</div>
+
+<!-- Card 3: Backend API -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div class="flex items-center justify-between mb-space-sm">
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Architecture</span>
+
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">Blocker</span>
+
+</div>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Supabase Schema & Auth</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Database relational design, edge functions, and OAuth redirect logic.</p>
+
+<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
+
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">link_off</span> Missing API Key</span>
+
+<span class="text-secondary font-bold">Critical</span>
+
+</div>
+
+</div>
+
+<!-- Card 4: End-to-End Testing -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div class="flex items-center justify-between mb-space-sm">
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">QA QA QA</span>
+
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-outline font-label-sm text-[11px]">Ignored</span>
+
+</div>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Stress & Load Testing</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Simulate 400 concurrent check-ins under simulated weak WiFi conditions.</p>
+
+<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
+
+<span>Coverage 0%</span>
+
+<span>Pending</span>
+
+</div>
+
+</div>
+
+<!-- Card 5: Deck Presentation -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div class="flex items-center justify-between mb-space-sm">
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Pitch Deck</span>
+
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">Unassigned</span>
+
+</div>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Final Slide Architecture</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Convert technical diagrams into crisp 16:9 slides with narrative rhythm.</p>
+
+<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
+
+<span class="text-secondary font-bold">T-Minus 96h</span>
+
+<span>24 Slides</span>
+
+</div>
+
+</div>
+
+<!-- Card 6: Academic Spec Docs -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div class="flex items-center justify-between mb-space-sm">
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">IEEE Format</span>
+
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-[11px]">Draft</span>
+
+</div>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Technical Report Spec</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Bibliography citations, mathematical models, and latency benchmark tables.</p>
+
+<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
+
+<span>18 Pages</span>
+
+<span>2 Contributors</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STORY PHASE 2: THEN THE TEAM CONNECTS -->
+
+<div class="mb-space-xl relative">
+
+<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
+
+<div class="flex items-center gap-3">
+
+<span class="font-headline-md text-headline-md text-primary font-bold">02</span>
+
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Then The Team Connects</h3>
+
+</div>
+
+<div class="px-3 py-1 rounded-full bg-primary-container/25 text-primary-fixed font-label-sm text-label-sm flex items-center gap-1.5 border border-primary/30 shadow-[0_0_12px_rgba(139,92,246,0.3)]">
+
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+
+            Dynamic Neural Routing
+
+          </div>
+
+</div>
+
+<div class="tilt-card p-space-lg rounded-3xl bg-surface-container relative overflow-hidden shadow-2xl border border-white/10">
+
+<div class="sheen"></div>
+
+<!-- Live Interactive Tracing SVG Canvas -->
+
+<div class="w-full relative min-h-[380px] flex flex-col justify-between">
+
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<lineargradient id="grad-riddhi" x1="0%" x2="100%" y1="0%" y2="100%">
+
+<stop offset="0%" stop-color="#d0bcff" stop-opacity="1"></stop>
+
+<stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.4"></stop>
+
+</lineargradient>
+
+<lineargradient id="grad-anushka" x1="0%" x2="100%" y1="0%" y2="100%">
+
+<stop offset="0%" stop-color="#f59e0b" stop-opacity="1"></stop>
+
+<stop offset="100%" stop-color="#b58a0f" stop-opacity="0.4"></stop>
+
+</lineargradient>
+
+<lineargradient id="grad-om" x1="0%" x2="100%" y1="0%" y2="100%">
+
+<stop offset="0%" stop-color="#ffb4a9" stop-opacity="1"></stop>
+
+<stop offset="100%" stop-color="#8a2219" stop-opacity="0.4"></stop>
+
+</lineargradient>
+
+<lineargradient id="grad-rohan" x1="0%" x2="100%" y1="0%" y2="100%">
+
+<stop offset="0%" stop-color="#d0bcff" stop-opacity="1"></stop>
+
+<stop offset="100%" stop-color="#494454" stop-opacity="0.4"></stop>
+
+</lineargradient>
+
+<filter height="150%" id="glow-conduit" width="150%" x="-25%" y="-25%">
+
+<fegaussianblur result="blur" stddeviation="4"></fegaussianblur>
+
+<femerge>
+
+<femergenode in="blur"></femergenode>
+
+<femergenode in="SourceGraphic"></femergenode>
+
+</femerge>
+
+</filter>
+
+</defs>
+
+<!-- Curving Bezier Dynamic Conduits with Animated Pulsing Glow -->
+
+<path class="conduit-flow" d="M 120 70 C 240 70, 240 280, 360 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-riddhi)" stroke-dasharray="8,6" stroke-width="3"></path>
+
+<path class="conduit-flow" d="M 380 70 C 460 70, 480 280, 580 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-anushka)" stroke-dasharray="6,6" stroke-width="3"></path>
+
+<path class="conduit-flow" d="M 640 70 C 660 70, 740 280, 800 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-om)" stroke-dasharray="8,6" stroke-width="3"></path>
+
+<path class="conduit-flow" d="M 900 70 C 880 160, 960 200, 1020 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-rohan)" stroke-dasharray="10,6" stroke-width="3"></path>
+
+</svg>
+
+<!-- Student Nodes Top Row -->
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+
+<!-- Student 1: Riddhi -->
+
+<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-primary/50">
+
+<div class="sheen"></div>
+
+<div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center font-headline-sm text-headline-sm text-on-primary font-bold shadow-[0_0_14px_rgba(208,188,255,0.6)]">R</div>
+
+<div>
+
+<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Riddhi S.</h5>
+
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-wide">Design Lead • 94%</span>
+
+</div>
+
+</div>
+
+<!-- Student 2: Anushka -->
+
+<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-tertiary/50">
+
+<div class="sheen"></div>
+
+<div class="w-11 h-11 rounded-full bg-tertiary flex items-center justify-center font-headline-sm text-headline-sm text-on-tertiary font-bold shadow-[0_0_14px_rgba(245,158,11,0.6)]">A</div>
+
+<div>
+
+<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Anushka D.</h5>
+
+<span class="font-label-sm text-label-sm text-tertiary font-medium tracking-wide">Research & Docs • 91%</span>
+
+</div>
+
+</div>
+
+<!-- Student 3: Om -->
+
+<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-secondary/50">
+
+<div class="sheen"></div>
+
+<div class="w-11 h-11 rounded-full bg-secondary flex items-center justify-center font-headline-sm text-headline-sm text-on-secondary font-bold shadow-[0_0_14px_rgba(255,180,169,0.5)]">O</div>
+
+<div>
+
+<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Om P.</h5>
+
+<span class="font-label-sm text-label-sm text-secondary font-medium tracking-wide">Backend Arch • 88%</span>
+
+</div>
+
+</div>
+
+<!-- Student 4: Rohan -->
+
+<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-primary-fixed/50">
+
+<div class="sheen"></div>
+
+<div class="w-11 h-11 rounded-full bg-primary-fixed flex items-center justify-center font-headline-sm text-headline-sm text-on-primary-fixed font-bold shadow-[0_0_14px_rgba(233,221,255,0.4)]">R</div>
+
+<div>
+
+<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Rohan K.</h5>
+
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wide">QA & Deploy • 82%</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Intersecting Workstream Orbit Indicators -->
+
+<div class="my-space-md text-center">
+
+<span class="px-4 py-1.5 rounded-full bg-surface-container-lowest/80 text-outline text-label-sm font-label-sm uppercase tracking-wider backdrop-blur-md border border-white/10 shadow-inner inline-flex items-center gap-2">
+
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+
+                Automated Fair-Share Load Distribution Active
+
+              </span>
+
+</div>
+
+<!-- Linked Tasks Bottom Row -->
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+
+<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-primary/40">
+
+<div class="sheen"></div>
+
+<span class="font-label-sm text-[10px] text-primary uppercase font-bold">Assigned to Riddhi</span>
+
+<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Design System & UI Kit</p>
+
+<span class="font-label-sm text-label-sm text-outline">Sprint Velocity: Optimal</span>
+
+</div>
+
+<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-tertiary/40">
+
+<div class="sheen"></div>
+
+<span class="font-label-sm text-[10px] text-tertiary uppercase font-bold">Assigned to Anushka</span>
+
+<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Literature Review & Spec</p>
+
+<span class="font-label-sm text-label-sm text-outline">Draft Complete</span>
+
+</div>
+
+<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-secondary/40">
+
+<div class="sheen"></div>
+
+<span class="font-label-sm text-[10px] text-secondary uppercase font-bold">Assigned to Om</span>
+
+<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Supabase Edge DB API</p>
+
+<span class="font-label-sm text-label-sm text-outline">Blocker Resolved</span>
+
+</div>
+
+<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-primary-fixed/40">
+
+<div class="sheen"></div>
+
+<span class="font-label-sm text-[10px] text-primary-fixed uppercase font-bold">Assigned to Rohan</span>
+
+<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Load Rig & CI Pipeline</p>
+
+<span class="font-label-sm text-label-sm text-outline">Scheduled Tomorrow</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STORY PHASE 3: WORK BECOMES VISIBLE (Bento Live Pipeline) -->
+
+<div class="mb-space-xl relative">
+
+<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
+
+<div class="flex items-center gap-3">
+
+<span class="font-headline-md text-headline-md text-tertiary font-bold">03</span>
+
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Work Becomes Visible</h3>
+
+</div>
+
+<div class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-white/10 shadow-sm">
+
+            High-Velocity Sprints In Progress
+
+          </div>
+
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+
+<!-- Col 7: Live Sprint Board with 3D Tilt -->
+
+<div class="tilt-card lg:col-span-7 p-space-lg rounded-3xl bg-surface-container flex flex-col justify-between shadow-2xl border border-white/10">
+
+<div class="sheen"></div>
+
+<div>
+
+<div class="flex items-center justify-between mb-space-md">
+
+<div class="flex items-center gap-2">
+
+<span class="material-symbols-outlined text-primary text-[24px]">view_kanban</span>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Active Studio Sprint: Milestone 03</h4>
+
+</div>
+
+<span class="font-label-sm text-label-sm text-outline font-medium">Day 8 of 14</span>
+
+</div>
+
+<!-- Sprint Progress Bar with Glowing Gradient -->
+
+<div class="w-full bg-surface-container-lowest h-3 rounded-full overflow-hidden p-0.5 mb-space-md border border-white/10 shadow-inner">
+
+<div class="bg-gradient-to-r from-primary via-tertiary to-secondary h-full rounded-full w-[74%] transition-all duration-700 shadow-[0_0_16px_rgba(208,188,255,0.7)]"></div>
+
+</div>
+
+<!-- Kanban Micro-Columns -->
+
+<div class="grid grid-cols-3 gap-3">
+
+<!-- In Queue -->
+
+<div class="p-3 rounded-2xl bg-surface-container-low flex flex-col gap-2 border border-white/5">
+
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Queue (2)</span>
+
+<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-on-surface hover:bg-surface-container-high transition-all hover:scale-[1.02]">Slide animations</div>
+
+<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-on-surface hover:bg-surface-container-high transition-all hover:scale-[1.02]">Final peer review</div>
+
+</div>
+
+<!-- In Progress -->
+
+<div class="p-3 rounded-2xl bg-surface-container-low flex flex-col gap-2 border border-primary/30 bg-primary/5">
+
+<span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Active (3)</span>
+
+<div class="p-2.5 rounded-xl bg-surface-container-high shadow-md text-body-sm font-body-sm text-on-surface flex flex-col gap-1 border border-primary/25 hover:border-primary transition-all">
+
+<span class="font-medium">Export 3D assets</span>
+
+<span class="font-label-sm text-[10px] text-tertiary font-bold">Om & Riddhi</span>
+
+</div>
+
+<div class="p-2.5 rounded-xl bg-surface-container-high shadow-md text-body-sm font-body-sm text-on-surface flex flex-col gap-1 border border-secondary/25 hover:border-secondary transition-all">
+
+<span class="font-medium">Stress endpoints</span>
+
+<span class="font-label-sm text-[10px] text-secondary font-bold">Rohan</span>
+
+</div>
+
+</div>
+
+<!-- Completed -->
+
+<div class="p-3 rounded-2xl bg-surface-container-low flex flex-col gap-2 border border-white/5">
+
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-semibold">Verified (6)</span>
+
+<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-outline line-through">Architecture brief</div>
+
+<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-outline line-through">Survey synthesis</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm border-t border-white/5">
+
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span> 74% Complete</span>
+
+<span class="text-tertiary font-medium">Zero Overdue Flags</span>
+
+</div>
+
+</div>
+
+<!-- Col 5: Telemetry & Team Balance Gauge with 3D Tilt -->
+
+<div class="tilt-card lg:col-span-5 p-space-lg rounded-3xl bg-surface-container flex flex-col justify-between shadow-2xl border border-white/10">
+
+<div class="sheen"></div>
+
+<div>
+
+<div class="flex items-center justify-between mb-space-md">
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Fair Load Radar</h4>
+
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-tertiary font-label-sm text-label-sm font-bold border border-tertiary/30 shadow-[0_0_10px_rgba(245,158,11,0.25)]">Balanced</span>
+
+</div>
+
+<!-- Inline SVG Donut Chart / Balance Visual with Animated Sweep -->
+
+<div class="flex items-center justify-center my-space-sm relative">
+
+<svg class="w-44 h-44 -rotate-90 filter drop-shadow-[0_0_20px_rgba(139,92,246,0.35)]" viewbox="0 0 100 100">
+
+<!-- Background Track -->
+
+<circle class="text-surface-container-lowest" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-width="10"></circle>
+
+<!-- Riddhi: 28% -->
+
+<circle class="text-primary transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="66.8 172" stroke-dashoffset="0" stroke-width="10"></circle>
+
+<!-- Anushka: 26% -->
+
+<circle class="text-tertiary transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="62 176.8" stroke-dashoffset="-66.8" stroke-width="10"></circle>
+
+<!-- Om: 24% -->
+
+<circle class="text-secondary transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="57.2 181.6" stroke-dashoffset="-128.8" stroke-width="10"></circle>
+
+<!-- Rohan: 22% -->
+
+<circle class="text-primary-fixed transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="52.4 186.4" stroke-dashoffset="-186" stroke-width="10"></circle>
+
+</svg>
+
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+
+<span class="font-headline-md text-headline-md font-bold text-on-surface">1.04</span>
+
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider font-semibold">Equity Index</span>
+
+</div>
+
+</div>
+
+<!-- Legend -->
+
+<div class="grid grid-cols-2 gap-2 mt-space-sm font-label-sm text-label-sm">
+
+<div class="flex items-center gap-2 text-on-surface">
+
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_#d0bcff]"></span>
+
+<span>Riddhi (28%)</span>
+
+</div>
+
+<div class="flex items-center gap-2 text-on-surface">
+
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_8px_#f59e0b]"></span>
+
+<span>Anushka (26%)</span>
+
+</div>
+
+<div class="flex items-center gap-2 text-on-surface">
+
+<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_#ffb4a9]"></span>
+
+<span>Om (24%)</span>
+
+</div>
+
+<div class="flex items-center gap-2 text-on-surface">
+
+<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed shadow-[0_0_8px_#e9ddff]"></span>
+
+<span>Rohan (22%)</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mt-space-md p-3 rounded-2xl bg-surface-container-high/70 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant border border-white/10 shadow-sm">
+
+<span>Standard deviation: 2.1%</span>
+
+<span class="text-tertiary font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Zero Slacking Detected</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STORY PHASE 4: DEADLINES BECOME PREDICTABLE & CHAOS BECOMES PROGRESS -->
+
+<div class="mb-space-xl relative">
+
+<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
+
+<div class="flex items-center gap-3">
+
+<span class="font-headline-md text-headline-md text-secondary font-bold">04</span>
+
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Deadlines Become Predictable & Chaos Becomes Progress</h3>
+
+</div>
+
+<div class="px-3 py-1 rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm flex items-center gap-1.5 border border-tertiary/30 shadow-[0_0_12px_rgba(245,158,11,0.25)]">
+
+<span class="material-symbols-outlined text-[16px]">verified</span>
+
+            Launch Confidence: 98.7%
+
+          </div>
+
+</div>
+
+<div class="p-space-lg rounded-3xl bg-surface-container-low shadow-2xl relative overflow-hidden border border-white/10">
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+
+<!-- Metric 1 -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div>
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Burn-up Predictability</span>
+
+<p class="font-headline-lg text-headline-lg text-primary font-bold mt-1 drop-shadow-[0_0_12px_rgba(208,188,255,0.4)]">99.2%</p>
+
+</div>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Zero deadline creep over 3 weeks of continuous sprint cycles.</p>
+
+</div>
+
+<!-- Metric 2 -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div>
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Unplanned Commits</span>
+
+<p class="font-headline-lg text-headline-lg text-tertiary font-bold mt-1 drop-shadow-[0_0_12px_rgba(245,158,11,0.4)]">-84%</p>
+
+</div>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Proactive peer nudges eliminated last-minute scramble PRs.</p>
+
+</div>
+
+<!-- Metric 3 -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div>
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Collective Morale</span>
+
+<p class="font-headline-lg text-headline-lg text-secondary font-bold mt-1 drop-shadow-[0_0_12px_rgba(255,180,169,0.35)]">4.9/5</p>
+
+</div>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Self-reported studio satisfaction across all cohort members.</p>
+
+</div>
+
+<!-- Metric 4 -->
+
+<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<div>
+
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Delivery Time to Grade</span>
+
+<p class="font-headline-lg text-headline-lg text-on-surface font-bold mt-1 drop-shadow-[0_0_12px_rgba(232,223,241,0.3)]">-36 hrs</p>
+
+</div>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Submitting ahead of scheduled faculty jury review deadline.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STORY PHASE 5: PROJECT VAULT DIGITAL SHELF -->
+
+<div class="relative">
+
+<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
+
+<div class="flex items-center gap-3">
+
+<span class="font-headline-md text-headline-md text-primary font-bold">05</span>
+
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">The Interactive Project Vault</h3>
+
+</div>
+
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase font-semibold">Hover to inspect physical deliverables</span>
+
+</div>
+
+<!-- 3D Digital Shelf Container with 3D Tilt -->
+
+<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-2xl relative border border-white/10">
+
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-md pt-6 pb-2">
+
+<!-- Folder 1: Research -->
+
+<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
+
+<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-primary-container/20 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-primary/50">
+
+<div class="sheen"></div>
+
+<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+
+<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-primary transition-colors absolute top-0 left-4"></div>
+
+<div class="flex justify-between items-start mt-2">
+
+<span class="material-symbols-outlined text-primary text-[28px] drop-shadow-[0_0_8px_rgba(208,188,255,0.4)]">biotech</span>
+
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-[10px] border border-primary/20 font-bold">14 Files</span>
+
+</div>
+
+<div>
+
+<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Research</span>
+
+<span class="font-body-sm text-[11px] text-outline">Personas & Citations</span>
+
+</div>
+
+</div>
+
+<div class="w-3/4 h-2 bg-primary/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+
+</div>
+
+<!-- Folder 2: Design -->
+
+<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
+
+<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-tertiary-container/25 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-tertiary/50">
+
+<div class="sheen"></div>
+
+<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+
+<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-tertiary transition-colors absolute top-0 left-4"></div>
+
+<div class="flex justify-between items-start mt-2">
+
+<span class="material-symbols-outlined text-tertiary text-[28px] drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]">palette</span>
+
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-tertiary font-label-sm text-[10px] border border-tertiary/20 font-bold">48 Canvas</span>
+
+</div>
+
+<div>
+
+<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Design</span>
+
+<span class="font-body-sm text-[11px] text-outline">Figma Spec v4.0</span>
+
+</div>
+
+</div>
+
+<div class="w-3/4 h-2 bg-tertiary/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+
+</div>
+
+<!-- Folder 3: Code -->
+
+<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
+
+<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-secondary-container/35 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-secondary/50">
+
+<div class="sheen"></div>
+
+<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+
+<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-secondary transition-colors absolute top-0 left-4"></div>
+
+<div class="flex justify-between items-start mt-2">
+
+<span class="material-symbols-outlined text-secondary text-[28px] drop-shadow-[0_0_8px_rgba(255,180,169,0.35)]">terminal</span>
+
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-label-sm text-[10px] border border-secondary/20 font-bold">Main [Merged]</span>
+
+</div>
+
+<div>
+
+<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Code</span>
+
+<span class="font-body-sm text-[11px] text-outline">NextJS + Edge API</span>
+
+</div>
+
+</div>
+
+<div class="w-3/4 h-2 bg-secondary/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+
+</div>
+
+<!-- Folder 4: PPT -->
+
+<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
+
+<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-primary-container/20 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-primary-fixed/50">
+
+<div class="sheen"></div>
+
+<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+
+<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-primary-fixed transition-colors absolute top-0 left-4"></div>
+
+<div class="flex justify-between items-start mt-2">
+
+<span class="material-symbols-outlined text-primary-fixed text-[28px] drop-shadow-[0_0_8px_rgba(233,221,255,0.4)]">slideshow</span>
+
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary-fixed font-label-sm text-[10px] border border-primary-fixed/20 font-bold">24 Slides</span>
+
+</div>
+
+<div>
+
+<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">PPT</span>
+
+<span class="font-body-sm text-[11px] text-outline">16:9 Presentation Deck</span>
+
+</div>
+
+</div>
+
+<div class="w-3/4 h-2 bg-primary-fixed/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+
+</div>
+
+<!-- Folder 5: Submission -->
+
+<div class="group cursor-pointer flex flex-col items-center col-span-2 sm:col-span-1 vault-hover-shimmer">
+
+<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-tertiary-container/35 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-tertiary/60">
+
+<div class="sheen"></div>
+
+<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+
+<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-tertiary transition-colors absolute top-0 left-4"></div>
+
+<div class="flex justify-between items-start mt-2">
+
+<span class="material-symbols-outlined text-tertiary text-[28px] drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]">inventory_2</span>
+
+<span class="px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label-sm text-[10px] font-bold shadow-[0_0_8px_#f59e0b]">READY</span>
+
+</div>
+
+<div>
+
+<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Submission</span>
+
+<span class="font-body-sm text-[11px] text-outline">Final Archive .ZIP (2.4 GB)</span>
+
+</div>
+
+</div>
+
+<div class="w-3/4 h-2 bg-tertiary/25 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+
+</div>
+
+</div>
+
+<!-- Bottom Digital Shelf Beam -->
+
+<div class="w-full h-3 rounded-full bg-gradient-to-r from-surface-container via-surface-container-highest to-surface-container mt-4 shadow-inner border-t border-white/10"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PHOTO RICH SECTION: REAL STUDENT CREATIVE PRODUCTION -->
+
+<section class="max-w-[1800px] mx-auto py-space-xl">
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+
+<!-- Photo Card 1 -->
+
+<div class="tilt-card relative rounded-3xl overflow-hidden h-96 group shadow-2xl border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<img class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" data-alt="A focused female architecture and interaction student working inside a dimly lit creative lab at night, illuminated by the violet ambient glow of multiple high resolution curved monitors showing 3D spatial models and wireframes, cinematic editorial aesthetic, deep obsidian tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOn021YYV7KM9RgYAeBtPN7WACsJlaR8eW4Tq1IQ5t8XxP8FAXOu8Hfu3YJQGTDk-kM9st4NrCyyEiu-9wlOacvRVEo2bFFfFM9pSepZrXy-2Vh_J5Z46BOCPA-MVanYivS8QwWUOhTvJD9FHmuWK_9oEgYqyxe1wx7C9oGW4VdcvDeBNlI6o4koBwJ8QMC4JLpT-3z7dlfV9K9ZIMkbdV7u65q_tEU5utE-CIXOBlfPMi3aHjS7UnMw"/>
+
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent p-space-md flex flex-col justify-end pointer-events-none">
+
+<span class="font-label-sm text-label-sm text-tertiary tracking-wider uppercase font-semibold">Studio Focus</span>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1 font-bold">Autonomous Workspaces</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Everyone knows their slice. Zero synchronous micromanagement.</p>
+
+</div>
+
+</div>
+
+<!-- Photo Card 2 -->
+
+<div class="tilt-card relative rounded-3xl overflow-hidden h-96 group shadow-2xl border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<img class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" data-alt="Four diverse university design and engineering students gathered around a high-tech studio work table inspecting an illuminated physical prototype and tablet screens, golden ambient side lighting, soft violet shadows, high contrast editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr-PHRavxbjP6flPD6VD3wF4H2lq_SBSmFostf9F18M9SigYTPHfywW1EwlYqgRIZXhy6iTJ5BqjsErmTD-k8RihHJjZUUFDUNw5a2P3CV2fiTZ5YfbKf0ZLqYSdJ2HYPK2WWEAxFt2_KXXcRSwaOFWnW_nyE-qWqf8w-jvRQPT3ijuHFZWuIkFFMSK3ce8sELrlnPRCX8GDLIPXCpgYcF0EuUa5ufelXOizSZ6W8TRXeW-2DWdY4cDw"/>
+
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent p-space-md flex flex-col justify-end pointer-events-none">
+
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">Synchronized Crit</span>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1 font-bold">Real-Time Team Orbit</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Instant visibility when someone hits a technical wall or needs an asset.</p>
+
+</div>
+
+</div>
+
+<!-- Photo Card 3 -->
+
+<div class="tilt-card relative rounded-3xl overflow-hidden h-96 group shadow-2xl border border-white/10 cursor-pointer">
+
+<div class="sheen"></div>
+
+<img class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" data-alt="A male engineering student presenting an interactive spatial software dashboard on a massive projection wall to university jurors and peers, confident stance, volumetric light beams, dark chromatic aesthetic, atmospheric film still." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9ypbb8PmLDNV9ZpVWGCHp0IfBI_LpNDgrYI53-9tpDMIPt7RTqA0SOsPjrnrv1wwOmWUh2dom1jyoL8L2vWhJj0MH6S_ajVAjOPwK2i0HrWPmikiRpc-VkOfoNpM0ii8bp-PW6Juc1HatRQwzf8iEVDs0kP513ThzXhATx3D23N99T9oEbpSHLkVSS8mz_likn0OfI7XEaApLBeikn8fHmH1VS-jMiGLQqoCKD0ekxc9cabP9OuF52g"/>
+
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent p-space-md flex flex-col justify-end pointer-events-none">
+
+<span class="font-label-sm text-label-sm text-secondary tracking-wider uppercase font-semibold">Jury Defense</span>
+
+<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1 font-bold">Verified Audit Trail</h4>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Every commit and asset time-stamped. Transparent attribution for grading.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CALL TO ACTION: FINAL ELEVATION CARRIER -->
+
+<section class="max-w-[1800px] mx-auto pt-space-lg pb-space-xl">
+
+<div class="tilt-card p-space-lg lg:p-space-xl rounded-3xl bg-surface-container relative overflow-hidden shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-space-lg border border-white/15">
+
+<div class="sheen"></div>
+
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/15 rounded-full blur-[110px] pointer-events-none"></div>
+
+<div class="absolute -bottom-20 -left-20 w-80 h-80 bg-tertiary/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+<div class="flex flex-col max-w-2xl relative z-10">
+
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest font-semibold mb-2">Ready to Rescue Your Semester?</span>
+
+<h3 class="font-display-lg text-display-lg text-on-surface uppercase tracking-tight leading-tight font-bold">Build Like A Studio. Submit With Pride.</h3>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs font-normal">
+
+            Equip your squad with ProjectMate today. Free for all verified university students and design cohorts.
+
+          </p>
+
+</div>
+
+<div class="flex flex-col sm:flex-row items-center gap-space-sm relative z-10 shrink-0 w-full lg:w-auto">
+
+<button class="btn-3d w-full sm:w-auto px-8 py-4 rounded-full bg-primary text-on-primary font-label-lg text-label-lg tracking-wider uppercase shadow-[0_6px_0_0_#6d3bd7,0_16px_32px_-4px_rgba(139,92,246,0.6)] text-center cursor-pointer font-bold" type="button">
+
+            Launch Your Squad
+
+          </button>
+
+<a class="btn-3d w-full sm:w-auto px-6 py-4 rounded-full bg-surface-container-high text-on-surface hover:text-primary font-label-lg text-label-lg tracking-wider uppercase transition-colors text-center border border-white/10 hover:border-primary/40 cursor-pointer" data-path="command-hub" href="command-hub.html">
+
+            View Live Hub
+
+          </a>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</div></main><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE 2025</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span></div></div></footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const htmlEl = document.documentElement;
+    const navBtn = document.getElementById('navThemeToggle');
+    if (!navBtn) return;
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
+    } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
+    }
+    navBtn.addEventListener('click', () => {
+        if (htmlEl.classList.contains('dark')) {
+            htmlEl.classList.remove('dark');
+            htmlEl.classList.add('light');
+            localStorage.setItem('theme', 'light');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
+        } else {
+            htmlEl.classList.add('dark');
+            htmlEl.classList.remove('light');
+            localStorage.setItem('theme', 'dark');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
+        }
+    });
+});
+</script>
+
+<!-- Task Details Modal -->
+<div id="taskModal" class="fixed inset-0 z-[100] hidden items-center justify-center pointer-events-none">
+  <!-- Backdrop -->
+  <div id="taskModalBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
+  
+  <!-- Modal Content -->
+  <div id="taskModalContent" class="relative bg-surface-container-high/90 backdrop-blur-2xl border border-white/10 p-space-lg rounded-3xl shadow-2xl max-w-lg w-full mx-4 transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto flex flex-col gap-space-md">
+    <div class="flex items-start justify-between">
+      <div>
+        <span id="modalCategory" class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Category</span>
+        <h3 id="modalTitle" class="font-headline-md text-headline-md text-on-surface mt-1 font-bold">Task Title</h3>
+      </div>
+      <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:text-primary transition-colors border border-white/10 hover:border-primary/40 cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+    
+    <div class="flex items-center gap-2">
+      <span id="modalStatus" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[12px] font-semibold shadow-sm">Status</span>
+      <span id="modalTime" class="text-outline font-label-sm text-[12px]">Est. Time</span>
+    </div>
+    
+    <div class="bg-surface-container/50 border border-white/5 rounded-2xl p-space-md mt-2">
+      <h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-2">Description</h4>
+      <p id="modalDesc" class="font-body-md text-body-md text-on-surface-variant">Description goes here...</p>
+    </div>
+    
+    <div class="flex items-center justify-end gap-space-sm mt-4">
+      <button class="px-6 py-2.5 rounded-full bg-primary/10 text-primary font-label-md hover:bg-primary/20 transition-colors border border-primary/20">Assign to me</button>
+      <button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-label-md shadow-[0_4px_12px_rgba(208,188,255,0.25)] hover:shadow-[0_6px_16px_rgba(208,188,255,0.4)] transition-all">Start Task</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Modal Logic
+    const modal = document.getElementById('taskModal');
+    const backdrop = document.getElementById('taskModalBackdrop');
+    const content = document.getElementById('taskModalContent');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    if (modal && backdrop && content && closeBtn) {
+        const openModal = (title, category, status, time, desc) => {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalCategory').textContent = category;
+            document.getElementById('modalStatus').textContent = status;
+            document.getElementById('modalTime').textContent = time;
+            document.getElementById('modalDesc').textContent = desc;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('opacity-0', 'scale-95');
+            }, 10);
+        };
+
+        const closeModal = () => {
+            backdrop.classList.add('opacity-0');
+            content.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h4')?.textContent || 'Task Details';
+                const catEl = card.querySelector('span.text-outline');
+                const category = catEl ? catEl.textContent : 'Task';
+                const statusEl = card.querySelector('span.bg-secondary-container, span.bg-primary-container, span.bg-tertiary-container, span.bg-surface-container-highest');
+                const status = statusEl ? statusEl.textContent : 'Pending';
+                const desc = card.querySelector('p')?.textContent || 'No description provided.';
+                const timeEl = card.querySelector('.mt-space-md > span:last-child');
+                const time = timeEl ? timeEl.textContent : '';
+
+                openModal(title, category, status, time, desc);
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>

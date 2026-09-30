@@ -4,233 +4,9 @@
 
 <html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;background-color:#0d0b12;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
-
-
-/* Comprehensive 3D Tilt & Specular Physics Engine */
-
-.tilt-card {
-
-  position: relative;
-
-  transform-style: preserve-3d;
-
-  will-change: transform, box-shadow;
-
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-
-}
-
-.tilt-card .sheen {
-
-  position: absolute;
-
-  inset: 0;
-
-  border-radius: inherit;
-
-  pointer-events: none;
-
-  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.18) 0%, transparent 62%);
-
-  opacity: 0;
-
-  transition: opacity 0.35s ease;
-
-  z-index: 30;
-
-}
-
-.tilt-card:hover .sheen {
-
-  opacity: 1;
-
-}
-
-.tilt-card:hover {
-
-  box-shadow: 0 24px 50px -10px rgba(139, 92, 246, 0.32), 0 0 30px 2px rgba(245, 158, 11, 0.16);
-
-  border-color: rgba(208, 188, 255, 0.35) !important;
-
-}
-
-
-
-/* Tactile 3D Action Buttons */
-
-.btn-3d {
-
-  position: relative;
-
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  transform-style: preserve-3d;
-
-}
-
-.btn-3d:hover {
-
-  transform: translateY(-3px) scale(1.02);
-
-  box-shadow: 0 12px 28px -3px rgba(160, 120, 255, 0.55), 0 0 20px 2px rgba(245, 158, 11, 0.35);
-
-}
-
-.btn-3d:active {
-
-  transform: translateY(2px) scale(0.95);
-
-  box-shadow: 0 2px 10px -1px rgba(160, 120, 255, 0.4);
-
-}
-
-
-
-/* Hyper-Animated Volumetric 3D Floating Orbs */
-
-@keyframes floatAmbient1 {
-
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-
-  33% { transform: translate3d(60px, -45px, 40px) scale(1.14) rotate(4deg); }
-
-  66% { transform: translate3d(-40px, 35px, -20px) scale(0.92) rotate(-4deg); }
-
-}
-
-@keyframes floatAmbient2 {
-
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-
-  33% { transform: translate3d(-50px, 55px, -30px) scale(0.9) rotate(-6deg); }
-
-  66% { transform: translate3d(45px, -30px, 20px) scale(1.12) rotate(5deg); }
-
-}
-
-@keyframes floatAmbient3 {
-
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-
-  50% { transform: translate3d(50px, 40px, 50px) scale(1.1); }
-
-}
-
-@keyframes floatAmbientCyan {
-
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-
-  50% { transform: translate3d(-35px, -50px, 20px) scale(1.18); }
-
-}
-
-.ambient-drift-1 { animation: floatAmbient1 16s ease-in-out infinite; }
-
-.ambient-drift-2 { animation: floatAmbient2 20s ease-in-out infinite; }
-
-.ambient-drift-3 { animation: floatAmbient3 18s ease-in-out infinite; }
-
-.ambient-drift-cyan { animation: floatAmbientCyan 22s ease-in-out infinite; }
-
-
-
-/* Subtle floating badge sway */
-
-@keyframes floatGentle {
-
-  0%, 100% { transform: translateY(0); }
-
-  50% { transform: translateY(-7px); }
-
-}
-
-.animate-float { animation: floatGentle 4.5s ease-in-out infinite; }
-
-.animate-float-delayed { animation: floatGentle 5.5s ease-in-out 1.2s infinite; }
-
-
-
-/* 3D Radar Sweep for Fair Load Radar */
-
-@keyframes radarSweep {
-
-  0% { transform: rotate(0deg); }
-
-  100% { transform: rotate(360deg); }
-
-}
-
-.animate-radar-sweep {
-
-  animation: radarSweep 6s linear infinite;
-
-  transform-origin: 50% 50%;
-
-}
-
-
-
-/* Pulsing animated SVG connection conduits */
-
-@keyframes conduitDash {
-
-  to {
-
-    stroke-dashoffset: -40;
-
-  }
-
-}
-
-.conduit-flow {
-
-  animation: conduitDash 2s linear infinite;
-
-}
-
-
-
-/* Shimmer on Interactive Vault Cards */
-
-@keyframes vaultShimmer {
-
-  0% { transform: translateX(-150%) skewX(-15deg); }
-
-  100% { transform: translateX(250%) skewX(-15deg); }
-
-}
-
-.vault-hover-shimmer:hover .shimmer-bar {
-
-  animation: vaultShimmer 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-
-}
-
-
-
-/* 3D Hero Title Perspective Depth */
-
-.hero-3d-text {
-
-  text-shadow: 0 10px 30px rgba(160, 120, 255, 0.3), 0 2px 4px rgba(0,0,0,0.8);
-
-  transition: transform 0.25s ease, text-shadow 0.25s ease;
-
-  transform-style: preserve-3d;
-
-}
-
-.hero-3d-text:hover {
-
-  transform: perspective(800px) rotateX(4deg) translateZ(10px);
-
-  text-shadow: 0 18px 45px rgba(208, 188, 255, 0.45), 0 0 35px rgba(245, 158, 11, 0.35);
-
-}
-
-</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><style>
 :root {
   --c-on-secondary-container: 255 159 145;
   --c-inverse-on-surface: 51 46 59;
@@ -409,1022 +185,836 @@ tailwind.config = {
   }
 }
 </script>
-</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-white min-h-screen relative overflow-x-hidden"><header class="fixed top-0 left-0 right-0 z-50 px-gutter-mobile lg:px-margin pt-space-sm"><div class="h-20 w-full max-w-[1800px] mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"><div class="flex items-center gap-space-sm justify-start overflow-hidden"><img alt="ProjectMate Emblem" class="h-8 w-auto object-contain transition-transform hover:scale-105 duration-300 drop-shadow-[0_0_12px_rgba(208,188,255,0.45)]" src="https://lh3.googleusercontent.com/aida/AEtjO1WR7L2-u7mjNh8k0o7Tivl3NXnjQSHm0cSn_R3mlkAWY_eqT5XJmm_4WC7dwcdR0kY6WU-ueXAPxeX7U-hUb59vRJxhFGX_R_7cQ3sxVTU1dbBZ7ZvLgc7WROohwtyCvoJKttx8lRahgvZ05tMfodgBx027JmQD8MFZ092YUhjvX5isnNmhTbbs-HIXGKB1NCVHdospV_IzoJrGbeZIX9q5m_q_oOrzta_7zZyHIv6RVtP0h5bGmKmNyrkE"/><span class="font-headline-md text-headline-md tracking-tight uppercase text-on-surface select-none">PROJECTMATE</span></div><div class="hidden xl:flex items-center bg-surface-container/70 flex-none backdrop-blur-2xl rounded-full p-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10"><nav class="flex items-center gap-1 whitespace-nowrap" data-active-classes="bg-primary-container text-white rounded-full"><a aria-current="page" class="px-3 2xl:px-4 py-1.5 font-label-md transition-all bg-primary-container text-white rounded-full shadow-[0_0_16px_rgba(139,92,246,0.6)]" data-path="overview" href="index.html">Overview</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="command-hub" href="command-hub.html">Command Hub</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="task-constellation" href="task-constellation.html">Task Constellation</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="team-orbit" href="team-orbit.html">Team Orbit</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="journey" href="journey.html">Journey</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="emergency-sos" href="emergency-sos.html">Emergency SOS</a></nav></div><div class="flex items-center gap-2 justify-end">
+</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen relative overflow-x-hidden"><header class="fixed top-0 left-0 right-0 z-50 px-gutter-mobile lg:px-margin pt-space-sm"><div class="h-20 w-full max-w-[1800px] mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"><div class="flex items-center gap-space-sm justify-start overflow-hidden"><img alt="ProjectMate Emblem" class="h-8 w-auto object-contain transition-transform hover:scale-105 duration-300 drop-shadow-[0_0_12px_rgba(208,188,255,0.45)]" src="https://lh3.googleusercontent.com/aida/AEtjO1WR7L2-u7mjNh8k0o7Tivl3NXnjQSHm0cSn_R3mlkAWY_eqT5XJmm_4WC7dwcdR0kY6WU-ueXAPxeX7U-hUb59vRJxhFGX_R_7cQ3sxVTU1dbBZ7ZvLgc7WROohwtyCvoJKttx8lRahgvZ05tMfodgBx027JmQD8MFZ092YUhjvX5isnNmhTbbs-HIXGKB1NCVHdospV_IzoJrGbeZIX9q5m_q_oOrzta_7zZyHIv6RVtP0h5bGmKmNyrkE"/><span class="font-headline-md text-headline-md tracking-tight uppercase text-on-surface select-none">PROJECTMATE</span></div><div class="hidden xl:flex items-center bg-surface-container/70 flex-none backdrop-blur-2xl rounded-full p-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10"><nav class="flex items-center gap-1 whitespace-nowrap" data-active-classes="bg-primary-container text-white rounded-full"><a class="px-3 2xl:px-4 py-1.5 font-label-md transition-all bg-primary-container text-white rounded-full shadow-[0_0_16px_rgba(139,92,246,0.6)]" data-path="overview" href="overview.html">Overview</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="command-hub" href="command-hub.html">Command Hub</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="task-constellation" href="task-constellation.html">Task Constellation</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="team-orbit" href="team-orbit.html">Team Orbit</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="journey" href="journey.html">Journey</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="emergency-sos" href="emergency-sos.html">Emergency SOS</a></nav></div><div class="flex items-center gap-2 justify-end">
 <button id="navThemeToggle" class="w-10 h-10 rounded-full bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high flex items-center justify-center border border-white/10 transition-all text-on-surface" title="Toggle Theme"><span class="material-symbols-outlined text-[18px]">light_mode</span></button>
 <button class="flex items-center gap-2 px-3 py-2 bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant hover:text-on-surface border border-white/10" type="button"><span class="material-symbols-outlined text-[18px]">search</span><kbd class="hidden md:inline font-mono text-[10px] text-on-surface">⌘K</kbd></button>
 <div class="w-10 h-10 flex items-center justify-center bg-surface-container/80 backdrop-blur-xl rounded-full border border-white/10"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span></div>
 <a href="login.html" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-[0_0_12px_rgba(208,188,255,0.35)] hover:scale-105 transition-transform"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></a>
-</div></div></header><main class="w-full pt-20 pb-32 bg-surface"><div class="flex flex-col w-full overflow-hidden px-gutter-mobile lg:px-margin">
+</div></div></header><main class="w-full pt-20 pb-32 bg-surface"><div class="flex flex-col w-full relative select-none">
 
-<!-- Volumetric 3D Ambient Glowing Orbs -->
+<!-- Atmospheric Background Canvas & Dynamic Shader Layer -->
 
-<div class="relative w-full">
+<div class="absolute inset-0 -top-24 w-full h-[120vh] overflow-hidden pointer-events-none z-0">
 
-<div class="absolute -top-40 left-1/4 w-[680px] h-[680px] bg-primary-container/25 rounded-full blur-[150px] pointer-events-none -z-10 ambient-drift-1"></div>
+<!-- STITCH_SHADER_START:ANIMATION_12 class="absolute inset-0 w-full h-full pointer-events-none opacity-80" -->
 
-<div class="absolute top-36 right-4 w-[540px] h-[540px] bg-tertiary/20 rounded-full blur-[140px] pointer-events-none -z-10 ambient-drift-2"></div>
+<div class="absolute inset-0 w-full h-full pointer-events-none opacity-80" style="display:block;">
 
-<div class="absolute top-[800px] left-8 w-[580px] h-[580px] bg-[#06b6d4]/15 rounded-full blur-[160px] pointer-events-none -z-10 ambient-drift-cyan"></div>
+<canvas id="shader-canvas-ANIMATION_12" style="display:block;width:100%;height:100%"></canvas>
 
-<div class="absolute top-[1700px] right-1/12 w-[620px] h-[620px] bg-primary/18 rounded-full blur-[160px] pointer-events-none -z-10 ambient-drift-3"></div>
+<script>
 
-<div class="absolute top-[2600px] left-1/6 w-[560px] h-[560px] bg-tertiary/18 rounded-full blur-[150px] pointer-events-none -z-10 ambient-drift-2"></div>
+(function() {
 
-<div class="absolute top-[3400px] right-1/4 w-[650px] h-[650px] bg-primary-container/20 rounded-full blur-[170px] pointer-events-none -z-10 ambient-drift-1"></div>
+  const canvas = document.getElementById('shader-canvas-ANIMATION_12');
 
-<!-- HERO SECTION: Asymmetric Editorial Canvas with 3D Depth -->
 
-<section class="max-w-[1800px] mx-auto pt-space-md lg:pt-space-xl pb-space-xl">
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
 
-<!-- Hero Left Column: Editorial Headline -->
+  // This fires on initial layout and whenever the element is resized.
 
-<div class="lg:col-span-7 flex flex-col z-10">
+  function syncSize() {
 
-<div class="inline-flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container-high/80 backdrop-blur-md w-fit mb-space-md shadow-lg border border-white/10 animate-float">
+    const w = canvas.clientWidth  || 1280;
 
-<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+    const h = canvas.clientHeight || 720;
 
-<span class="font-label-sm text-label-sm tracking-widest uppercase text-primary-fixed">Project Management for Student Teams</span>
+    if (canvas.width !== w || canvas.height !== h) {
+
+      canvas.width  = w;
+
+      canvas.height = h;
+
+    }
+
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+
+    new ResizeObserver(syncSize).observe(canvas);
+
+  }
+
+  syncSize();
+
+
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+  if (!gl) return;
+
+  const vs = `attribute vec2 a_position;
+
+varying vec2 v_texCoord;
+
+void main() {
+
+  v_texCoord = a_position * 0.5 + 0.5;
+
+  gl_Position = vec4(a_position, 0.0, 1.0);
+
+}`;
+
+  const fs = `precision highp float;
+
+uniform float u_time;
+
+uniform vec2 u_resolution;
+
+uniform vec2 u_mouse;
+
+varying vec2 v_texCoord;
+
+
+
+// Simplex-style 2D hash & noise
+
+vec2 hash(vec2 p) {
+
+    p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+
+    return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+
+}
+
+
+
+float noise(vec2 p) {
+
+    vec2 i = floor(p);
+
+    vec2 f = fract(p);
+
+    vec2 u = f * f * (3.0 - 2.0 * f);
+
+    return mix(mix(dot(hash(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0)),
+
+                   dot(hash(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
+
+               mix(dot(hash(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),
+
+                   dot(hash(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x), u.y);
+
+}
+
+
+
+void main() {
+
+    vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.y, u_resolution.x);
+
+    vec2 mouse = (u_mouse - 0.5 * u_resolution) / min(u_resolution.y, u_resolution.x);
+
+    
+
+    // Interactive mouse distortion & cursor magic trail effect
+
+    float mouseDist = length(uv - mouse);
+
+    float mouseMagic = exp(-mouseDist * 4.5);
+
+    uv += (uv - mouse) * (mouseMagic * 0.15);
+
+
+
+    float t = u_time * 0.5;
+
+
+
+    // Atmospheric deep cosmic velvet background
+
+    vec3 col = vec3(0.059, 0.047, 0.082); // #0F0D15
+
+
+
+    // Moving nebula swirls
+
+    float n1 = noise(uv * 2.2 + vec2(t * 0.25, -t * 0.18));
+
+    float n2 = noise(uv * 4.5 - vec2(t * 0.15, t * 0.3));
+
+    float nebula = smoothstep(-0.2, 0.7, n1 * 0.6 + n2 * 0.4);
+
+
+
+    // Brand color palette
+
+    vec3 violet = vec3(0.545, 0.361, 0.965); // #8B5CF6
+
+    vec3 violetLight = vec3(0.655, 0.545, 0.980); // #A78BFA
+
+    vec3 coral = vec3(0.976, 0.451, 0.384);  // #F97362
+
+    vec3 warmYellow = vec3(0.976, 0.780, 0.310); // #F9C74F
+
+    vec3 cyanGlow = vec3(0.29, 0.87, 0.82);
+
+
+
+    col += mix(violet, coral, clamp(uv.x + 0.5 + sin(t*0.7)*0.3, 0.0, 1.0)) * (nebula * 0.45);
+
+
+
+    // Glowing orbital rings with mouse interaction
+
+    float r = length(uv);
+
+    for (int i = 0; i < 3; i++) {
+
+        float fi = float(i);
+
+        float radius = 0.35 + fi * 0.22 + sin(t * 0.8 + fi * 1.5) * 0.04;
+
+        float d = abs(r - radius);
+
+        float ring = smoothstep(0.015, 0.001, d);
+
+        col += mix(violetLight, coral, float(i) / 2.0) * ring * 0.6;
+
+    }
+
+
+
+    // Interactive cursor sparkling star / magical gravity well
+
+    col += mix(coral, warmYellow, 0.5 + 0.5 * sin(t * 3.0)) * mouseMagic * 0.85;
+
+    col += vec3(1.0, 0.95, 0.9) * smoothstep(0.06, 0.005, mouseDist) * 0.9;
+
+
+
+    // Subtle twinkling constellation points
+
+    vec2 grid = fract(uv * 8.0) - 0.5;
+
+    vec2 id = floor(uv * 8.0);
+
+    float ptNoise = sin(dot(id, vec2(12.9898, 78.233)) * 43758.5453 + t * 2.0);
+
+    if (ptNoise > 0.82) {
+
+        float spark = smoothstep(0.04, 0.005, length(grid));
+
+        col += mix(violetLight, warmYellow, 0.5 + 0.5 * ptNoise) * spark * 0.7;
+
+    }
+
+
+
+    // Vignette
+
+    col *= clamp(1.2 - r * 0.9, 0.0, 1.0);
+
+
+
+    gl_FragColor = vec4(col, 1.0);
+
+}`;
+
+  function cs(type, src) {
+
+    const s = gl.createShader(type);
+
+    gl.shaderSource(s, src);
+
+    gl.compileShader(s);
+
+    return s;
+
+  }
+
+  const prog = gl.createProgram();
+
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+
+  gl.linkProgram(prog);
+
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+  const pos = gl.getAttribLocation(prog, 'a_position');
+
+  gl.enableVertexAttribArray(pos);
+
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+
+  window.addEventListener('mousemove', (event) => {
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (rect.width && rect.height) {
+
+      const nx = (event.clientX - rect.left) / rect.width;
+
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+
+      mouse.x = nx * canvas.width;
+
+      mouse.y = ny * canvas.height;
+
+    }
+
+  });
+
+
+
+  function render(t) {
+
+    if (typeof ResizeObserver === 'undefined') syncSize();
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    requestAnimationFrame(render);
+
+  }
+
+  render(0);
+
+})();
+
+</script>
 
 </div>
 
-<h1 class="hero-3d-text font-display-xl text-display-xl tracking-tighter uppercase text-on-surface leading-[0.92] select-none flex flex-row flex-wrap gap-x-6 cursor-default">
+<!-- STITCH_SHADER_END:ANIMATION_12 -->
 
-<span>Make</span>
+<!-- Ambient Radial Light Beacons -->
 
-<span class="bg-gradient-to-r from-primary-container via-primary to-tertiary bg-clip-text text-transparent drop-shadow-[0_12px_36px_rgba(139,92,246,0.45)]">Teamwork</span>
+<div class="absolute -top-32 -left-32 w-[680px] h-[680px] rounded-full bg-primary-container/15 blur-[120px] pointer-events-none"></div>
 
-<span>Actually</span>
+<div class="absolute top-1/3 -right-28 w-[580px] h-[580px] rounded-full bg-secondary-container/20 blur-[130px] pointer-events-none"></div>
 
-<span>Work.</span>
+<div class="absolute bottom-10 left-1/4 w-[420px] h-[420px] rounded-full bg-tertiary-container/15 blur-[100px] pointer-events-none"></div>
 
-</h1>
+<!-- Fine Specular Mesh & Horizon Grid -->
 
-<p class="font-headline-sm text-headline-sm text-on-surface-variant max-w-xl mt-space-md mb-space-lg leading-relaxed font-normal">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(160,120,255,0.15),rgba(21,17,29,0))] pointer-events-none"></div>
 
-            Plan the work. Balance the workload. Survive the deadline.
+</div>
 
-            <span class="block text-body-md font-body-md text-outline mt-1 font-normal">Because high-stakes group projects shouldn’t depend on a single exhausted student.</span>
+<!-- Interactive Stardust / Celestial Particle Trail Canvas -->
 
-</p>
+<canvas class="fixed inset-0 w-full h-full pointer-events-none z-30" id="hero-stardust-canvas"></canvas>
 
-<!-- Tactile 3D Buttons & Proof Metric -->
+<!-- Hero Content Matrix -->
 
-<div class="flex flex-wrap items-center gap-space-md">
+<div class="relative z-10 w-full max-w-[1800px] mx-auto min-h-[calc(100vh-5rem)] flex flex-col justify-between pt-4 pb-12">
 
-<a class="btn-3d group relative px-7 py-3.5 rounded-full bg-primary text-on-primary font-label-lg text-label-lg tracking-wider uppercase shadow-[0_6px_0_0_#6d3bd7,0_14px_30px_-4px_rgba(139,92,246,0.55)] flex items-center gap-2" href="command-hub.html">
+<!-- Dynamic Secondary Sub-Nav Bar (Integrated Floating Tier) -->
 
-<span>Start a Project</span>
+<div class="w-full flex items-center justify-between py-2 px-space-md rounded-full bg-surface-container/60 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] mb-8">
 
-<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform duration-200">bolt</span>
+<div class="flex items-center gap-space-sm">
+
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/90 text-primary font-label-sm text-label-sm tracking-widest uppercase">
+
+<span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+
+          ORBIT SYSTEM ACTIVE
+
+        </span>
+
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+
+<span>CO-AUTHOR SYNC:</span>
+
+<span class="text-tertiary font-bold">2.4ms LATENCY</span>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-space-xs">
+
+<a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/70 transition-all flex items-center gap-1.5" href="command-hub.html">
+
+<span class="material-symbols-outlined text-[16px] text-primary">hub</span>
+
+<span>Command Hub</span>
 
 </a>
 
-<button class="btn-3d px-7 py-3.5 rounded-full bg-surface-container/70 hover:bg-surface-container-high backdrop-blur-xl text-on-surface font-label-lg text-label-lg tracking-wider uppercase shadow-lg border border-white/10 flex items-center gap-2 hover:border-tertiary/40" type="button">
+<a class="px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/70 transition-all flex items-center gap-1.5" href="command-hub.html">
 
-<span class="material-symbols-outlined text-[18px] text-tertiary animate-pulse">play_circle</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">blur_on</span>
+
+<span>Team Orbit</span>
+
+</a>
+
+<div class="h-4 w-[1px] bg-surface-container-highest mx-1"></div>
+
+<a class="px- space-sm px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface hover:bg-surface-container-highest transition-all" href="command-hub.html">Log In</a>
+
+<a class="px-4 py-1.5 rounded-full bg-primary font-label-md text-label-md text-on-primary font-bold shadow-[0_2px_12px_rgba(208,188,255,0.35)] hover:brightness-110 active:scale-95 transition-all" href="signup.html">Sign Up Free</a>
+
+</div>
+
+</div>
+
+<!-- Main Asymmetric Split Section -->
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-gutter items-center my-auto">
+
+<!-- Left Editorial Anchor (7 Cols) -->
+
+<div class="lg:col-span-7 flex flex-col items-start space-y-space-md relative z-10">
+
+<!-- Live System Marker -->
+
+<div class="inline-flex items-center gap-2.5 px-space-md py-1.5 rounded-full bg-surface-container-low/90 backdrop-blur-xl shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
+
+<span class="flex h-2 w-2 relative">
+
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+
+</span>
+
+<span class="font-label-sm text-label-sm tracking-widest text-on-surface uppercase">SYSTEMIC COLLABORATION // ORBIT 01</span>
+
+<span class="text-outline-variant font-label-sm">•</span>
+
+<span class="font-label-sm text-label-sm tracking-widest text-tertiary uppercase">AUTONOMOUS HARMONY</span>
+
+</div>
+
+<!-- Colossal Hero Typography -->
+
+<div class="space-y-0 leading-none tracking-tighter">
+
+<h1 class="flex flex-col font-display-xl text-display-xl uppercase select-none">
+
+<span class="text-on-surface tracking-[-0.04em]">MAKE</span>
+
+<span class="bg-gradient-to-r from-primary via-primary-container to-secondary bg-clip-text text-transparent font-extrabold drop-shadow-[0_4px_32px_rgba(160,120,255,0.45)]">
+
+              TEAMWORK
+
+            </span>
+
+<span class="text-on-surface tracking-[-0.03em]">ACTUALLY</span>
+
+<span class="text-on-surface/90 tracking-[-0.04em] flex items-center gap-4">
+
+              WORK.
+
+              <span class="inline-flex h-4 w-16 md:w-28 rounded-full bg-gradient-to-r from-primary to-secondary opacity-80 self-center"></span>
+
+</span>
+
+</h1>
+
+</div>
+
+<!-- Provocative Manifesto Subtitle -->
+
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl font-normal pt-2">
+
+          Plan the work. Balance the workload. Survive the deadline. Because group projects shouldn’t depend on one person.
+
+        </p>
+
+<!-- High-Impact 3D Action Strip -->
+
+<div class="pt-4 flex flex-wrap items-center gap-space-sm w-full sm:w-auto">
+
+<!-- 3D Tactile Primary Button -->
+
+<button class="group relative px-space-lg py-space-sm rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg tracking-wider uppercase transition-all duration-200 shadow-[0_4px_0_0_#5516be,0_12px_28px_-4px_rgba(160,120,255,0.55)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_1px_0_0_#5516be,0_4px_12px_rgba(160,120,255,0.3)] overflow-hidden" id="cta-project-launch" type="button">
+
+<span class="absolute inset-0 w-full h-full bg-gradient-to-b from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
+
+<span class="relative z-10 flex items-center gap-2 font-bold">
+
+<span>Start a Project</span>
+
+<span class="text-tertiary-fixed text-lg leading-none transition-transform duration-300 group-hover:rotate-45">✦</span>
+
+</span>
+
+</button>
+
+<!-- Ghost Explorer Pill -->
+
+<a class="px-space-md py-space-sm rounded-full bg-surface-container/70 backdrop-blur-xl hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg tracking-wider uppercase flex items-center gap-1.5 transition-all shadow-[0_4px_16px_rgba(0,0,0,0.3)] hover:text-primary" href="command-hub.html">
 
 <span>Explore ProjectMate</span>
+
+<span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-0.5">arrow_outward</span>
+
+</a>
+
+<!-- Student Auth Pass -->
+
+<a class="px-space-sm py-space-sm rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" href="command-hub.html">
+
+<span class="material-symbols-outlined text-[18px]">school</span>
+
+<span>Student Sign In</span>
+
+</a>
+
+</div>
+
+<!-- Live Telemetry Pill Badges -->
+
+<div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-space-xs w-full max-w-xl">
+
+<div class="px-space-sm py-2 rounded-2xl bg-surface-container-low/60 backdrop-blur-md flex flex-col justify-center shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
+
+<span class="font-headline-sm text-headline-sm font-bold text-primary">14,200+</span>
+
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Studio Crits Aced</span>
+
+</div>
+
+<div class="px-space-sm py-2 rounded-2xl bg-surface-container-low/60 backdrop-blur-md flex flex-col justify-center shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
+
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">0 Count</span>
+
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">All-Nighters Guarantee</span>
+
+</div>
+
+<div class="px-space-sm py-2 rounded-2xl bg-surface-container-low/60 backdrop-blur-md flex flex-col justify-center shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
+
+<span class="font-headline-sm text-headline-sm font-bold text-tertiary">99.4%</span>
+
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Fair Equity Score</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Right Interactive 3D Orbit Node Workspace (5 Cols) -->
+
+<div class="lg:col-span-5 relative flex justify-center items-center w-full">
+
+<!-- Glowing Core Orb Backlight -->
+
+<div class="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-primary-container via-secondary-container to-tertiary opacity-30 blur-[90px] -z-10 animate-pulse"></div>
+
+<!-- 3D Perspective Wrapper -->
+
+<div class="relative w-full max-w-lg transition-transform duration-200 ease-out [perspective:1200px]" id="hero-3d-stage">
+
+<!-- Master Floating Project Capsule -->
+
+<div class="relative w-full bg-surface-container/90 backdrop-blur-2xl rounded-lg p-space-md shadow-[0_24px_64px_rgba(0,0,0,0.7)] flex flex-col gap-space-md transition-all duration-300 [transform-style:preserve-3d]" id="interactive-card">
+
+<!-- Specular Bevel Line (Tailwind gradient highlight) -->
+
+<div class="absolute inset-x-8 top-0 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
+
+<!-- Workspace Top Bar -->
+
+<div class="flex items-center justify-between pb-space-xs">
+
+<div class="flex items-center gap-space-xs">
+
+<div class="h-3 w-3 rounded-full bg-secondary"></div>
+
+<div class="h-3 w-3 rounded-full bg-tertiary"></div>
+
+<div class="h-3 w-3 rounded-full bg-primary"></div>
+
+<span class="ml-2 font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">ARCH 402 // HYPERION PAVILION</span>
+
+</div>
+
+<!-- Live Countdown Capsule -->
+
+<div class="px-space-sm py-1 rounded-full bg-surface-container-highest/80 flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+
+<span class="material-symbols-outlined text-secondary text-[14px] animate-spin" style="animation-duration: 6s;">timer</span>
+
+<span class="font-label-sm text-label-sm text-secondary font-bold tracking-wider uppercase">Deadline in 4d 12h</span>
+
+</div>
+
+</div>
+
+<!-- Visual Media Showcase Node: Responsive 3D Canvas Mockup -->
+
+<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center group shadow-inner">
+
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80" data-alt="Futuristic architectural parametric pavilion rendering rendered in dark obsidian materials with luminous lavender light contours, neon violet wireframes, holographic student annotations, and cinematic moody studio shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMZtjtgEgWcnq74Vm_W4bRIGaunZa1cMiE5izlMgb4IjZk3YSP1OY-3CretSmst4j4-MmAFapRuMFARmRywAyWvWp48rke_TfYAaMd5KEVrfI4lbztWEAPi8AZsXeK2d_9OF07UBKtgnLGK1WQi9vFaTgbBM0wgTTagCSpHxuC11rjGyjCzNXfRR8fqcxFnCQkJXAwzPng3zIot0KCZa_vrdgekCrJG_dGTBrqKuFBJBtN7VXNBU6q-A"/>
+
+<!-- Subtle Holographic HUD Overlay -->
+
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+
+<!-- Floating Mini Status Beacon inside card -->
+
+<div class="absolute bottom-3 left-3 flex items-center gap-2 px-space-sm py-1 rounded-full bg-surface-container/90 backdrop-blur-md shadow-md">
+
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Milestone: Rhino Geometry Frozen</span>
+
+</div>
+
+<!-- Floating Live Orbiters in Canvas -->
+
+<div class="absolute top-3 right-3 flex items-center -space-x-2">
+
+<div class="w-7 h-7 rounded-full bg-primary-container p-0.5 shadow-lg relative group/avatar cursor-pointer">
+
+<div class="w-full h-full rounded-full bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-on-primary-container">RD</div>
+
+<span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-tertiary"></span>
+
+</div>
+
+<div class="w-7 h-7 rounded-full bg-secondary-container p-0.5 shadow-lg relative group/avatar cursor-pointer">
+
+<div class="w-full h-full rounded-full bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-on-secondary-container">AN</div>
+
+<span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-primary"></span>
+
+</div>
+
+<div class="w-7 h-7 rounded-full bg-tertiary-container p-0.5 shadow-lg relative group/avatar cursor-pointer">
+
+<div class="w-full h-full rounded-full bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-on-tertiary-container">OM</div>
+
+<span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-primary"></span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Smart Load-Balance Scale (The Fair Workload Engine) -->
+
+<div class="w-full rounded-2xl bg-surface-container-lowest/80 p-3 space-y-2">
+
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+
+<div class="flex items-center gap-1.5">
+
+<span class="material-symbols-outlined text-[15px] text-tertiary">balance</span>
+
+<span class="uppercase tracking-wider">Workload Equilibrium Sensor</span>
+
+</div>
+
+<span class="text-primary font-bold">PERFECT BALANCE (0.0σ)</span>
+
+</div>
+
+<!-- Real-time Equidistant Load Bars -->
+
+<div class="grid grid-cols-4 gap-2 pt-1">
+
+<!-- Member 1: Riddhi -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between items-center text-[10px] font-label-sm text-on-surface">
+
+<span>Riddhi</span>
+
+<span class="text-primary">25%</span>
+
+</div>
+
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+
+<div class="h-full bg-primary rounded-full w-full"></div>
+
+</div>
+
+</div>
+
+<!-- Member 2: Anushka -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between items-center text-[10px] font-label-sm text-on-surface">
+
+<span>Anushka</span>
+
+<span class="text-secondary">25%</span>
+
+</div>
+
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+
+<div class="h-full bg-secondary rounded-full w-full"></div>
+
+</div>
+
+</div>
+
+<!-- Member 3: Om -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between items-center text-[10px] font-label-sm text-on-surface">
+
+<span>Om</span>
+
+<span class="text-tertiary">25%</span>
+
+</div>
+
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+
+<div class="h-full bg-tertiary rounded-full w-full"></div>
+
+</div>
+
+</div>
+
+<!-- Member 4: Rohan -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between items-center text-[10px] font-label-sm text-on-surface">
+
+<span>Rohan</span>
+
+<span class="text-on-surface">25%</span>
+
+</div>
+
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+
+<div class="h-full bg-on-surface rounded-full w-full"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Mini Constellation Task Graph -->
+
+<div class="flex items-center justify-between pt-1">
+
+<div class="flex items-center gap-2">
+
+<span class="flex h-2.5 w-2.5 rounded-full bg-tertiary animate-pulse"></span>
+
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Render passes compiling in GPU cloud</span>
+
+</div>
+
+<button class="px-3 py-1 rounded-full bg-surface-container-highest hover:bg-primary-container text-on-surface hover:text-on-primary transition-all font-label-sm text-label-sm tracking-wider uppercase flex items-center gap-1">
+
+<span>View Node</span>
+
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
 
 </button>
 
 </div>
 
-<div class="flex items-center gap-space-lg mt-space-xl pt-space-md">
-
-<div class="tilt-card p-3 rounded-2xl bg-surface-container/60 backdrop-blur-md border border-white/5 flex flex-col cursor-default">
-
-<div class="sheen"></div>
-
-<span class="font-label-lg text-label-lg text-tertiary font-bold drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]">14,200+</span>
-
-<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Studio Crits Aced</span>
-
 </div>
 
-<div class="h-8 w-px bg-surface-container-highest"></div>
+<!-- Satellite Mini-Card 01: SOS Auto-Rebalancer (Floating Out of Plane) -->
 
-<div class="tilt-card p-3 rounded-2xl bg-surface-container/60 backdrop-blur-md border border-white/5 flex flex-col cursor-default">
+<div class="absolute -top-6 -right-6 px-4 py-2.5 rounded-2xl bg-surface-container-highest/95 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.6)] flex items-center gap-3 [transform:translateZ(40px)] hover:scale-105 transition-transform cursor-pointer">
 
-<div class="sheen"></div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary shadow-sm">
 
-<span class="font-label-lg text-label-lg text-secondary font-bold drop-shadow-[0_0_8px_rgba(255,180,169,0.35)]">0 All-Nighters</span>
-
-<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Engineered Metric</span>
-
-</div>
-
-<div class="h-8 w-px bg-surface-container-highest"></div>
-
-<div class="tilt-card p-3 rounded-2xl bg-surface-container/60 backdrop-blur-md border border-white/5 flex flex-col cursor-default">
-
-<div class="sheen"></div>
-
-<span class="font-label-lg text-label-lg text-primary font-bold drop-shadow-[0_0_8px_rgba(208,188,255,0.4)]">99.4%</span>
-
-<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Fair Equity Score</span>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- Hero Right Column: WebGL Preview Console & Floating Depth Cards -->
-
-<div class="lg:col-span-5 relative mt-space-lg lg:mt-0">
-
-<div class="tilt-card relative w-full h-[520px] rounded-3xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8)] bg-surface-container-lowest flex items-center justify-center border border-white/10">
-
-<div class="sheen"></div>
-
-<!-- Central Holographic Grid Console Artwork -->
-
-<div class="absolute inset-0 bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:24px_24px] opacity-25"></div>
-
-<div class="relative flex flex-col items-center justify-center text-center p-6">
-
-<div class="w-36 h-36 rounded-full bg-gradient-to-tr from-primary-container via-tertiary to-secondary/60 opacity-80 blur-2xl absolute animate-pulse"></div>
-
-<div class="w-28 h-28 rounded-full border-2 border-primary/40 flex items-center justify-center relative shadow-[0_0_32px_rgba(208,188,255,0.3)] bg-surface/50 backdrop-blur-md">
-
-<span class="material-symbols-outlined text-[48px] text-primary">view_in_ar</span>
-
-</div>
-
-<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold mt-4">Arch 402 / Hyperion Pavilion</span>
-
-<span class="font-label-sm text-label-sm text-outline">Real-Time Team Node Active</span>
-
-</div>
-
-<!-- Decorative Specular Inner Ambient Ring -->
-
-<div class="absolute inset-0 pointer-events-none rounded-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)]"></div>
-
-<!-- Floating Optical Glass Node 1: Top-Left -->
-
-<div class="tilt-card absolute top-6 left-6 z-20 px-3.5 py-2.5 rounded-2xl bg-surface-container/85 backdrop-blur-2xl shadow-xl flex items-center gap-2.5 transform -rotate-1 hover:rotate-0 transition-transform border border-white/10 animate-float">
-
-<div class="sheen"></div>
-
-<div class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#d0bcff]"></div>
-
-<div class="flex flex-col">
-
-<span class="font-label-sm text-label-sm text-on-surface font-semibold"></span>
-
-<span class="font-label-sm text-[11px] text-tertiary font-bold"></span>
-
-</div>
-
-</div>
-
-<!-- Floating Optical Glass Node 2: Top-Right -->
-
-<div class="tilt-card absolute top-12 right-6 z-20 px-3.5 py-2 rounded-2xl bg-surface-container-high/90 backdrop-blur-2xl shadow-xl flex items-center gap-2 transform rotate-2 hover:rotate-0 transition-transform border border-white/10 animate-float-delayed">
-
-<div class="sheen"></div>
-
-<span class="material-symbols-outlined text-[16px] text-primary">hub</span>
-
-<span class="font-label-sm text-label-sm text-on-surface font-medium tracking-wide"></span>
-
-</div>
-
-<!-- Floating Optical Glass Node 3: Bottom-Left -->
-
-<div class="tilt-card absolute bottom-8 left-8 z-20 px-4 py-2.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-2xl shadow-2xl flex items-center gap-3 border border-white/10">
-
-<div class="sheen"></div>
-
-<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary shadow-md">
-
-<span class="material-symbols-outlined text-[18px]">alarm</span>
+<span class="material-symbols-outlined text-[16px]">bolt</span>
 
 </div>
 
 <div class="flex flex-col">
 
-<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider"></span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface uppercase tracking-wide">Emergency SOS</span>
 
-<span class="font-label-md text-label-md text-secondary font-bold"></span>
+<span class="text-[10px] font-label-sm text-secondary">Zero Ghosting Detected</span>
 
 </div>
 
 </div>
 
-<!-- Floating Optical Glass Node 4: Bottom-Right -->
+<!-- Satellite Mini-Card 02: AI Crit Advisor -->
 
-<div class="tilt-card absolute bottom-16 right-6 z-20 px-3.5 py-2 rounded-full bg-surface-container-lowest/90 backdrop-blur-xl shadow-lg flex items-center gap-2 border border-white/10">
+<div class="absolute -bottom-5 -left-6 px-4 py-2.5 rounded-2xl bg-surface-container-highest/95 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.6)] flex items-center gap-3 [transform:translateZ(30px)] hover:scale-105 transition-transform cursor-pointer">
 
-<div class="sheen"></div>
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary shadow-sm">
 
-<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#f59e0b]"></span>
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
 
-<span class="font-label-sm text-label-sm text-on-surface-variant font-medium"></span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- EDITORIAL IMMERSIVE STORYTELLING MODULE -->
-
-<section class="max-w-[1800px] mx-auto py-space-xl">
-
-<div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-space-xl">
-
-<span class="font-label-sm text-label-sm tracking-widest uppercase text-tertiary mb-space-xs font-semibold">Systemic Project Evolution</span>
-
-<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface">From Entropy to Unified Triumph</h2>
-
-<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Follow the kinetic trajectory of an unstructured design cohort as chaos gets structured into synchronized momentum.</p>
-
-</div>
-
-<!-- STORY PHASE 1: EVERY PROJECT STARTS WITH CHAOS -->
-
-<div class="mb-space-xl relative">
-
-<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
-
-<div class="flex items-center gap-3">
-
-<span class="font-headline-md text-headline-md text-outline-variant font-bold">01</span>
-
-<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Every Project Starts With Chaos</h3>
-
-</div>
-
-<div class="px-3 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container font-label-sm text-label-sm border border-secondary/20 shadow-sm">
-
-            Status: Unassigned & Fragmented
-
-          </div>
-
-</div>
-
-<!-- Scattered Perspective Cards with 3D Tilt -->
-
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md p-space-lg rounded-3xl bg-surface-container-lowest relative overflow-hidden border border-white/10 shadow-2xl">
-
-<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container/15 via-transparent to-primary/5 pointer-events-none"></div>
-
-<!-- Card 1: User Research -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div class="flex items-center justify-between mb-space-sm">
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Field Survey</span>
-
-<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">Unclaimed</span>
-
-</div>
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">User Research Interviews</h4>
-
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Conduct 12 in-depth ethnographic sessions with campus commuter students.</p>
-
-<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
-
-<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">warning</span> High Friction</span>
-
-<span>Est. 18 hrs</span>
-
-</div>
-
-</div>
-
-<!-- Card 2: Interactive UI Polish -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div class="flex items-center justify-between mb-space-sm">
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Interface Dev</span>
-
-<span class="px-2 py-0.5 rounded-full bg-tertiary-container/40 text-tertiary font-label-sm text-[11px] font-semibold border border-tertiary/20">Half-Baked</span>
-
-</div>
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Design System & UI Kits</h4>
-
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Color tokens, typographic scale, and tactile glass component kit in Figma.</p>
-
-<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
-
-<span class="flex items-center gap-1 text-tertiary"><span class="material-symbols-outlined text-[14px]">hourglass_empty</span> Scope Creep</span>
-
-<span>12 Variants</span>
-
-</div>
-
-</div>
-
-<!-- Card 3: Backend API -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div class="flex items-center justify-between mb-space-sm">
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Architecture</span>
-
-<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">Blocker</span>
-
-</div>
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Supabase Schema & Auth</h4>
-
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Database relational design, edge functions, and OAuth redirect logic.</p>
-
-<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
-
-<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">link_off</span> Missing API Key</span>
-
-<span class="text-secondary font-bold">Critical</span>
-
-</div>
-
-</div>
-
-<!-- Card 4: End-to-End Testing -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div class="flex items-center justify-between mb-space-sm">
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">QA QA QA</span>
-
-<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-outline font-label-sm text-[11px]">Ignored</span>
-
-</div>
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Stress & Load Testing</h4>
-
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Simulate 400 concurrent check-ins under simulated weak WiFi conditions.</p>
-
-<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
-
-<span>Coverage 0%</span>
-
-<span>Pending</span>
-
-</div>
-
-</div>
-
-<!-- Card 5: Deck Presentation -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div class="flex items-center justify-between mb-space-sm">
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Pitch Deck</span>
-
-<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">Unassigned</span>
-
-</div>
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Final Slide Architecture</h4>
-
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Convert technical diagrams into crisp 16:9 slides with narrative rhythm.</p>
-
-<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
-
-<span class="text-secondary font-bold">T-Minus 96h</span>
-
-<span>24 Slides</span>
-
-</div>
-
-</div>
-
-<!-- Card 6: Academic Spec Docs -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container/90 backdrop-blur-md shadow-lg border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div class="flex items-center justify-between mb-space-sm">
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">IEEE Format</span>
-
-<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-[11px]">Draft</span>
-
-</div>
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2 font-semibold">Technical Report Spec</h4>
-
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Bibliography citations, mathematical models, and latency benchmark tables.</p>
-
-<div class="mt-space-md flex items-center justify-between text-outline font-label-sm text-[11px]">
-
-<span>18 Pages</span>
-
-<span>2 Contributors</span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- STORY PHASE 2: THEN THE TEAM CONNECTS -->
-
-<div class="mb-space-xl relative">
-
-<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
-
-<div class="flex items-center gap-3">
-
-<span class="font-headline-md text-headline-md text-primary font-bold">02</span>
-
-<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Then The Team Connects</h3>
-
-</div>
-
-<div class="px-3 py-1 rounded-full bg-primary-container/25 text-primary-fixed font-label-sm text-label-sm flex items-center gap-1.5 border border-primary/30 shadow-[0_0_12px_rgba(139,92,246,0.3)]">
-
-<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
-
-            Dynamic Neural Routing
-
-          </div>
-
-</div>
-
-<div class="tilt-card p-space-lg rounded-3xl bg-surface-container relative overflow-hidden shadow-2xl border border-white/10">
-
-<div class="sheen"></div>
-
-<!-- Live Interactive Tracing SVG Canvas -->
-
-<div class="w-full relative min-h-[380px] flex flex-col justify-between">
-
-<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-
-<defs>
-
-<lineargradient id="grad-riddhi" x1="0%" x2="100%" y1="0%" y2="100%">
-
-<stop offset="0%" stop-color="#d0bcff" stop-opacity="1"></stop>
-
-<stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.4"></stop>
-
-</lineargradient>
-
-<lineargradient id="grad-anushka" x1="0%" x2="100%" y1="0%" y2="100%">
-
-<stop offset="0%" stop-color="#f59e0b" stop-opacity="1"></stop>
-
-<stop offset="100%" stop-color="#b58a0f" stop-opacity="0.4"></stop>
-
-</lineargradient>
-
-<lineargradient id="grad-om" x1="0%" x2="100%" y1="0%" y2="100%">
-
-<stop offset="0%" stop-color="#ffb4a9" stop-opacity="1"></stop>
-
-<stop offset="100%" stop-color="#8a2219" stop-opacity="0.4"></stop>
-
-</lineargradient>
-
-<lineargradient id="grad-rohan" x1="0%" x2="100%" y1="0%" y2="100%">
-
-<stop offset="0%" stop-color="#d0bcff" stop-opacity="1"></stop>
-
-<stop offset="100%" stop-color="#494454" stop-opacity="0.4"></stop>
-
-</lineargradient>
-
-<filter height="150%" id="glow-conduit" width="150%" x="-25%" y="-25%">
-
-<fegaussianblur result="blur" stddeviation="4"></fegaussianblur>
-
-<femerge>
-
-<femergenode in="blur"></femergenode>
-
-<femergenode in="SourceGraphic"></femergenode>
-
-</femerge>
-
-</filter>
-
-</defs>
-
-<!-- Curving Bezier Dynamic Conduits with Animated Pulsing Glow -->
-
-<path class="conduit-flow" d="M 120 70 C 240 70, 240 280, 360 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-riddhi)" stroke-dasharray="8,6" stroke-width="3"></path>
-
-<path class="conduit-flow" d="M 380 70 C 460 70, 480 280, 580 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-anushka)" stroke-dasharray="6,6" stroke-width="3"></path>
-
-<path class="conduit-flow" d="M 640 70 C 660 70, 740 280, 800 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-om)" stroke-dasharray="8,6" stroke-width="3"></path>
-
-<path class="conduit-flow" d="M 900 70 C 880 160, 960 200, 1020 280" fill="none" filter="url(#glow-conduit)" stroke="url(#grad-rohan)" stroke-dasharray="10,6" stroke-width="3"></path>
-
-</svg>
-
-<!-- Student Nodes Top Row -->
-
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
-
-<!-- Student 1: Riddhi -->
-
-<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-primary/50">
-
-<div class="sheen"></div>
-
-<div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center font-headline-sm text-headline-sm text-on-primary font-bold shadow-[0_0_14px_rgba(208,188,255,0.6)]">R</div>
-
-<div>
-
-<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Riddhi S.</h5>
-
-<span class="font-label-sm text-label-sm text-primary font-medium tracking-wide">Design Lead • 94%</span>
-
-</div>
-
-</div>
-
-<!-- Student 2: Anushka -->
-
-<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-tertiary/50">
-
-<div class="sheen"></div>
-
-<div class="w-11 h-11 rounded-full bg-tertiary flex items-center justify-center font-headline-sm text-headline-sm text-on-tertiary font-bold shadow-[0_0_14px_rgba(245,158,11,0.6)]">A</div>
-
-<div>
-
-<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Anushka D.</h5>
-
-<span class="font-label-sm text-label-sm text-tertiary font-medium tracking-wide">Research & Docs • 91%</span>
-
-</div>
-
-</div>
-
-<!-- Student 3: Om -->
-
-<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-secondary/50">
-
-<div class="sheen"></div>
-
-<div class="w-11 h-11 rounded-full bg-secondary flex items-center justify-center font-headline-sm text-headline-sm text-on-secondary font-bold shadow-[0_0_14px_rgba(255,180,169,0.5)]">O</div>
-
-<div>
-
-<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Om P.</h5>
-
-<span class="font-label-sm text-label-sm text-secondary font-medium tracking-wide">Backend Arch • 88%</span>
-
-</div>
-
-</div>
-
-<!-- Student 4: Rohan -->
-
-<div class="tilt-card flex items-center gap-3 p-3.5 rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-xl cursor-pointer border border-white/10 hover:border-primary-fixed/50">
-
-<div class="sheen"></div>
-
-<div class="w-11 h-11 rounded-full bg-primary-fixed flex items-center justify-center font-headline-sm text-headline-sm text-on-primary-fixed font-bold shadow-[0_0_14px_rgba(233,221,255,0.4)]">R</div>
-
-<div>
-
-<h5 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Rohan K.</h5>
-
-<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wide">QA & Deploy • 82%</span>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- Intersecting Workstream Orbit Indicators -->
-
-<div class="my-space-md text-center">
-
-<span class="px-4 py-1.5 rounded-full bg-surface-container-lowest/80 text-outline text-label-sm font-label-sm uppercase tracking-wider backdrop-blur-md border border-white/10 shadow-inner inline-flex items-center gap-2">
-
-<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
-
-                Automated Fair-Share Load Distribution Active
-
-              </span>
-
-</div>
-
-<!-- Linked Tasks Bottom Row -->
-
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
-
-<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-primary/40">
-
-<div class="sheen"></div>
-
-<span class="font-label-sm text-[10px] text-primary uppercase font-bold">Assigned to Riddhi</span>
-
-<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Design System & UI Kit</p>
-
-<span class="font-label-sm text-label-sm text-outline">Sprint Velocity: Optimal</span>
-
-</div>
-
-<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-tertiary/40">
-
-<div class="sheen"></div>
-
-<span class="font-label-sm text-[10px] text-tertiary uppercase font-bold">Assigned to Anushka</span>
-
-<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Literature Review & Spec</p>
-
-<span class="font-label-sm text-label-sm text-outline">Draft Complete</span>
-
-</div>
-
-<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-secondary/40">
-
-<div class="sheen"></div>
-
-<span class="font-label-sm text-[10px] text-secondary uppercase font-bold">Assigned to Om</span>
-
-<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Supabase Edge DB API</p>
-
-<span class="font-label-sm text-label-sm text-outline">Blocker Resolved</span>
-
-</div>
-
-<div class="tilt-card p-3 rounded-2xl bg-surface-container-low shadow-sm border border-white/10 hover:border-primary-fixed/40">
-
-<div class="sheen"></div>
-
-<span class="font-label-sm text-[10px] text-primary-fixed uppercase font-bold">Assigned to Rohan</span>
-
-<p class="font-body-md text-body-md text-on-surface font-semibold truncate mt-1">Load Rig & CI Pipeline</p>
-
-<span class="font-label-sm text-label-sm text-outline">Scheduled Tomorrow</span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- STORY PHASE 3: WORK BECOMES VISIBLE (Bento Live Pipeline) -->
-
-<div class="mb-space-xl relative">
-
-<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
-
-<div class="flex items-center gap-3">
-
-<span class="font-headline-md text-headline-md text-tertiary font-bold">03</span>
-
-<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Work Becomes Visible</h3>
-
-</div>
-
-<div class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm border border-white/10 shadow-sm">
-
-            High-Velocity Sprints In Progress
-
-          </div>
-
-</div>
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
-
-<!-- Col 7: Live Sprint Board with 3D Tilt -->
-
-<div class="tilt-card lg:col-span-7 p-space-lg rounded-3xl bg-surface-container flex flex-col justify-between shadow-2xl border border-white/10">
-
-<div class="sheen"></div>
-
-<div>
-
-<div class="flex items-center justify-between mb-space-md">
-
-<div class="flex items-center gap-2">
-
-<span class="material-symbols-outlined text-primary text-[24px]">view_kanban</span>
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Active Studio Sprint: Milestone 03</h4>
-
-</div>
-
-<span class="font-label-sm text-label-sm text-outline font-medium">Day 8 of 14</span>
-
-</div>
-
-<!-- Sprint Progress Bar with Glowing Gradient -->
-
-<div class="w-full bg-surface-container-lowest h-3 rounded-full overflow-hidden p-0.5 mb-space-md border border-white/10 shadow-inner">
-
-<div class="bg-gradient-to-r from-primary via-tertiary to-secondary h-full rounded-full w-[74%] transition-all duration-700 shadow-[0_0_16px_rgba(208,188,255,0.7)]"></div>
-
-</div>
-
-<!-- Kanban Micro-Columns -->
-
-<div class="grid grid-cols-3 gap-3">
-
-<!-- In Queue -->
-
-<div class="p-3 rounded-2xl bg-surface-container-low flex flex-col gap-2 border border-white/5">
-
-<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Queue (2)</span>
-
-<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-on-surface hover:bg-surface-container-high transition-all hover:scale-[1.02]">Slide animations</div>
-
-<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-on-surface hover:bg-surface-container-high transition-all hover:scale-[1.02]">Final peer review</div>
-
-</div>
-
-<!-- In Progress -->
-
-<div class="p-3 rounded-2xl bg-surface-container-low flex flex-col gap-2 border border-primary/30 bg-primary/5">
-
-<span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Active (3)</span>
-
-<div class="p-2.5 rounded-xl bg-surface-container-high shadow-md text-body-sm font-body-sm text-on-surface flex flex-col gap-1 border border-primary/25 hover:border-primary transition-all">
-
-<span class="font-medium">Export 3D assets</span>
-
-<span class="font-label-sm text-[10px] text-tertiary font-bold">Om & Riddhi</span>
-
-</div>
-
-<div class="p-2.5 rounded-xl bg-surface-container-high shadow-md text-body-sm font-body-sm text-on-surface flex flex-col gap-1 border border-secondary/25 hover:border-secondary transition-all">
-
-<span class="font-medium">Stress endpoints</span>
-
-<span class="font-label-sm text-[10px] text-secondary font-bold">Rohan</span>
-
-</div>
-
-</div>
-
-<!-- Completed -->
-
-<div class="p-3 rounded-2xl bg-surface-container-low flex flex-col gap-2 border border-white/5">
-
-<span class="font-label-sm text-label-sm text-tertiary uppercase font-semibold">Verified (6)</span>
-
-<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-outline line-through">Architecture brief</div>
-
-<div class="p-2.5 rounded-xl bg-surface-container shadow-sm text-body-sm font-body-sm text-outline line-through">Survey synthesis</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm border-t border-white/5">
-
-<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span> 74% Complete</span>
-
-<span class="text-tertiary font-medium">Zero Overdue Flags</span>
-
-</div>
-
-</div>
-
-<!-- Col 5: Telemetry & Team Balance Gauge with 3D Tilt -->
-
-<div class="tilt-card lg:col-span-5 p-space-lg rounded-3xl bg-surface-container flex flex-col justify-between shadow-2xl border border-white/10">
-
-<div class="sheen"></div>
-
-<div>
-
-<div class="flex items-center justify-between mb-space-md">
-
-<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Fair Load Radar</h4>
-
-<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-tertiary font-label-sm text-label-sm font-bold border border-tertiary/30 shadow-[0_0_10px_rgba(245,158,11,0.25)]">Balanced</span>
-
-</div>
-
-<!-- Inline SVG Donut Chart / Balance Visual with Animated Sweep -->
-
-<div class="flex items-center justify-center my-space-sm relative">
-
-<svg class="w-44 h-44 -rotate-90 filter drop-shadow-[0_0_20px_rgba(139,92,246,0.35)]" viewbox="0 0 100 100">
-
-<!-- Background Track -->
-
-<circle class="text-surface-container-lowest" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-width="10"></circle>
-
-<!-- Riddhi: 28% -->
-
-<circle class="text-primary transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="66.8 172" stroke-dashoffset="0" stroke-width="10"></circle>
-
-<!-- Anushka: 26% -->
-
-<circle class="text-tertiary transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="62 176.8" stroke-dashoffset="-66.8" stroke-width="10"></circle>
-
-<!-- Om: 24% -->
-
-<circle class="text-secondary transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="57.2 181.6" stroke-dashoffset="-128.8" stroke-width="10"></circle>
-
-<!-- Rohan: 22% -->
-
-<circle class="text-primary-fixed transition-all duration-1000" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="52.4 186.4" stroke-dashoffset="-186" stroke-width="10"></circle>
-
-</svg>
-
-<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-
-<span class="font-headline-md text-headline-md font-bold text-on-surface">1.04</span>
-
-<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider font-semibold">Equity Index</span>
-
-</div>
-
-</div>
-
-<!-- Legend -->
-
-<div class="grid grid-cols-2 gap-2 mt-space-sm font-label-sm text-label-sm">
-
-<div class="flex items-center gap-2 text-on-surface">
-
-<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_#d0bcff]"></span>
-
-<span>Riddhi (28%)</span>
-
-</div>
-
-<div class="flex items-center gap-2 text-on-surface">
-
-<span class="w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_8px_#f59e0b]"></span>
-
-<span>Anushka (26%)</span>
-
-</div>
-
-<div class="flex items-center gap-2 text-on-surface">
-
-<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_#ffb4a9]"></span>
-
-<span>Om (24%)</span>
-
 </div>
 
-<div class="flex items-center gap-2 text-on-surface">
+<div class="flex flex-col">
 
-<span class="w-2.5 h-2.5 rounded-full bg-primary-fixed shadow-[0_0_8px_#e9ddff]"></span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface uppercase tracking-wide">Crit Readiness</span>
 
-<span>Rohan (22%)</span>
+<span class="text-[10px] font-label-sm text-tertiary">Rubric match 98%</span>
 
 </div>
-
-</div>
-
-</div>
-
-<div class="mt-space-md p-3 rounded-2xl bg-surface-container-high/70 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant border border-white/10 shadow-sm">
-
-<span>Standard deviation: 2.1%</span>
-
-<span class="text-tertiary font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Zero Slacking Detected</span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- STORY PHASE 4: DEADLINES BECOME PREDICTABLE & CHAOS BECOMES PROGRESS -->
-
-<div class="mb-space-xl relative">
-
-<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
-
-<div class="flex items-center gap-3">
-
-<span class="font-headline-md text-headline-md text-secondary font-bold">04</span>
-
-<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">Deadlines Become Predictable & Chaos Becomes Progress</h3>
-
-</div>
-
-<div class="px-3 py-1 rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm flex items-center gap-1.5 border border-tertiary/30 shadow-[0_0_12px_rgba(245,158,11,0.25)]">
-
-<span class="material-symbols-outlined text-[16px]">verified</span>
-
-            Launch Confidence: 98.7%
-
-          </div>
-
-</div>
-
-<div class="p-space-lg rounded-3xl bg-surface-container-low shadow-2xl relative overflow-hidden border border-white/10">
-
-<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
 
-<!-- Metric 1 -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div>
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Burn-up Predictability</span>
-
-<p class="font-headline-lg text-headline-lg text-primary font-bold mt-1 drop-shadow-[0_0_12px_rgba(208,188,255,0.4)]">99.2%</p>
-
 </div>
-
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Zero deadline creep over 3 weeks of continuous sprint cycles.</p>
 
 </div>
 
-<!-- Metric 2 -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div>
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Unplanned Commits</span>
-
-<p class="font-headline-lg text-headline-lg text-tertiary font-bold mt-1 drop-shadow-[0_0_12px_rgba(245,158,11,0.4)]">-84%</p>
-
 </div>
 
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Proactive peer nudges eliminated last-minute scramble PRs.</p>
-
 </div>
-
-<!-- Metric 3 -->
 
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
+<!-- Bottom Contextual Interactivity Cue -->
 
-<div class="sheen"></div>
+<div class="w-full flex items-center justify-between pt-6 border-t-0">
 
-<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm tracking-widest uppercase">
 
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Collective Morale</span>
+<span class="text-tertiary animate-bounce">✨</span>
 
-<p class="font-headline-lg text-headline-lg text-secondary font-bold mt-1 drop-shadow-[0_0_12px_rgba(255,180,169,0.35)]">4.9/5</p>
+<span>Move cursor anywhere to cast constellation magic sparks</span>
 
 </div>
 
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Self-reported studio satisfaction across all cohort members.</p>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
 
-</div>
-
-<!-- Metric 4 -->
-
-<div class="tilt-card p-space-md rounded-2xl bg-surface-container shadow-lg flex flex-col justify-between border border-white/10 cursor-pointer">
-
-<div class="sheen"></div>
-
-<div>
-
-<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Delivery Time to Grade</span>
-
-<p class="font-headline-lg text-headline-lg text-on-surface font-bold mt-1 drop-shadow-[0_0_12px_rgba(232,223,241,0.3)]">-36 hrs</p>
-
-</div>
+<span class="hover:text-primary transition-colors cursor-pointer">STUDIO EDITION // v4.2</span>
 
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm">Submitting ahead of scheduled faculty jury review deadline.</p>
+<span>•</span>
 
-</div>
+<span class="hover:text-primary transition-colors cursor-pointer">CAMPUS REPOSITORY COMPLIANT</span>
 
 </div>
 
@@ -1432,331 +1022,304 @@ tailwind.config = {
 
 </div>
 
-<!-- STORY PHASE 5: PROJECT VAULT DIGITAL SHELF -->
+<!-- Interactive JavaScript Engine: 3D Stage Tilt & Celestial Cursor Particle Trail -->
 
-<div class="relative">
+<script>
 
-<div class="flex items-center justify-between gap-4 mb-space-md flex-wrap">
+    (function initProjectMateHeroMagic() {
 
-<div class="flex items-center gap-3">
+      // 1. Interactive 3D Perspective Tilt on Mouse Movement
 
-<span class="font-headline-md text-headline-md text-primary font-bold">05</span>
+      const stage = document.getElementById('hero-3d-stage');
 
-<h3 class="font-headline-md text-headline-md uppercase text-on-surface tracking-wide">The Interactive Project Vault</h3>
-
-</div>
+      const card = document.getElementById('interactive-card');
 
-<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase font-semibold">Hover to inspect physical deliverables</span>
+      
 
-</div>
+      if (stage && card) {
 
-<!-- 3D Digital Shelf Container with 3D Tilt -->
+        window.addEventListener('mousemove', (e) => {
 
-<div class="p-space-lg rounded-3xl bg-surface-container-lowest shadow-2xl relative border border-white/10">
+          const rect = stage.getBoundingClientRect();
 
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-md pt-6 pb-2">
+          const centerX = rect.left + rect.width / 2;
 
-<!-- Folder 1: Research -->
+          const centerY = rect.top + rect.height / 2;
 
-<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
+          
 
-<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-primary-container/20 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-primary/50">
+          const deltaX = (e.clientX - centerX) / (window.innerWidth / 2);
 
-<div class="sheen"></div>
+          const deltaY = (e.clientY - centerY) / (window.innerHeight / 2);
 
-<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+          
 
-<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-primary transition-colors absolute top-0 left-4"></div>
+          const tiltX = -deltaY * 14; 
 
-<div class="flex justify-between items-start mt-2">
+          const tiltY = deltaX * 16;  
 
-<span class="material-symbols-outlined text-primary text-[28px] drop-shadow-[0_0_8px_rgba(208,188,255,0.4)]">biotech</span>
+          
 
-<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-[10px] border border-primary/20 font-bold">14 Files</span>
+          card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
 
-</div>
+        });
 
-<div>
 
-<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Research</span>
 
-<span class="font-body-sm text-[11px] text-outline">Personas & Citations</span>
+        // Reset gently on mouse leave
 
-</div>
+        window.addEventListener('mouseleave', () => {
 
-</div>
+          card.style.transform = 'rotateX(0deg) rotateY(0deg)';
 
-<div class="w-3/4 h-2 bg-primary/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+        });
 
-</div>
+      }
 
-<!-- Folder 2: Design -->
 
-<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
 
-<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-tertiary-container/25 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-tertiary/50">
+      // 2. High-Fidelity Celestial Starburst Particle Engine
 
-<div class="sheen"></div>
+      const canvas = document.getElementById('hero-stardust-canvas');
 
-<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+      if (!canvas) return;
 
-<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-tertiary transition-colors absolute top-0 left-4"></div>
+      const ctx = canvas.getContext('2d');
 
-<div class="flex justify-between items-start mt-2">
+      let particles = [];
 
-<span class="material-symbols-outlined text-tertiary text-[28px] drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]">palette</span>
+      let width = (canvas.width = window.innerWidth);
 
-<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-tertiary font-label-sm text-[10px] border border-tertiary/20 font-bold">48 Canvas</span>
+      let height = (canvas.height = window.innerHeight);
 
-</div>
 
-<div>
 
-<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Design</span>
+      window.addEventListener('resize', () => {
 
-<span class="font-body-sm text-[11px] text-outline">Figma Spec v4.0</span>
+        width = canvas.width = window.innerWidth;
 
-</div>
+        height = canvas.height = window.innerHeight;
 
-</div>
+      });
 
-<div class="w-3/4 h-2 bg-tertiary/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
 
-</div>
 
-<!-- Folder 3: Code -->
+      // Color Palette tokens
 
-<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
+      const colors = ['#D0BCFF', '#A078FF', '#FFB4A9', '#F1C048', '#FFFFFF'];
 
-<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-secondary-container/35 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-secondary/50">
 
-<div class="sheen"></div>
 
-<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
+      class Spark {
 
-<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-secondary transition-colors absolute top-0 left-4"></div>
+        constructor(x, y) {
 
-<div class="flex justify-between items-start mt-2">
+          this.x = x;
 
-<span class="material-symbols-outlined text-secondary text-[28px] drop-shadow-[0_0_8px_rgba(255,180,169,0.35)]">terminal</span>
+          this.y = y;
 
-<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-label-sm text-[10px] border border-secondary/20 font-bold">Main [Merged]</span>
+          const angle = Math.random() * Math.PI * 2;
 
-</div>
+          const speed = Math.random() * 3 + 0.8;
 
-<div>
+          this.vx = Math.cos(angle) * speed;
 
-<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Code</span>
+          this.vy = Math.sin(angle) * speed;
 
-<span class="font-body-sm text-[11px] text-outline">NextJS + Edge API</span>
+          this.size = Math.random() * 3.5 + 1;
 
-</div>
+          this.life = 1;
 
-</div>
+          this.decay = Math.random() * 0.02 + 0.015;
 
-<div class="w-3/4 h-2 bg-secondary/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+          this.color = colors[Math.floor(Math.random() * colors.length)];
 
-</div>
+          this.isStar = Math.random() > 0.65;
 
-<!-- Folder 4: PPT -->
+          this.rotation = Math.random() * Math.PI;
 
-<div class="group cursor-pointer flex flex-col items-center vault-hover-shimmer">
+          this.spin = (Math.random() - 0.5) * 0.1;
 
-<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-primary-container/20 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-primary-fixed/50">
+        }
 
-<div class="sheen"></div>
 
-<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
 
-<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-primary-fixed transition-colors absolute top-0 left-4"></div>
+        update() {
 
-<div class="flex justify-between items-start mt-2">
+          this.x += this.vx;
 
-<span class="material-symbols-outlined text-primary-fixed text-[28px] drop-shadow-[0_0_8px_rgba(233,221,255,0.4)]">slideshow</span>
+          this.y += this.vy;
 
-<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary-fixed font-label-sm text-[10px] border border-primary-fixed/20 font-bold">24 Slides</span>
+          this.vx *= 0.96;
 
-</div>
+          this.vy *= 0.96;
 
-<div>
+          this.life -= this.decay;
 
-<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">PPT</span>
+          this.rotation += this.spin;
 
-<span class="font-body-sm text-[11px] text-outline">16:9 Presentation Deck</span>
+        }
 
-</div>
 
-</div>
 
-<div class="w-3/4 h-2 bg-primary-fixed/20 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+        draw(ctx) {
 
-</div>
+          ctx.save();
 
-<!-- Folder 5: Submission -->
+          ctx.globalAlpha = Math.max(0, this.life);
 
-<div class="group cursor-pointer flex flex-col items-center col-span-2 sm:col-span-1 vault-hover-shimmer">
+          ctx.translate(this.x, this.y);
 
-<div class="tilt-card w-full h-44 rounded-2xl bg-surface-container-high group-hover:bg-tertiary-container/35 shadow-xl transition-all duration-300 p-4 flex flex-col justify-between relative overflow-hidden border border-white/10 group-hover:border-tertiary/60">
+          ctx.rotate(this.rotation);
 
-<div class="sheen"></div>
 
-<div class="shimmer-bar absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none -translate-x-[150%]"></div>
 
-<div class="w-10 h-2 rounded-t-lg bg-surface-container-highest group-hover:bg-tertiary transition-colors absolute top-0 left-4"></div>
+          if (this.isStar) {
 
-<div class="flex justify-between items-start mt-2">
+            // Draw four-point starburst
 
-<span class="material-symbols-outlined text-tertiary text-[28px] drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]">inventory_2</span>
+            ctx.fillStyle = this.color;
 
-<span class="px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label-sm text-[10px] font-bold shadow-[0_0_8px_#f59e0b]">READY</span>
+            ctx.beginPath();
 
-</div>
+            const s = this.size * 2;
 
-<div>
+            ctx.moveTo(0, -s);
 
-<span class="font-label-md text-label-md uppercase font-bold text-on-surface tracking-wider block">Submission</span>
+            ctx.quadraticCurveTo(0, 0, s, 0);
 
-<span class="font-body-sm text-[11px] text-outline">Final Archive .ZIP (2.4 GB)</span>
+            ctx.quadraticCurveTo(0, 0, 0, s);
 
-</div>
+            ctx.quadraticCurveTo(0, 0, -s, 0);
 
-</div>
+            ctx.quadraticCurveTo(0, 0, 0, -s);
 
-<div class="w-3/4 h-2 bg-tertiary/25 rounded-full blur-[2px] mt-2 group-hover:w-full group-hover:blur-[6px] transition-all"></div>
+            ctx.fill();
 
-</div>
+          } else {
 
-</div>
+            // Soft glowing orb with radial falloff
 
-<!-- Bottom Digital Shelf Beam -->
+            const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 2);
 
-<div class="w-full h-3 rounded-full bg-gradient-to-r from-surface-container via-surface-container-highest to-surface-container mt-4 shadow-inner border-t border-white/10"></div>
+            grad.addColorStop(0, this.color);
 
-</div>
+            grad.addColorStop(1, 'transparent');
 
-</div>
+            ctx.fillStyle = grad;
 
-</section>
+            ctx.beginPath();
 
-<!-- PHOTO RICH SECTION: REAL STUDENT CREATIVE PRODUCTION -->
+            ctx.arc(0, 0, this.size * 2, 0, Math.PI * 2);
 
-<section class="max-w-[1800px] mx-auto py-space-xl">
+            ctx.fill();
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+          }
 
-<!-- Photo Card 1 -->
+          ctx.restore();
 
-<div class="tilt-card relative rounded-3xl overflow-hidden h-96 group shadow-2xl border border-white/10 cursor-pointer">
+        }
 
-<div class="sheen"></div>
+      }
 
-<img class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" data-alt="A focused female architecture and interaction student working inside a dimly lit creative lab at night, illuminated by the violet ambient glow of multiple high resolution curved monitors showing 3D spatial models and wireframes, cinematic editorial aesthetic, deep obsidian tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOn021YYV7KM9RgYAeBtPN7WACsJlaR8eW4Tq1IQ5t8XxP8FAXOu8Hfu3YJQGTDk-kM9st4NrCyyEiu-9wlOacvRVEo2bFFfFM9pSepZrXy-2Vh_J5Z46BOCPA-MVanYivS8QwWUOhTvJD9FHmuWK_9oEgYqyxe1wx7C9oGW4VdcvDeBNlI6o4koBwJ8QMC4JLpT-3z7dlfV9K9ZIMkbdV7u65q_tEU5utE-CIXOBlfPMi3aHjS7UnMw"/>
 
-<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent p-space-md flex flex-col justify-end pointer-events-none">
 
-<span class="font-label-sm text-label-sm text-tertiary tracking-wider uppercase font-semibold">Studio Focus</span>
+      let lastX = 0;
 
-<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1 font-bold">Autonomous Workspaces</h4>
+      let lastY = 0;
 
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Everyone knows their slice. Zero synchronous micromanagement.</p>
 
-</div>
 
-</div>
+      window.addEventListener('mousemove', (e) => {
 
-<!-- Photo Card 2 -->
+        const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
 
-<div class="tilt-card relative rounded-3xl overflow-hidden h-96 group shadow-2xl border border-white/10 cursor-pointer">
+        // Spawn sparks proportionally to speed
 
-<div class="sheen"></div>
+        const spawnCount = Math.min(Math.floor(dist / 6) + 1, 6);
 
-<img class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" data-alt="Four diverse university design and engineering students gathered around a high-tech studio work table inspecting an illuminated physical prototype and tablet screens, golden ambient side lighting, soft violet shadows, high contrast editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr-PHRavxbjP6flPD6VD3wF4H2lq_SBSmFostf9F18M9SigYTPHfywW1EwlYqgRIZXhy6iTJ5BqjsErmTD-k8RihHJjZUUFDUNw5a2P3CV2fiTZ5YfbKf0ZLqYSdJ2HYPK2WWEAxFt2_KXXcRSwaOFWnW_nyE-qWqf8w-jvRQPT3ijuHFZWuIkFFMSK3ce8sELrlnPRCX8GDLIPXCpgYcF0EuUa5ufelXOizSZ6W8TRXeW-2DWdY4cDw"/>
+        for (let i = 0; i < spawnCount; i++) {
 
-<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent p-space-md flex flex-col justify-end pointer-events-none">
+          particles.push(new Spark(e.clientX + (Math.random() - 0.5) * 8, e.clientY + (Math.random() - 0.5) * 8));
 
-<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">Synchronized Crit</span>
+        }
 
-<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1 font-bold">Real-Time Team Orbit</h4>
+        lastX = e.clientX;
 
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Instant visibility when someone hits a technical wall or needs an asset.</p>
+        lastY = e.clientY;
 
-</div>
+      });
 
-</div>
 
-<!-- Photo Card 3 -->
 
-<div class="tilt-card relative rounded-3xl overflow-hidden h-96 group shadow-2xl border border-white/10 cursor-pointer">
+      // Render Loop
 
-<div class="sheen"></div>
+      function renderLoop() {
 
-<img class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" data-alt="A male engineering student presenting an interactive spatial software dashboard on a massive projection wall to university jurors and peers, confident stance, volumetric light beams, dark chromatic aesthetic, atmospheric film still." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9ypbb8PmLDNV9ZpVWGCHp0IfBI_LpNDgrYI53-9tpDMIPt7RTqA0SOsPjrnrv1wwOmWUh2dom1jyoL8L2vWhJj0MH6S_ajVAjOPwK2i0HrWPmikiRpc-VkOfoNpM0ii8bp-PW6Juc1HatRQwzf8iEVDs0kP513ThzXhATx3D23N99T9oEbpSHLkVSS8mz_likn0OfI7XEaApLBeikn8fHmH1VS-jMiGLQqoCKD0ekxc9cabP9OuF52g"/>
+        ctx.clearRect(0, 0, width, height);
 
-<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent p-space-md flex flex-col justify-end pointer-events-none">
+        
 
-<span class="font-label-sm text-label-sm text-secondary tracking-wider uppercase font-semibold">Jury Defense</span>
+        for (let i = particles.length - 1; i >= 0; i--) {
 
-<h4 class="font-headline-sm text-headline-sm text-on-surface mt-1 font-bold">Verified Audit Trail</h4>
+          const p = particles[i];
 
-<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Every commit and asset time-stamped. Transparent attribution for grading.</p>
+          p.update();
 
-</div>
+          p.draw(ctx);
 
-</div>
+          if (p.life <= 0) {
 
-</div>
+            particles.splice(i, 1);
 
-</section>
+          }
 
-<!-- CALL TO ACTION: FINAL ELEVATION CARRIER -->
+        }
 
-<section class="max-w-[1800px] mx-auto pt-space-lg pb-space-xl">
+        requestAnimationFrame(renderLoop);
 
-<div class="tilt-card p-space-lg lg:p-space-xl rounded-3xl bg-surface-container relative overflow-hidden shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-space-lg border border-white/15">
+      }
 
-<div class="sheen"></div>
+      renderLoop();
 
-<div class="absolute top-0 right-0 w-96 h-96 bg-primary/15 rounded-full blur-[110px] pointer-events-none"></div>
 
-<div class="absolute -bottom-20 -left-20 w-80 h-80 bg-tertiary/15 rounded-full blur-[100px] pointer-events-none"></div>
 
-<div class="flex flex-col max-w-2xl relative z-10">
+      // Tactile button ripple click effect
 
-<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest font-semibold mb-2">Ready to Rescue Your Semester?</span>
+      const ctaBtn = document.getElementById('cta-project-launch');
 
-<h3 class="font-display-lg text-display-lg text-on-surface uppercase tracking-tight leading-tight font-bold">Build Like A Studio. Submit With Pride.</h3>
+      if (ctaBtn) {
 
-<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs font-normal">
+        ctaBtn.addEventListener('click', (e) => {
 
-            Equip your squad with ProjectMate today. Free for all verified university students and design cohorts.
+          const rect = ctaBtn.getBoundingClientRect();
 
-          </p>
+          const x = e.clientX - rect.left;
 
-</div>
+          const y = e.clientY - rect.top;
 
-<div class="flex flex-col sm:flex-row items-center gap-space-sm relative z-10 shrink-0 w-full lg:w-auto">
+          
 
-<button class="btn-3d w-full sm:w-auto px-8 py-4 rounded-full bg-primary text-on-primary font-label-lg text-label-lg tracking-wider uppercase shadow-[0_6px_0_0_#6d3bd7,0_16px_32px_-4px_rgba(139,92,246,0.6)] text-center cursor-pointer font-bold" type="button">
+          // Spawn instant burst of 24 particles at button center
 
-            Launch Your Squad
+          for (let i = 0; i < 24; i++) {
 
-          </button>
+            particles.push(new Spark(rect.left + x, rect.top + y));
 
-<a class="btn-3d w-full sm:w-auto px-6 py-4 rounded-full bg-surface-container-high text-on-surface hover:text-primary font-label-lg text-label-lg tracking-wider uppercase transition-colors text-center border border-white/10 hover:border-primary/40 cursor-pointer" data-path="command-hub" href="command-hub.html">
+          }
 
-            View Live Hub
+        });
 
-          </a>
+      }
 
-</div>
+    })();
 
-</div>
+  </script>
 
-</section>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE © 2025 Creative Project Command Center</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span><span class="hover:text-on-surface transition-colors cursor-pointer">Telemetry</span><span class="hover:text-on-surface transition-colors cursor-pointer">Studio Node v2.4</span></div></div></footer>
 
-</div>
+<!-- Theme Logic -->
 
-</div></main><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE 2025</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span></div></div></footer>
 
 
 <script>
@@ -1789,93 +1352,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
-
-<!-- Task Details Modal -->
-<div id="taskModal" class="fixed inset-0 z-[100] hidden items-center justify-center pointer-events-none">
-  <!-- Backdrop -->
-  <div id="taskModalBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
-  
-  <!-- Modal Content -->
-  <div id="taskModalContent" class="relative bg-surface-container-high/90 backdrop-blur-2xl border border-white/10 p-space-lg rounded-3xl shadow-2xl max-w-lg w-full mx-4 transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto flex flex-col gap-space-md">
-    <div class="flex items-start justify-between">
-      <div>
-        <span id="modalCategory" class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Category</span>
-        <h3 id="modalTitle" class="font-headline-md text-headline-md text-on-surface mt-1 font-bold">Task Title</h3>
-      </div>
-      <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:text-primary transition-colors border border-white/10 hover:border-primary/40 cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
-    </div>
-    
-    <div class="flex items-center gap-2">
-      <span id="modalStatus" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[12px] font-semibold shadow-sm">Status</span>
-      <span id="modalTime" class="text-outline font-label-sm text-[12px]">Est. Time</span>
-    </div>
-    
-    <div class="bg-surface-container/50 border border-white/5 rounded-2xl p-space-md mt-2">
-      <h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-2">Description</h4>
-      <p id="modalDesc" class="font-body-md text-body-md text-on-surface-variant">Description goes here...</p>
-    </div>
-    
-    <div class="flex items-center justify-end gap-space-sm mt-4">
-      <button class="px-6 py-2.5 rounded-full bg-primary/10 text-primary font-label-md hover:bg-primary/20 transition-colors border border-primary/20">Assign to me</button>
-      <button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-label-md shadow-[0_4px_12px_rgba(208,188,255,0.25)] hover:shadow-[0_6px_16px_rgba(208,188,255,0.4)] transition-all">Start Task</button>
-    </div>
-  </div>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    // Modal Logic
-    const modal = document.getElementById('taskModal');
-    const backdrop = document.getElementById('taskModalBackdrop');
-    const content = document.getElementById('taskModalContent');
-    const closeBtn = document.getElementById('closeModalBtn');
-
-    if (modal && backdrop && content && closeBtn) {
-        const openModal = (title, category, status, time, desc) => {
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalCategory').textContent = category;
-            document.getElementById('modalStatus').textContent = status;
-            document.getElementById('modalTime').textContent = time;
-            document.getElementById('modalDesc').textContent = desc;
-            
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            
-            setTimeout(() => {
-                backdrop.classList.remove('opacity-0');
-                content.classList.remove('opacity-0', 'scale-95');
-            }, 10);
-        };
-
-        const closeModal = () => {
-            backdrop.classList.add('opacity-0');
-            content.classList.add('opacity-0', 'scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }, 300);
-        };
-
-        closeBtn.addEventListener('click', closeModal);
-        backdrop.addEventListener('click', closeModal);
-
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const title = card.querySelector('h4')?.textContent || 'Task Details';
-                const catEl = card.querySelector('span.text-outline');
-                const category = catEl ? catEl.textContent : 'Task';
-                const statusEl = card.querySelector('span.bg-secondary-container, span.bg-primary-container, span.bg-tertiary-container, span.bg-surface-container-highest');
-                const status = statusEl ? statusEl.textContent : 'Pending';
-                const desc = card.querySelector('p')?.textContent || 'No description provided.';
-                const timeEl = card.querySelector('.mt-space-md > span:last-child');
-                const time = timeEl ? timeEl.textContent : '';
-
-                openModal(title, category, status, time, desc);
-            });
-        });
-    }
-});
-</script>
-
 </body>
+
+
 </html>
