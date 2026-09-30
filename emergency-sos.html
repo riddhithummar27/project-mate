@@ -298,7 +298,186 @@
 
 </style>
 
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-container":"#ff9f91","inverse-on-surface":"#332e3b","on-secondary-fixed":"#410001","surface":"#15111d","on-surface-variant":"#cbc3d7","background":"#15111d","tertiary-fixed-dim":"#f1c048","surface-container-high":"#2c2835","on-secondary":"#670504","tertiary-container":"#b58a0f","on-primary":"#3c0091","surface-container-lowest":"#100c18","secondary-container":"#8a2219","tertiary-fixed":"#ffdf9c","on-tertiary-fixed-variant":"#5b4300","primary-fixed":"#e9ddff","outline-variant":"#494454","on-error":"#690005","surface-dim":"#15111d","primary-container":"#a078ff","secondary-fixed-dim":"#ffb4a9","on-tertiary":"#3f2e00","primary":"#d0bcff","secondary-fixed":"#ffdad5","surface-tint":"#d0bcff","inverse-surface":"#e8dff1","error-container":"#93000a","primary-fixed-dim":"#d0bcff","on-primary-container":"#340080","on-background":"#e8dff1","inverse-primary":"#6d3bd7","on-primary-fixed":"#23005c","on-secondary-fixed-variant":"#872017","tertiary":"#f1c048","on-primary-fixed-variant":"#5516be","surface-container-low":"#1e1a26","on-tertiary-fixed":"#251a00","on-surface":"#e8dff1","outline":"#958ea0","surface-container-highest":"#373340","surface-container":"#221e2a","error":"#ffb4ab","surface-variant":"#373340","surface-bright":"#3c3744","secondary":"#ffb4a9","on-error-container":"#ffdad6","on-tertiary-container":"#372700"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"margin-mobile":"1.25rem","space-xs":"0.375rem","space-xl":"3.5rem","space-lg":"2rem","gutter-mobile":"1rem","space-md":"1.25rem","gutter":"1.75rem","space-sm":"0.75rem",margin:"3rem"},fontFamily:{"body-lg":["Plus Jakarta Sans"],"headline-md":["Syne"],"display-xl-mobile":["Syne"],"headline-lg":["Syne"],"display-lg-mobile":["Syne"],"body-md":["Plus Jakarta Sans"],"label-lg":["Space Grotesk"],"label-md":["Space Grotesk"],"body-sm":["Plus Jakarta Sans"],"display-xl":["Syne"],"display-lg":["Syne"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Space Grotesk"]},fontSize:{"body-lg":["1.125rem",{lineHeight:"1.75rem",fontWeight:"400"}],"headline-md":["1.5rem",{lineHeight:"1.875rem",letterSpacing:"-0.01em",fontWeight:"600"}],"display-xl-mobile":["2.75rem",{lineHeight:"3rem",letterSpacing:"-0.03em",fontWeight:"800"}],"headline-lg":["2rem",{lineHeight:"2.375rem",letterSpacing:"-0.02em",fontWeight:"700"}],"display-lg-mobile":["2.25rem",{lineHeight:"2.5rem",letterSpacing:"-0.02em",fontWeight:"700"}],"body-md":["0.9375rem",{lineHeight:"1.5rem",fontWeight:"400"}],"label-lg":["0.875rem",{lineHeight:"1rem",letterSpacing:"0.04em",fontWeight:"600"}],"label-md":["0.75rem",{lineHeight:"0.875rem",letterSpacing:"0.06em",fontWeight:"500"}],"body-sm":["0.8125rem",{lineHeight:"1.375rem",fontWeight:"400"}],"display-xl":["4.5rem",{lineHeight:"4.75rem",letterSpacing:"-0.04em",fontWeight:"800"}],"display-lg":["3.25rem",{lineHeight:"3.5rem",letterSpacing:"-0.03em",fontWeight:"700"}],"headline-sm":["1.25rem",{lineHeight:"1.625rem",fontWeight:"600"}],"label-sm":["0.6875rem",{lineHeight:"0.75rem",letterSpacing:"0.08em",fontWeight:"500"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen relative overflow-x-hidden">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><style>
+:root {
+  --c-on-secondary-container: 255 159 145;
+  --c-inverse-on-surface: 51 46 59;
+  --c-on-secondary-fixed: 65 0 1;
+  --c-surface: 21 17 29;
+  --c-on-surface-variant: 203 195 215;
+  --c-background: 21 17 29;
+  --c-tertiary-fixed-dim: 241 192 72;
+  --c-surface-container-high: 44 40 53;
+  --c-on-secondary: 103 5 4;
+  --c-tertiary-container: 181 138 15;
+  --c-on-primary: 60 0 145;
+  --c-surface-container-lowest: 16 12 24;
+  --c-secondary-container: 138 34 25;
+  --c-tertiary-fixed: 255 223 156;
+  --c-on-tertiary-fixed-variant: 91 67 0;
+  --c-primary-fixed: 233 221 255;
+  --c-outline-variant: 73 68 84;
+  --c-on-error: 105 0 5;
+  --c-surface-dim: 21 17 29;
+  --c-primary-container: 160 120 255;
+  --c-secondary-fixed-dim: 255 180 169;
+  --c-on-tertiary: 63 46 0;
+  --c-primary: 208 188 255;
+  --c-secondary-fixed: 255 218 213;
+  --c-surface-tint: 208 188 255;
+  --c-inverse-surface: 232 223 241;
+  --c-error-container: 147 0 10;
+  --c-primary-fixed-dim: 208 188 255;
+  --c-on-primary-container: 52 0 128;
+  --c-on-background: 232 223 241;
+  --c-inverse-primary: 109 59 215;
+  --c-on-primary-fixed: 35 0 92;
+  --c-on-secondary-fixed-variant: 135 32 23;
+  --c-tertiary: 241 192 72;
+  --c-on-primary-fixed-variant: 85 22 190;
+  --c-surface-container-low: 30 26 38;
+  --c-on-tertiary-fixed: 37 26 0;
+  --c-on-surface: 232 223 241;
+  --c-outline: 149 142 160;
+  --c-surface-container-highest: 55 51 64;
+  --c-surface-container: 34 30 42;
+  --c-error: 255 180 171;
+  --c-surface-variant: 55 51 64;
+  --c-surface-bright: 60 55 68;
+  --c-secondary: 255 180 169;
+  --c-on-error-container: 255 218 214;
+  --c-on-tertiary-container: 55 39 0;
+}
+.light {
+  --c-primary: 109 59 215;
+  --c-on-primary: 255 255 255;
+  --c-primary-container: 233 221 255;
+  --c-on-primary-container: 35 0 92;
+  --c-secondary: 169 53 42;
+  --c-on-secondary: 255 255 255;
+  --c-secondary-container: 255 218 213;
+  --c-on-secondary-container: 65 0 1;
+  --c-tertiary: 120 89 0;
+  --c-on-tertiary: 255 255 255;
+  --c-tertiary-container: 255 223 156;
+  --c-on-tertiary-container: 37 26 0;
+  --c-error: 186 26 26;
+  --c-on-error: 255 255 255;
+  --c-error-container: 255 218 214;
+  --c-on-error-container: 65 0 2;
+  --c-background: 253 247 255;
+  --c-on-background: 28 27 32;
+  --c-surface: 253 247 255;
+  --c-on-surface: 28 27 32;
+  --c-surface-variant: 232 224 235;
+  --c-on-surface-variant: 73 69 78;
+  --c-outline: 122 117 127;
+  --c-outline-variant: 203 196 207;
+  --c-inverse-surface: 49 48 53;
+  --c-inverse-on-surface: 244 239 246;
+  --c-inverse-primary: 208 188 255;
+  --c-surface-dim: 221 216 223;
+  --c-surface-bright: 253 247 255;
+  --c-surface-container-lowest: 255 255 255;
+  --c-surface-container-low: 247 242 248;
+  --c-surface-container: 241 236 243;
+  --c-surface-container-high: 235 230 237;
+  --c-surface-container-highest: 230 225 231;
+  --c-on-secondary-fixed: 65 0 1;
+  --c-tertiary-fixed-dim: 241 192 72;
+  --c-tertiary-fixed: 255 223 156;
+  --c-on-tertiary-fixed-variant: 91 67 0;
+  --c-primary-fixed: 233 221 255;
+  --c-secondary-fixed-dim: 255 180 169;
+  --c-secondary-fixed: 255 218 213;
+  --c-surface-tint: 208 188 255;
+  --c-primary-fixed-dim: 208 188 255;
+  --c-on-primary-fixed: 35 0 92;
+  --c-on-secondary-fixed-variant: 135 32 23;
+  --c-on-primary-fixed-variant: 85 22 190;
+  --c-on-tertiary-fixed: 37 26 0;
+}
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-container": "rgb(var(--c-on-secondary-container) / <alpha-value>)",
+        "inverse-on-surface": "rgb(var(--c-inverse-on-surface) / <alpha-value>)",
+        "on-secondary-fixed": "rgb(var(--c-on-secondary-fixed) / <alpha-value>)",
+        "surface": "rgb(var(--c-surface) / <alpha-value>)",
+        "on-surface-variant": "rgb(var(--c-on-surface-variant) / <alpha-value>)",
+        "background": "rgb(var(--c-background) / <alpha-value>)",
+        "tertiary-fixed-dim": "rgb(var(--c-tertiary-fixed-dim) / <alpha-value>)",
+        "surface-container-high": "rgb(var(--c-surface-container-high) / <alpha-value>)",
+        "on-secondary": "rgb(var(--c-on-secondary) / <alpha-value>)",
+        "tertiary-container": "rgb(var(--c-tertiary-container) / <alpha-value>)",
+        "on-primary": "rgb(var(--c-on-primary) / <alpha-value>)",
+        "surface-container-lowest": "rgb(var(--c-surface-container-lowest) / <alpha-value>)",
+        "secondary-container": "rgb(var(--c-secondary-container) / <alpha-value>)",
+        "tertiary-fixed": "rgb(var(--c-tertiary-fixed) / <alpha-value>)",
+        "on-tertiary-fixed-variant": "rgb(var(--c-on-tertiary-fixed-variant) / <alpha-value>)",
+        "primary-fixed": "rgb(var(--c-primary-fixed) / <alpha-value>)",
+        "outline-variant": "rgb(var(--c-outline-variant) / <alpha-value>)",
+        "on-error": "rgb(var(--c-on-error) / <alpha-value>)",
+        "surface-dim": "rgb(var(--c-surface-dim) / <alpha-value>)",
+        "primary-container": "rgb(var(--c-primary-container) / <alpha-value>)",
+        "secondary-fixed-dim": "rgb(var(--c-secondary-fixed-dim) / <alpha-value>)",
+        "on-tertiary": "rgb(var(--c-on-tertiary) / <alpha-value>)",
+        "primary": "rgb(var(--c-primary) / <alpha-value>)",
+        "secondary-fixed": "rgb(var(--c-secondary-fixed) / <alpha-value>)",
+        "surface-tint": "rgb(var(--c-surface-tint) / <alpha-value>)",
+        "inverse-surface": "rgb(var(--c-inverse-surface) / <alpha-value>)",
+        "error-container": "rgb(var(--c-error-container) / <alpha-value>)",
+        "primary-fixed-dim": "rgb(var(--c-primary-fixed-dim) / <alpha-value>)",
+        "on-primary-container": "rgb(var(--c-on-primary-container) / <alpha-value>)",
+        "on-background": "rgb(var(--c-on-background) / <alpha-value>)",
+        "inverse-primary": "rgb(var(--c-inverse-primary) / <alpha-value>)",
+        "on-primary-fixed": "rgb(var(--c-on-primary-fixed) / <alpha-value>)",
+        "on-secondary-fixed-variant": "rgb(var(--c-on-secondary-fixed-variant) / <alpha-value>)",
+        "tertiary": "rgb(var(--c-tertiary) / <alpha-value>)",
+        "on-primary-fixed-variant": "rgb(var(--c-on-primary-fixed-variant) / <alpha-value>)",
+        "surface-container-low": "rgb(var(--c-surface-container-low) / <alpha-value>)",
+        "on-tertiary-fixed": "rgb(var(--c-on-tertiary-fixed) / <alpha-value>)",
+        "on-surface": "rgb(var(--c-on-surface) / <alpha-value>)",
+        "outline": "rgb(var(--c-outline) / <alpha-value>)",
+        "surface-container-highest": "rgb(var(--c-surface-container-highest) / <alpha-value>)",
+        "surface-container": "rgb(var(--c-surface-container) / <alpha-value>)",
+        "error": "rgb(var(--c-error) / <alpha-value>)",
+        "surface-variant": "rgb(var(--c-surface-variant) / <alpha-value>)",
+        "surface-bright": "rgb(var(--c-surface-bright) / <alpha-value>)",
+        "secondary": "rgb(var(--c-secondary) / <alpha-value>)",
+        "on-error-container": "rgb(var(--c-on-error-container) / <alpha-value>)",
+        "on-tertiary-container": "rgb(var(--c-on-tertiary-container) / <alpha-value>)",
+
+      },
+      borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" },
+      spacing: { "margin-mobile": "1.25rem", "space-xs": "0.375rem", "space-xl": "3.5rem", "space-lg": "2rem", "gutter-mobile": "1rem", "space-md": "1.25rem", "gutter": "1.75rem", "space-sm": "0.75rem", "margin": "3rem" },
+      fontFamily: {
+        "body-lg": ["Plus Jakarta Sans"], "headline-md": ["Syne"], "display-xl-mobile": ["Syne"], "headline-lg": ["Syne"], "display-lg-mobile": ["Syne"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "label-md": ["Space Grotesk"], "body-sm": ["Plus Jakarta Sans"], "display-xl": ["Syne"], "display-lg": ["Syne"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Space Grotesk"]
+      },
+      fontSize: {
+        "body-lg": ["1.125rem", { lineHeight: "1.75rem", fontWeight: "400" }],
+        "headline-md": ["1.5rem", { lineHeight: "1.875rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+        "display-xl-mobile": ["2.75rem", { lineHeight: "3rem", letterSpacing: "-0.03em", fontWeight: "800" }],
+        "headline-lg": ["2rem", { lineHeight: "2.375rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "display-lg-mobile": ["2.25rem", { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "body-md": ["0.9375rem", { lineHeight: "1.5rem", fontWeight: "400" }],
+        "label-lg": ["0.875rem", { lineHeight: "1rem", letterSpacing: "0.04em", fontWeight: "600" }],
+        "label-md": ["0.75rem", { lineHeight: "0.875rem", letterSpacing: "0.06em", fontWeight: "500" }],
+        "body-sm": ["0.8125rem", { lineHeight: "1.375rem", fontWeight: "400" }],
+        "display-xl": ["4.5rem", { lineHeight: "4.75rem", letterSpacing: "-0.04em", fontWeight: "800" }],
+        "display-lg": ["3.25rem", { lineHeight: "3.5rem", letterSpacing: "-0.03em", fontWeight: "700" }],
+        "headline-sm": ["1.25rem", { lineHeight: "1.625rem", fontWeight: "600" }],
+        "label-sm": ["0.6875rem", { lineHeight: "0.75rem", letterSpacing: "0.08em", fontWeight: "500" }]
+      }
+    }
+  }
+}
+</script>
+</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen relative overflow-x-hidden">
 
 <!-- Dynamic Cursor Stardust & Sparks Particle Canvas -->
 
