@@ -548,11 +548,31 @@ tailwind.config = {
 
 <div class="w-36 h-36 rounded-full bg-gradient-to-tr from-primary-container via-tertiary to-secondary/60 opacity-80 blur-2xl absolute animate-pulse"></div>
 
-<div class="w-28 h-28 rounded-full border-2 border-primary/40 flex items-center justify-center relative shadow-[0_0_32px_rgba(208,188,255,0.3)] bg-surface/50 backdrop-blur-md">
 
-<span class="material-symbols-outlined text-[48px] text-primary">view_in_ar</span>
-
+<div class="group relative w-32 h-32 flex items-center justify-center perspective-[800px]">
+  <div class="w-full h-full absolute animate-[spin_10s_linear_infinite] [transform-style:preserve-3d]">
+    <!-- Core glowing center -->
+    <div class="absolute inset-0 m-auto w-8 h-8 bg-primary rounded-full blur-xl opacity-70"></div>
+    
+    <!-- Outer ring 1 -->
+    <div class="absolute inset-0 border-2 border-primary/30 rounded-full [transform:rotateX(60deg)_rotateY(0deg)] group-hover:border-primary/60 transition-colors duration-500"></div>
+    <!-- Outer ring 2 -->
+    <div class="absolute inset-0 border-2 border-secondary/30 rounded-full [transform:rotateX(60deg)_rotateY(60deg)] group-hover:border-secondary/60 transition-colors duration-500"></div>
+    <!-- Outer ring 3 -->
+    <div class="absolute inset-0 border-2 border-tertiary/30 rounded-full [transform:rotateX(60deg)_rotateY(120deg)] group-hover:border-tertiary/60 transition-colors duration-500"></div>
+    
+    <!-- Floating Node Cube -->
+    <div class="absolute inset-0 m-auto w-12 h-12 [transform-style:preserve-3d] animate-[bounce_3s_ease-in-out_infinite]">
+      <div class="absolute inset-0 border border-primary/50 bg-primary/10 [transform:translateZ(24px)] backdrop-blur-sm"></div>
+      <div class="absolute inset-0 border border-primary/50 bg-primary/10 [transform:translateZ(-24px)_rotateY(180deg)] backdrop-blur-sm"></div>
+      <div class="absolute inset-0 border border-primary/50 bg-primary/10 [transform:translateX(24px)_rotateY(90deg)] backdrop-blur-sm"></div>
+      <div class="absolute inset-0 border border-primary/50 bg-primary/10 [transform:translateX(-24px)_rotateY(-90deg)] backdrop-blur-sm"></div>
+      <div class="absolute inset-0 border border-primary/50 bg-primary/10 [transform:translateY(24px)_rotateX(90deg)] backdrop-blur-sm"></div>
+      <div class="absolute inset-0 border border-primary/50 bg-primary/10 [transform:translateY(-24px)_rotateX(-90deg)] backdrop-blur-sm"></div>
+    </div>
+  </div>
 </div>
+
 
 <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-bold mt-4">Arch 402 / Hyperion Pavilion</span>
 
@@ -574,9 +594,8 @@ tailwind.config = {
 
 <div class="flex flex-col">
 
-<span class="font-label-sm text-label-sm text-on-surface font-semibold"></span>
-
-<span class="font-label-sm text-[11px] text-tertiary font-bold"></span>
+<span class="font-label-xs font-label-sm text-label-sm text-on-surface font-semibold">Team Velocity</span>
+  <span class="font-label-sm text-[11px] text-tertiary font-bold">+28% vs. sprint mean</span>
 
 </div>
 
@@ -590,7 +609,7 @@ tailwind.config = {
 
 <span class="material-symbols-outlined text-[16px] text-primary">hub</span>
 
-<span class="font-label-sm text-label-sm text-on-surface font-medium tracking-wide"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium tracking-wide">AI Attendance System v2.4</span>
 
 </div>
 
@@ -608,9 +627,8 @@ tailwind.config = {
 
 <div class="flex flex-col">
 
-<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider"></span>
-
-<span class="font-label-md text-label-md text-secondary font-bold"></span>
+<span class="font-label-sm text-[10px] text-outline uppercase tracking-wider">Final Submission</span>
+  <span class="font-label-md text-label-md text-secondary font-bold">Deadline in 4d 12h</span>
 
 </div>
 
@@ -624,7 +642,7 @@ tailwind.config = {
 
 <span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#f59e0b]"></span>
 
-<span class="font-label-sm text-label-sm text-on-surface-variant font-medium"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Next Milestone: Testing</span>
 
 </div>
 
