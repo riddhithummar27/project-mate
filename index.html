@@ -1751,7 +1751,34 @@ tailwind.config = {
 
 </div>
 
-</div></main><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE 2025</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span></div></div></footer></body></html>\n
+</div></main><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE 2025</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span></div></div></footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const htmlEl = document.documentElement;
+    const navBtn = document.getElementById('navThemeToggle');
+    if (!navBtn) return;
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+    } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+    }
+    navBtn.addEventListener('click', () => {
+        if (htmlEl.classList.contains('dark')) {
+            htmlEl.classList.remove('dark');
+            htmlEl.classList.add('light');
+            localStorage.setItem('theme', 'light');
+        } else {
+            htmlEl.classList.add('dark');
+            htmlEl.classList.remove('light');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+});
+</script>
+</body></html>\n
 <!-- Task Details Modal -->
 <div id="taskModal" class="fixed inset-0 z-[100] hidden items-center justify-center pointer-events-none">
   <!-- Backdrop -->

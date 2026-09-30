@@ -299,4 +299,31 @@ tailwind.config = {
 
 </div>
 
-</div></main><footer class="w-full pb-space-lg px-margin-mobile md:px-margin flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm opacity-50"><span>© ProjectMate Creative Systems</span><span>Encrypted Session</span></footer></body></html>
+</div></main><footer class="w-full pb-space-lg px-margin-mobile md:px-margin flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm opacity-50"><span>© ProjectMate Creative Systems</span><span>Encrypted Session</span></footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const htmlEl = document.documentElement;
+    const navBtn = document.getElementById('navThemeToggle');
+    if (!navBtn) return;
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+    } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+    }
+    navBtn.addEventListener('click', () => {
+        if (htmlEl.classList.contains('dark')) {
+            htmlEl.classList.remove('dark');
+            htmlEl.classList.add('light');
+            localStorage.setItem('theme', 'light');
+        } else {
+            htmlEl.classList.add('dark');
+            htmlEl.classList.remove('light');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+});
+</script>
+</body></html>
