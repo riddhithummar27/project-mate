@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+
+
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-container":"#ff9f91","inverse-on-surface":"#332e3b","on-secondary-fixed":"#410001","surface":"#15111d","on-surface-variant":"#cbc3d7","background":"#15111d","tertiary-fixed-dim":"#f1c048","surface-container-high":"#2c2835","on-secondary":"#670504","tertiary-container":"#b58a0f","on-primary":"#3c0091","surface-container-lowest":"#100c18","secondary-container":"#8a2219","tertiary-fixed":"#ffdf9c","on-tertiary-fixed-variant":"#5b4300","primary-fixed":"#e9ddff","outline-variant":"#494454","on-error":"#690005","surface-dim":"#15111d","primary-container":"#a078ff","secondary-fixed-dim":"#ffb4a9","on-tertiary":"#3f2e00","primary":"#d0bcff","secondary-fixed":"#ffdad5","surface-tint":"#d0bcff","inverse-surface":"#e8dff1","error-container":"#93000a","primary-fixed-dim":"#d0bcff","on-primary-container":"#340080","on-background":"#e8dff1","inverse-primary":"#6d3bd7","on-primary-fixed":"#23005c","on-secondary-fixed-variant":"#872017","tertiary":"#f1c048","on-primary-fixed-variant":"#5516be","surface-container-low":"#1e1a26","on-tertiary-fixed":"#251a00","on-surface":"#e8dff1","outline":"#958ea0","surface-container-highest":"#373340","surface-container":"#221e2a","error":"#ffb4ab","surface-variant":"#373340","surface-bright":"#3c3744","secondary":"#ffb4a9","on-error-container":"#ffdad6","on-tertiary-container":"#372700"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"margin-mobile":"1.25rem","space-xs":"0.375rem","space-xl":"3.5rem","space-lg":"2rem","gutter-mobile":"1rem","space-md":"1.25rem","gutter":"1.75rem","space-sm":"0.75rem",margin:"3rem"},fontFamily:{"body-lg":["Plus Jakarta Sans"],"headline-md":["Syne"],"display-xl-mobile":["Syne"],"headline-lg":["Syne"],"display-lg-mobile":["Syne"],"body-md":["Plus Jakarta Sans"],"label-lg":["Space Grotesk"],"label-md":["Space Grotesk"],"body-sm":["Plus Jakarta Sans"],"display-xl":["Syne"],"display-lg":["Syne"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Space Grotesk"]},fontSize:{"body-lg":["1.125rem",{lineHeight:"1.75rem",fontWeight:"400"}],"headline-md":["1.5rem",{lineHeight:"1.875rem",letterSpacing:"-0.01em",fontWeight:"600"}],"display-xl-mobile":["2.75rem",{lineHeight:"3rem",letterSpacing:"-0.03em",fontWeight:"800"}],"headline-lg":["2rem",{lineHeight:"2.375rem",letterSpacing:"-0.02em",fontWeight:"700"}],"display-lg-mobile":["2.25rem",{lineHeight:"2.5rem",letterSpacing:"-0.02em",fontWeight:"700"}],"body-md":["0.9375rem",{lineHeight:"1.5rem",fontWeight:"400"}],"label-lg":["0.875rem",{lineHeight:"1rem",letterSpacing:"0.04em",fontWeight:"600"}],"label-md":["0.75rem",{lineHeight:"0.875rem",letterSpacing:"0.06em",fontWeight:"500"}],"body-sm":["0.8125rem",{lineHeight:"1.375rem",fontWeight:"400"}],"display-xl":["4.5rem",{lineHeight:"4.75rem",letterSpacing:"-0.04em",fontWeight:"800"}],"display-lg":["3.25rem",{lineHeight:"3.5rem",letterSpacing:"-0.03em",fontWeight:"700"}],"headline-sm":["1.25rem",{lineHeight:"1.625rem",fontWeight:"600"}],"label-sm":["0.6875rem",{lineHeight:"0.75rem",letterSpacing:"0.08em",fontWeight:"500"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen relative overflow-x-hidden"><header class="fixed top-0 left-0 right-0 z-50 px-gutter-mobile lg:px-margin pt-space-sm"><div class="h-20 w-full max-w-7xl mx-auto flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm shrink-0"><img alt="ProjectMate Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WR7L2-u7mjNh8k0o7Tivl3NXnjQSHm0cSn_R3mlkAWY_eqT5XJmm_4WC7dwcdR0kY6WU-ueXAPxeX7U-hUb59vRJxhFGX_R_7cQ3sxVTU1dbBZ7ZvLgc7WROohwtyCvoJKttx8lRahgvZ05tMfodgBx027JmQD8MFZ092YUhjvX5isnNmhTbbs-HIXGKB1NCVHdospV_IzoJrGbeZIX9q5m_q_oOrzta_7zZyHIv6RVtP0h5bGmKmNyrkE"/><span class="font-headline-md text-headline-md tracking-tight uppercase text-on-surface select-none">PROJECTMATE</span></div><div class="hidden xl:flex items-center bg-surface-container/70 backdrop-blur-2xl rounded-full p-space-xs shadow-[0_4px_24px_rgba(0,0,0,0.4)]"><nav class="flex items-center gap-1" data-active-classes="bg-primary-container text-on-primary-container rounded-full"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="overview" href="/index.html">Overview</a><a aria-current="page" class="px-space-md py-space-xs font-label-md transition-all bg-primary-container text-on-primary-container rounded-full" data-path="command-hub" href="/command-hub.html">Command Hub</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="task-constellation" href="/task-constellation.html">Task Constellation</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="team-orbit" href="/team-orbit.html">Team Orbit</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="journey" href="/index.html">Journey</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="emergency-sos" href="/index.html">Emergency SOS</a></nav></div><div class="flex items-center gap-space-xs shrink-0"><button class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant hover:text-on-surface shadow-[0_2px_8px_rgba(0,0,0,0.25)]" type="button"><span class="material-symbols-outlined text-[18px]">search</span><span class="hidden sm:inline font-label-sm text-label-sm tracking-wider uppercase">Quick Search</span><kbd class="hidden md:inline px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface text-[10px] font-label-sm">⌘K</kbd></button><div class="flex items-center gap-2 px-space-md py-space-xs bg-surface-container/80 backdrop-blur-xl rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.25)]"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant">82% Healthy</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(208,188,255,0.35)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 pb-32 bg-surface"><div class="flex flex-col w-full">
+
+<!-- Dynamic Atmospheric Glow Backdrop Elements -->
+
+<div class="relative w-full max-w-7xl mx-auto px-gutter-mobile lg:px-margin space-y-space-xl">
+
+<!-- Top Editorial Greeting Header -->
+
+<header class="relative pt-space-md">
+
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+
+<div>
+
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high/60 backdrop-blur-md mb-space-sm">
+
+<span class="relative flex h-2 w-2">
+
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+
+</span>
+
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-primary">Live Studio Session • Orbit 04</span>
+
+</div>
+
+<h1 class="font-display-xl text-display-xl tracking-tight text-on-surface uppercase leading-none select-none">
+
+            GOOD EVENING,<br/>
+
+<span class="text-primary-container">RIDDHI.</span>
+
+</h1>
+
+<p class="font-headline-sm text-headline-sm text-on-surface-variant mt-space-sm flex flex-wrap items-center gap-2">
+
+<span>Your team has <span class="text-on-surface font-semibold">12 active tasks</span> today</span>
+
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+
+<span class="text-tertiary font-semibold flex items-center gap-1.5">
+
+<span class="material-symbols-outlined text-[18px]">vital_signs</span>
+
+              Sprint Health 82%
+
+            </span>
+
+</p>
+
+</div>
+
+<!-- Rapid Actions & Cycle Telemetry -->
+
+<div class="flex items-center gap-space-sm self-start lg:self-end">
+
+<div class="bg-surface-container/70 backdrop-blur-xl rounded-full p-1.5 flex items-center gap-space-xs shadow-xl">
+
+<button class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md transition-all" id="sprint-filter-active">Sprint 03</button>
+
+<button class="px-space-md py-space-xs rounded-full hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all" id="sprint-filter-backlog">Milestones</button>
+
+<button class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface flex items-center justify-center transition-colors">
+
+<span class="material-symbols-outlined text-[18px]">tune</span>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- Main Asymmetric Grid (60% / 40%) -->
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+
+<!-- LEFT COLUMN: 60% (Columns 1-7 in 12-col layout) -->
+
+<section class="lg:col-span-7 space-y-space-lg min-w-0">
+
+<!-- Current Project & Interactive Curved Progress Arc -->
+
+<div class="relative bg-surface-container rounded-lg p-space-lg shadow-xl overflow-hidden group">
+
+<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-primary-container/10 blur-[80px] pointer-events-none"></div>
+
+<!-- Asymmetric Header -->
+
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-sm mb-space-md">
+
+<div>
+
+<span class="font-label-sm text-label-sm tracking-widest uppercase text-primary">Active Enterprise Space</span>
+
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight mt-0.5">AI Attendance System</h2>
+
+</div>
+
+<div class="flex items-center gap-space-xs">
+
+<span class="px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Sprint Cycle 03 / 04</span>
+
+<span class="px-space-md py-space-xs rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 6 Days Left
+
+              </span>
+
+</div>
+
+</div>
+
+<!-- Interactive Architectural Progress Arc Component -->
+
+<div class="relative bg-surface-container-low/80 backdrop-blur-xl rounded-DEFAULT p-space-md">
+
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-md">
+
+<!-- Curved Arc Display (SVG Dial) -->
+
+<div class="relative w-48 h-48 flex items-center justify-center shrink-0">
+
+<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
+
+<!-- Arc Background -->
+
+<circle class="text-surface-container-highest" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-dasharray="314.159" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="9"></circle>
+
+<!-- Arc Active Value (74% of 251.3 visible arc) -->
+
+<circle class="text-primary-container transition-all duration-1000 ease-out" cx="60" cy="60" fill="none" id="progress-arc-ring" r="50" stroke="currentColor" stroke-dasharray="314.159" stroke-dashoffset="128" stroke-linecap="round" stroke-width="10"></circle>
+
+</svg>
+
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center select-none">
+
+<span class="font-display-lg text-display-lg font-bold text-on-surface leading-none tracking-tight">74<span class="text-primary text-headline-md">%</span></span>
+
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant mt-1">Velocity</span>
+
+</div>
+
+</div>
+
+<!-- Labeled Milestone Zones -->
+
+<div class="w-full space-y-space-sm">
+
+<!-- Research -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+
+<span class="flex items-center gap-1.5 text-on-surface"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Research &amp; Discovery</span>
+
+<span class="text-tertiary font-bold">100%</span>
+
+</div>
+
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+
+<div class="h-full bg-tertiary rounded-full w-full"></div>
+
+</div>
+
+</div>
+
+<!-- Design -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+
+<span class="flex items-center gap-1.5 text-on-surface"><span class="w-2 h-2 rounded-full bg-primary"></span> Design System &amp; Wireframes</span>
+
+<span class="text-primary font-bold">85%</span>
+
+</div>
+
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+
+<div class="h-full bg-primary rounded-full w-[85%]"></div>
+
+</div>
+
+</div>
+
+<!-- Development -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+
+<span class="flex items-center gap-1.5 text-on-surface"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Model Inference &amp; API Hookup</span>
+
+<span class="text-primary-container font-bold">65%</span>
+
+</div>
+
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+
+<div class="h-full bg-primary-container rounded-full w-[65%]"></div>
+
+</div>
+
+</div>
+
+<!-- Testing -->
+
+<div class="space-y-1">
+
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+
+<span class="flex items-center gap-1.5 text-on-surface"><span class="w-2 h-2 rounded-full bg-outline"></span> Unit Validation &amp; Security Testing</span>
+
+<span class="text-on-surface-variant font-bold">30%</span>
+
+</div>
+
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+
+<div class="h-full bg-outline rounded-full w-[30%]"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PROJECT PULSE: Animated Waveform Canvas Visualization -->
+
+<div class="bg-surface-container rounded-lg p-space-lg shadow-xl relative overflow-hidden">
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+
+<div>
+
+<div class="flex items-center gap-2">
+
+<span class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight">Project Pulse</span>
+
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm tracking-wider uppercase font-semibold">82% Healthy</span>
+
+</div>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Scrub the seismic activity line to audit team commits and unlocks.</p>
+
+</div>
+
+<!-- Waveform Legend & Interactive Readout -->
+
+<div class="px-space-md py-1.5 bg-surface-container-highest/80 rounded-full font-label-sm text-label-sm text-primary transition-all flex items-center gap-2" id="pulse-readout">
+
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+
+<span id="pulse-timestamp-label">Hover node to inspect events</span>
+
+</div>
+
+</div>
+
+<!-- Waveform Canvas & Interactive Nodes Container -->
+
+<div class="relative w-full h-44 bg-surface-container-lowest/80 rounded-DEFAULT p-space-sm flex flex-col justify-end overflow-hidden group">
+
+<!-- Atmospheric gridlines inside waveform -->
+
+<div class="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none opacity-20">
+
+<div class="w-full h-px bg-outline"></div>
+
+<div class="w-full h-px bg-outline"></div>
+
+<div class="w-full h-px bg-outline"></div>
+
+</div>
+
+<!-- Animated SVG Waveform Polyline -->
+
+<svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" preserveaspectratio="none" viewbox="0 0 600 160">
+
+<defs>
+
+<lineargradient id="waveGradient" x1="0" x2="0" y1="0" y2="1">
+
+<stop offset="0%" stop-color="#a078ff" stop-opacity="0.35"></stop>
+
+<stop offset="100%" stop-color="#a078ff" stop-opacity="0.0"></stop>
+
+</lineargradient>
+
+</defs>
+
+<path d="M 0 130 Q 50 140 90 90 T 180 110 T 270 45 T 360 80 T 450 30 T 540 70 T 600 50 L 600 160 L 0 160 Z" fill="url(#waveGradient)"></path>
+
+<path d="M 0 130 Q 50 140 90 90 T 180 110 T 270 45 T 360 80 T 450 30 T 540 70 T 600 50" fill="none" stroke="#d0bcff" stroke-linecap="round" stroke-width="2.5"></path>
+
+</svg>
+
+<!-- Interactive Pulse Scrub Nodes (Physical checkpoints positioned precisely along the curve) -->
+
+<div class="relative w-full h-full flex items-center justify-between px-6 z-10">
+
+<!-- Scrub Node 1 -->
+
+<button class="pulse-node group/node relative w-7 h-7 rounded-full bg-surface-container-high hover:bg-primary transition-all flex items-center justify-center -translate-y-4 hover:scale-125 focus:outline-none shadow-lg" data-event="09:42 — Riddhi completed Login UI prototype" data-tag="Design Complete" type="button">
+
+<span class="w-2.5 h-2.5 rounded-full bg-primary group-hover/node:bg-on-primary"></span>
+
+<span class="absolute -bottom-6 font-label-sm text-label-sm text-on-surface-variant group-hover/node:text-primary whitespace-nowrap">09:42</span>
+
+</button>
+
+<!-- Scrub Node 2 -->
+
+<button class="pulse-node group/node relative w-7 h-7 rounded-full bg-surface-container-high hover:bg-tertiary transition-all flex items-center justify-center -translate-y-12 hover:scale-125 focus:outline-none shadow-lg" data-event="10:05 — Anushka uploaded OpenAPI v3 documentation" data-tag="API Docs Synced" type="button">
+
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary group-hover/node:bg-on-tertiary"></span>
+
+<span class="absolute -bottom-6 font-label-sm text-label-sm text-on-surface-variant group-hover/node:text-tertiary whitespace-nowrap">10:05</span>
+
+</button>
+
+<!-- Scrub Node 3 -->
+
+<button class="pulse-node group/node relative w-7 h-7 rounded-full bg-surface-container-high hover:bg-secondary transition-all flex items-center justify-center -translate-y-8 hover:scale-125 focus:outline-none shadow-lg" data-event="10:31 — Backend blocker resolved: Prisma schema migrated" data-tag="Blocker Cleared" type="button">
+
+<span class="w-2.5 h-2.5 rounded-full bg-secondary group-hover/node:bg-on-secondary"></span>
+
+<span class="absolute -bottom-6 font-label-sm text-label-sm text-on-surface-variant group-hover/node:text-secondary whitespace-nowrap">10:31</span>
+
+</button>
+
+<!-- Scrub Node 4 (Current) -->
+
+<button class="pulse-node group/node relative w-8 h-8 rounded-full bg-primary-container text-on-primary-container transition-all flex items-center justify-center -translate-y-14 hover:scale-125 focus:outline-none shadow-xl" data-event="NOW — Production telemetry streaming at steady rate" data-tag="Nominal" type="button">
+
+<span class="material-symbols-outlined text-[16px]">sync</span>
+
+<span class="absolute -bottom-6 font-label-sm text-label-sm text-primary font-bold whitespace-nowrap">LIVE</span>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SMART ASSIGNMENT Interactive Talent Match Module -->
+
+<div class="bg-surface-container rounded-lg p-space-lg shadow-xl relative">
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+
+<div>
+
+<span class="font-label-sm text-label-sm tracking-widest uppercase text-tertiary">Kinetic Match Engine</span>
+
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight">Smart Task Allocation</h2>
+
+</div>
+
+<span class="px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">NLP Matcher Active</span>
+
+</div>
+
+<!-- Dynamic Input Query Field -->
+
+<div class="relative mb-space-md">
+
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">auto_awesome</span>
+
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-full py-3.5 pl-12 pr-28 focus:outline-none focus:bg-surface-container-low shadow-inner transition-all" id="smart-task-input" type="text" value="Build login page"/>
+
+<button class="absolute right-2 top-1/2 -translate-y-1/2 px-space-md py-1.5 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm uppercase tracking-wider transition-all" id="recalculate-match-btn" type="button">
+
+              Evaluate
+
+            </button>
+
+</div>
+
+<!-- Live Talent Match Cards Stack -->
+
+<div class="space-y-space-sm" id="talent-match-cards-container">
+
+<!-- Talent 1: Riddhi (Lead Match) -->
+
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-md transition-all hover:bg-surface-container-high/60 group">
+
+<div class="flex items-center gap-space-md">
+
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 shadow-md">
+
+<img class="w-full h-full object-cover" data-alt="Portrait photo of a young South Asian woman creative tech lead with sharp modern eyeglasses in dark studio neon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwARuyTc7Wkjx7cJrHNF3m41zqjYu_bnOkAKf1wyXWgprB3vL0vb5p3jgijCmbNzBM5vSiu0KEg7grdlNg9KhlBdwQt3mByxDOEayafnyMmj7LarScWedeipjBoQBvFgFYhByueXV_QrmVkC_d7aJV4GAFUI6GAUEL-tIa6o9P9xyJRj0OTjMF0taf5MQ9lGsue26ICq7s-V-bX4RvUtRgbtRu20EMPFCBp6yDAPZ2XwIP1KCXFGeMEQ"/>
+
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-tertiary"></div>
+
+</div>
+
+<div>
+
+<div class="flex items-center gap-2">
+
+<span class="font-headline-sm text-headline-sm text-on-surface">Riddhi</span>
+
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm">Project Lead</span>
+
+<span class="font-label-md text-label-md text-tertiary font-bold">92% Match</span>
+
+</div>
+
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+
+<span>Skills: React / Tailwind</span>
+
+<span>•</span>
+
+<span class="text-tertiary">Workload: Low</span>
+
+<span>•</span>
+
+<span>4 similar tasks done</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Glowing 3D Pill Button -->
+
+<button class="shrink-0 px-space-md py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary-container font-label-md text-label-md uppercase tracking-wider shadow-lg hover:shadow-[0_0_20px_rgba(160,120,255,0.4)] active:translate-y-0.5 transition-all flex items-center justify-center gap-2" onclick="assignTaskSuccess(this, 'Riddhi')" type="button">
+
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+
+<span>Assign Task</span>
+
+</button>
+
+</div>
+
+<!-- Talent 2: Anushka -->
+
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-md transition-all hover:bg-surface-container-high/60 group">
+
+<div class="flex items-center gap-space-md">
+
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 shadow-md">
+
+<img class="w-full h-full object-cover" data-alt="Portrait of a creative software engineer woman with minimalist aesthetic in purple tinted studio ambient backlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBorfgw5tY5eIWlyo0oyrNByodebXYy16fgyqFovVow-HHaOfGQVLLCwQXWji02nNxsP0cJWbEv0v7kG37GrMouoZFEALWthTHdTsyoWOZx29UTN7nn2AW-XVFB8eW2mR2ab5NrKKKphqMYSZ9qOzKhGvAd1jlQVjtcHd0iqK_58zGmOegUa_HZTY02SFxB-ckOo0Dx_7ms-Lz7zxMqnpl83ea2HNuYQ6yn6BEOyC-VcVl-0aJSLL1lFg"/>
+
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-primary"></div>
+
+</div>
+
+<div>
+
+<div class="flex items-center gap-2">
+
+<span class="font-headline-sm text-headline-sm text-on-surface">Anushka</span>
+
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Backend Lead</span>
+
+<span class="font-label-md text-label-md text-primary font-bold">76% Match</span>
+
+</div>
+
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+
+<span>Skills: Backend / Auth (FastAPI)</span>
+
+<span>•</span>
+
+<span>Workload: Moderate</span>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="shrink-0 px-space-md py-2 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1.5" onclick="assignTaskSuccess(this, 'Anushka')" type="button">
+
+<span>Assign Task</span>
+
+</button>
+
+</div>
+
+<!-- Talent 3: Om -->
+
+<div class="p-space-md bg-surface-container-low rounded-DEFAULT flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-md transition-all hover:bg-surface-container-high/60 group">
+
+<div class="flex items-center gap-space-md">
+
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 shadow-md">
+
+<img class="w-full h-full object-cover" data-alt="Portrait photo of a young man architecture and technology student wearing monochrome outfit with focused artistic gaze" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADjAF-ZX5-tggw-jSIQcLXbDsnR2IM18xlsiUMEbuhAjM4AAYmXcUCJmDhLzxixmAykN_Xl47z6SOSP46slI0GTJarPc_5n7WQ2u28ipGCrOrM1Gjpit00lUqlWzE8NUOy98BEI0mFl0c6TJHD88qxJCyN6-xnWWek1U0vzzmzAVuqeeduRgMmIdPh2sar-uVztd3RjX1gyjfqbKfQh_tcNaMLwndCm3fS4jHVJ5SbXC_5Rdtt0yV1cQ"/>
+
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary"></div>
+
+</div>
+
+<div>
+
+<div class="flex items-center gap-2">
+
+<span class="font-headline-sm text-headline-sm text-on-surface">Om</span>
+
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Cloud Infrastructure</span>
+
+<span class="font-label-md text-label-md text-outline font-bold">54% Match</span>
+
+</div>
+
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-1 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+
+<span>Skills: DevOps / Docker / AWS</span>
+
+<span>•</span>
+
+<span class="text-secondary font-medium">Workload: High (2 Blockers)</span>
+
+</div>
+
+</div>
+
+</div>
+
+<button class="shrink-0 px-space-md py-2 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1.5" onclick="assignTaskSuccess(this, 'Om')" type="button">
+
+<span>Assign Task</span>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- RIGHT COLUMN: 40% (Columns 8-12 in 12-col layout) -->
+
+<section class="lg:col-span-5 space-y-space-lg min-w-0">
+
+<!-- TODAY'S FOCUS: Stacked Uniquely Shaped Architectural Cards -->
+
+<div class="space-y-space-md">
+
+<div class="flex items-center justify-between">
+
+<div class="flex items-center gap-2">
+
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight">Today’s Focus</h2>
+
+</div>
+
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">3 Pinned Items</span>
+
+</div>
+
+<!-- Card 1: Coral Accent (Urgent Blocker) -->
+
+<div class="relative bg-secondary-container text-on-secondary rounded-lg p-space-md shadow-xl overflow-hidden transition-transform hover:-translate-y-1">
+
+<div class="flex items-start justify-between gap-space-sm">
+
+<div class="space-y-1">
+
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface/30 backdrop-blur-md text-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+
+<span class="material-symbols-outlined text-[14px]">crisis_alert</span> High Priority
+
+                </div>
+
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-secondary-container mt-1">Urgent: Resolve OAuth Token Refresh</h3>
+
+<p class="font-body-sm text-body-sm text-on-secondary-container/90">Tokens invalidate unexpectedly in the Edge runtime environment.</p>
+
+</div>
+
+</div>
+
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-on-secondary-container">
+
+<div class="flex items-center gap-2">
+
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-bold">Due in 3 Hours</span>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<span class="font-label-sm text-label-sm">Assigned: <strong class="uppercase">Om</strong></span>
+
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-sm text-label-sm font-bold">O</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Card 2: Violet Accent -->
+
+<div class="relative bg-surface-container-high rounded-lg p-space-md shadow-xl transition-transform hover:-translate-y-1">
+
+<div class="flex items-start justify-between gap-space-sm">
+
+<div class="space-y-1">
+
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+
+<span class="material-symbols-outlined text-[14px]">palette</span> Design Review
+
+                </div>
+
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mt-1">Review High-Fidelity UI Flow</h3>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant">Check kiosk facial verification interaction states &amp; fallbacks.</p>
+
+</div>
+
+</div>
+
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant">
+
+<div class="flex items-center gap-2 text-primary">
+
+<span class="material-symbols-outlined text-[18px]">event</span>
+
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold">Due Tomorrow 10:00 AM</span>
+
+</div>
+
+<div class="flex items-center gap-2">
+
+<span class="font-label-sm text-label-sm text-on-surface">Assigned: <strong class="uppercase text-primary">Riddhi</strong></span>
+
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">R</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Card 3: Warm Yellow Accent -->
+
+<div class="relative bg-surface-container rounded-lg p-space-md shadow-xl transition-transform hover:-translate-y-1">
+
+<div class="flex items-start justify-between gap-space-sm">
+
+<div class="space-y-1">
+
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+
+<span class="material-symbols-outlined text-[14px]">slideshow</span> Milestone Sync
+
+                </div>
+
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mt-1">Sync on Submission Slides Deck</h3>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rehearse demo script and prepare video benchmark playback.</p>
+
+</div>
+
+</div>
+
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant">
+
+<div class="flex items-center gap-2 text-tertiary">
+
+<span class="material-symbols-outlined text-[18px]">alarm</span>
+
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold">Today • 5:00 PM</span>
+
+</div>
+
+<div class="flex items-center -space-x-1.5">
+
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary text-[10px] font-bold flex items-center justify-center">R</span>
+
+<span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary text-[10px] font-bold flex items-center justify-center">A</span>
+
+<span class="w-6 h-6 rounded-full bg-secondary text-on-secondary text-[10px] font-bold flex items-center justify-center">O</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SUBMISSION READINESS Launch Sequence -->
+
+<div class="bg-surface-container rounded-lg p-space-lg shadow-xl relative overflow-hidden">
+
+<div class="flex items-center justify-between mb-space-md">
+
+<div>
+
+<span class="font-label-sm text-label-sm tracking-widest uppercase text-tertiary">Mission Telemetry</span>
+
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight">Launch Sequence</h2>
+
+</div>
+
+<div class="px-space-md py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">
+
+              NODE 07
+
+            </div>
+
+</div>
+
+<!-- Vertical Launch Sequence Steps -->
+
+<div class="space-y-space-xs" id="launch-sequence-list">
+
+<!-- 01 CODE -->
+
+<div class="flex items-center justify-between p-2.5 px-3.5 bg-surface-container-low rounded-full">
+
+<div class="flex items-center gap-3">
+
+<span class="font-label-sm text-label-sm text-outline font-mono">01</span>
+
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Code Pipeline</span>
+
+</div>
+
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">
+
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+
+<span>DONE</span>
+
+</div>
+
+</div>
+
+<!-- 02 DATABASE -->
+
+<div class="flex items-center justify-between p-2.5 px-3.5 bg-surface-container-low rounded-full">
+
+<div class="flex items-center gap-3">
+
+<span class="font-label-sm text-label-sm text-outline font-mono">02</span>
+
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Database &amp; Migrations</span>
+
+</div>
+
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">
+
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+
+<span>DONE</span>
+
+</div>
+
+</div>
+
+<!-- 03 UI -->
+
+<div class="flex items-center justify-between p-2.5 px-3.5 bg-surface-container-low rounded-full">
+
+<div class="flex items-center gap-3">
+
+<span class="font-label-sm text-label-sm text-outline font-mono">03</span>
+
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">UI / Micro-Interactions</span>
+
+</div>
+
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">
+
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+
+<span>DONE</span>
+
+</div>
+
+</div>
+
+<!-- 04 TESTING -->
+
+<div class="flex items-center justify-between p-2.5 px-3.5 bg-surface-container-low rounded-full">
+
+<div class="flex items-center gap-3">
+
+<span class="font-label-sm text-label-sm text-outline font-mono">04</span>
+
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Testing &amp; Coverage</span>
+
+</div>
+
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">
+
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+
+<span>DONE</span>
+
+</div>
+
+</div>
+
+<!-- 05 DOCUMENTATION -->
+
+<div class="flex items-center justify-between p-2.5 px-3.5 bg-surface-container-low rounded-full">
+
+<div class="flex items-center gap-3">
+
+<span class="font-label-sm text-label-sm text-outline font-mono">05</span>
+
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Documentation / API</span>
+
+</div>
+
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-bold">
+
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+
+<span>DONE</span>
+
+</div>
+
+</div>
+
+<!-- 06 PPT (IN PROGRESS) -->
+
+<div class="flex items-center justify-between p-2.5 px-3.5 bg-tertiary-container/20 rounded-full">
+
+<div class="flex items-center gap-3">
+
+<span class="font-label-sm text-label-sm text-tertiary font-mono">06</span>
+
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-wider font-semibold">Presentation Slides (PPT)</span>
+
+</div>
+
+<div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary font-label-sm text-label-sm font-bold animate-pulse">
+
+<span>IN PROGRESS</span>
+
+</div>
+
+</div>
+
+<!-- 07 DEPLOYMENT (PENDING) -->
+
+<div class="flex items-center justify-between p-2.5 px-3.5 bg-surface-container-low rounded-full opacity-60">
+
+<div class="flex items-center gap-3">
+
+<span class="font-label-sm text-label-sm text-outline font-mono">07</span>
+
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Final Cloud Deployment</span>
+
+</div>
+
+<div class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+
+<span>PENDING</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Readiness Bottom Readout & Tactile Action -->
+
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-DEFAULT p-space-md space-y-space-sm">
+
+<div class="flex items-baseline justify-between">
+
+<div>
+
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant">Gate Status</span>
+
+<h4 class="font-headline-sm text-headline-sm font-bold text-tertiary">87% READY FOR SUBMISSION</h4>
+
+</div>
+
+<span class="material-symbols-outlined text-tertiary text-[28px]">verified</span>
+
+</div>
+
+<!-- Tactile Deck Preview Button -->
+
+<button class="w-full py-3 px-space-md rounded-full bg-surface-container-highest hover:bg-primary hover:text-on-primary text-on-surface font-label-md text-label-md uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 group" id="preview-deck-btn" type="button">
+
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-12 transition-transform">present_to_all</span>
+
+<span>Preview Final Submission Deck</span>
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+<!-- Interactive Slide-over Modal for Deck Preview -->
+
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl flex items-center justify-center p-gutter-mobile opacity-0 pointer-events-none tr
+<truncated 219967 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.
