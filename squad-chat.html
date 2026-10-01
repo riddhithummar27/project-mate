@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+
+
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;background-color:#0d0b12;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+
+
+
+/* Comprehensive 3D Tilt & Specular Physics Engine */
+
+.tilt-card {
+
+  position: relative;
+
+  transform-style: preserve-3d;
+
+  will-change: transform, box-shadow;
+
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+
+}
+
+.tilt-card .sheen {
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.18) 0%, transparent 62%);
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+
+  z-index: 30;
+
+}
+
+.tilt-card:hover .sheen {
+
+  opacity: 1;
+
+}
+
+.tilt-card:hover {
+
+  box-shadow: 0 24px 50px -10px rgba(139, 92, 246, 0.32), 0 0 30px 2px rgba(245, 158, 11, 0.16);
+
+  border-color: rgba(208, 188, 255, 0.35) !important;
+
+}
+
+
+
+/* Tactile 3D Action Buttons */
+
+.btn-3d {
+
+  position: relative;
+
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  transform-style: preserve-3d;
+
+}
+
+.btn-3d:hover {
+
+  transform: translateY(-3px) scale(1.02);
+
+  box-shadow: 0 12px 28px -3px rgba(160, 120, 255, 0.55), 0 0 20px 2px rgba(245, 158, 11, 0.35);
+
+}
+
+.btn-3d:active {
+
+  transform: translateY(2px) scale(0.95);
+
+  box-shadow: 0 2px 10px -1px rgba(160, 120, 255, 0.4);
+
+}
+
+
+
+/* Hyper-Animated Volumetric 3D Floating Orbs */
+
+@keyframes floatAmbient1 {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+
+  33% { transform: translate3d(60px, -45px, 40px) scale(1.14) rotate(4deg); }
+
+  66% { transform: translate3d(-40px, 35px, -20px) scale(0.92) rotate(-4deg); }
+
+}
+
+@keyframes floatAmbient2 {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+
+  33% { transform: translate3d(-50px, 55px, -30px) scale(0.9) rotate(-6deg); }
+
+  66% { transform: translate3d(45px, -30px, 20px) scale(1.12) rotate(5deg); }
+
+}
+
+@keyframes floatAmbient3 {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+
+  50% { transform: translate3d(50px, 40px, 50px) scale(1.1); }
+
+}
+
+@keyframes floatAmbientCyan {
+
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+
+  50% { transform: translate3d(-35px, -50px, 20px) scale(1.18); }
+
+}
+
+.ambient-drift-1 { animation: floatAmbient1 16s ease-in-out infinite; }
+
+.ambient-drift-2 { animation: floatAmbient2 20s ease-in-out infinite; }
+
+.ambient-drift-3 { animation: floatAmbient3 18s ease-in-out infinite; }
+
+.ambient-drift-cyan { animation: floatAmbientCyan 22s ease-in-out infinite; }
+
+
+
+/* Subtle floating badge sway */
+
+@keyframes floatGentle {
+
+  0%, 100% { transform: translateY(0); }
+
+  50% { transform: translateY(-7px); }
+
+}
+
+.animate-float { animation: floatGentle 4.5s ease-in-out infinite; }
+
+.animate-float-delayed { animation: floatGentle 5.5s ease-in-out 1.2s infinite; }
+
+
+
+/* 3D Radar Sweep for Fair Load Radar */
+
+@keyframes radarSweep {
+
+  0% { transform: rotate(0deg); }
+
+  100% { transform: rotate(360deg); }
+
+}
+
+.animate-radar-sweep {
+
+  animation: radarSweep 6s linear infinite;
+
+  transform-origin: 50% 50%;
+
+}
+
+
+
+/* Pulsing animated SVG connection conduits */
+
+@keyframes conduitDash {
+
+  to {
+
+    stroke-dashoffset: -40;
+
+  }
+
+}
+
+.conduit-flow {
+
+  animation: conduitDash 2s linear infinite;
+
+}
+
+
+
+/* Shimmer on Interactive Vault Cards */
+
+@keyframes vaultShimmer {
+
+  0% { transform: translateX(-150%) skewX(-15deg); }
+
+  100% { transform: translateX(250%) skewX(-15deg); }
+
+}
+
+.vault-hover-shimmer:hover .shimmer-bar {
+
+  animation: vaultShimmer 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+
+
+/* 3D Hero Title Perspective Depth */
+
+.hero-3d-text {
+
+  text-shadow: 0 10px 30px rgba(160, 120, 255, 0.3), 0 2px 4px rgba(0,0,0,0.8);
+
+  transition: transform 0.25s ease, text-shadow 0.25s ease;
+
+  transform-style: preserve-3d;
+
+}
+
+.hero-3d-text:hover {
+
+  transform: perspective(800px) rotateX(4deg) translateZ(10px);
+
+  text-shadow: 0 18px 45px rgba(208, 188, 255, 0.45), 0 0 35px rgba(245, 158, 11, 0.35);
+
+}
+
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+  // Start Project Modal Logic
+  const openProjectBtn = document.getElementById('openStartProjectBtn');
+  const projectModal = document.getElementById('startProjectModal');
+  const projectModalInner = document.getElementById('startProjectModalInner');
+  const closeProjectModal = document.getElementById('closeProjectModal');
+  const startProjectForm = document.getElementById('startProjectForm');
+
+  if(openProjectBtn && projectModal) {
+      openProjectBtn.addEventListener('click', () => {
+          projectModal.classList.remove('hidden');
+          setTimeout(() => {
+              projectModalInner.classList.remove('scale-95', 'opacity-0');
+              projectModalInner.classList.add('scale-100', 'opacity-100');
+          }, 10);
+      });
+
+      closeProjectModal.addEventListener('click', () => {
+          projectModalInner.classList.remove('scale-100', 'opacity-100');
+          projectModalInner.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => projectModal.classList.add('hidden'), 200);
+      });
+
+      startProjectForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('newProjectName').value;
+          const desc = document.getElementById('newProjectDesc').value;
+          try {
+              const { createProject } = await import('/src/firebase.js');
+              await createProject({ name, description: desc });
+              alert("Project created successfully!");
+              window.location.reload();
+          } catch (error) {
+              console.error(error);
+              alert("Failed to create project: " + error.message);
+          }
+      });
+  }
+
+
+  const profileBtns = document.querySelectorAll('.profile-logout-btn');
+  profileBtns.forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          if(confirm("Are you sure you want to log out?")) {
+              try {
+                  const { logout } = await import('/src/firebase.js');
+                  await logout();
+                  window.location.replace('login.html');
+              } catch (err) {
+                  alert("Error logging out!");
+              }
+          }
+      });
+  });
+
+</script><style>
+:root {
+  --c-on-secondary-container: 255 159 145;
+  --c-inverse-on-surface: 51 46 59;
+  --c-on-secondary-fixed: 65 0 1;
+  --c-surface: 21 17 29;
+  --c-on-surface-variant: 203 195 215;
+  --c-background: 21 17 29;
+  --c-tertiary-fixed-dim: 241 192 72;
+  --c-surface-container-high: 44 40 53;
+  --c-on-secondary: 103 5 4;
+  --c-tertiary-container: 181 138 15;
+  --c-on-primary: 60 0 145;
+  --c-surface-container-lowest: 16 12 24;
+  --c-secondary-container: 138 34 25;
+  --c-tertiary-fixed: 255 223 156;
+  --c-on-tertiary-fixed-variant: 91 67 0;
+  --c-primary-fixed: 233 221 255;
+  --c-outline-variant: 73 68 84;
+  --c-on-error: 105 0 5;
+  --c-surface-dim: 21 17 29;
+  --c-primary-container: 160 120 255;
+  --c-secondary-fixed-dim: 255 180 169;
+  --c-on-tertiary: 63 46 0;
+  --c-primary: 208 188 255;
+  --c-secondary-fixed: 255 218 213;
+  --c-surface-tint: 208 188 255;
+  --c-inverse-surface: 232 223 241;
+  --c-error-container: 147 0 10;
+  --c-primary-fixed-dim: 208 188 255;
+  --c-on-primary-container: 52 0 128;
+  --c-on-background: 232 223 241;
+  --c-inverse-primary: 109 59 215;
+  --c-on-primary-fixed: 35 0 92;
+  --c-on-secondary-fixed-variant: 135 32 23;
+  --c-tertiary: 241 192 72;
+  --c-on-primary-fixed-variant: 85 22 190;
+  --c-surface-container-low: 30 26 38;
+  --c-on-tertiary-fixed: 37 26 0;
+  --c-on-surface: 232 223 241;
+  --c-outline: 149 142 160;
+  --c-surface-container-highest: 55 51 64;
+  --c-surface-container: 34 30 42;
+  --c-error: 255 180 171;
+  --c-surface-variant: 55 51 64;
+  --c-surface-bright: 60 55 68;
+  --c-secondary: 255 180 169;
+  --c-on-error-container: 255 218 214;
+  --c-on-tertiary-container: 55 39 0;
+}
+.light {
+  --c-primary: 109 59 215;
+  --c-on-primary: 255 255 255;
+  --c-primary-container: 233 221 255;
+  --c-on-primary-container: 35 0 92;
+  --c-secondary: 169 53 42;
+  --c-on-secondary: 255 255 255;
+  --c-secondary-container: 255 218 213;
+  --c-on-secondary-container: 65 0 1;
+  --c-tertiary: 120 89 0;
+  --c-on-tertiary: 255 255 255;
+  --c-tertiary-container: 255 223 156;
+  --c-on-tertiary-container: 37 26 0;
+  --c-error: 186 26 26;
+  --c-on-error: 255 255 255;
+  --c-error-container: 255 218 214;
+  --c-on-error-container: 65 0 2;
+  --c-background: 253 247 255;
+  --c-on-background: 28 27 32;
+  --c-surface: 253 247 255;
+  --c-on-surface: 28 27 32;
+  --c-surface-variant: 232 224 235;
+  --c-on-surface-variant: 73 69 78;
+  --c-outline: 122 117 127;
+  --c-outline-variant: 203 196 207;
+  --c-inverse-surface: 49 48 53;
+  --c-inverse-on-surface: 244 239 246;
+  --c-inverse-primary: 208 188 255;
+  --c-surface-dim: 221 216 223;
+  --c-surface-bright: 253 247 255;
+  --c-surface-container-lowest: 255 255 255;
+  --c-surface-container-low: 247 242 248;
+  --c-surface-container: 241 236 243;
+  --c-surface-container-high: 235 230 237;
+  --c-surface-container-highest: 230 225 231;
+  --c-on-secondary-fixed: 65 0 1;
+  --c-tertiary-fixed-dim: 241 192 72;
+  --c-tertiary-fixed: 255 223 156;
+  --c-on-tertiary-fixed-variant: 91 67 0;
+  --c-primary-fixed: 233 221 255;
+  --c-secondary-fixed-dim: 255 180 169;
+  --c-secondary-fixed: 255 218 213;
+  --c-surface-tint: 208 188 255;
+  --c-primary-fixed-dim: 208 188 255;
+  --c-on-primary-fixed: 35 0 92;
+  --c-on-secondary-fixed-variant: 135 32 23;
+  --c-on-primary-fixed-variant: 85 22 190;
+  --c-on-tertiary-fixed: 37 26 0;
+}
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-container": "rgb(var(--c-on-secondary-container) / <alpha-value>)",
+        "inverse-on-surface": "rgb(var(--c-inverse-on-surface) / <alpha-value>)",
+        "on-secondary-fixed": "rgb(var(--c-on-secondary-fixed) / <alpha-value>)",
+        "surface": "rgb(var(--c-surface) / <alpha-value>)",
+        "on-surface-variant": "rgb(var(--c-on-surface-variant) / <alpha-value>)",
+        "background": "rgb(var(--c-background) / <alpha-value>)",
+        "tertiary-fixed-dim": "rgb(var(--c-tertiary-fixed-dim) / <alpha-value>)",
+        "surface-container-high": "rgb(var(--c-surface-container-high) / <alpha-value>)",
+        "on-secondary": "rgb(var(--c-on-secondary) / <alpha-value>)",
+        "tertiary-container": "rgb(var(--c-tertiary-container) / <alpha-value>)",
+        "on-primary": "rgb(var(--c-on-primary) / <alpha-value>)",
+        "surface-container-lowest": "rgb(var(--c-surface-container-lowest) / <alpha-value>)",
+        "secondary-container": "rgb(var(--c-secondary-container) / <alpha-value>)",
+        "tertiary-fixed": "rgb(var(--c-tertiary-fixed) / <alpha-value>)",
+        "on-tertiary-fixed-variant": "rgb(var(--c-on-tertiary-fixed-variant) / <alpha-value>)",
+        "primary-fixed": "rgb(var(--c-primary-fixed) / <alpha-value>)",
+        "outline-variant": "rgb(var(--c-outline-variant) / <alpha-value>)",
+        "on-error": "rgb(var(--c-on-error) / <alpha-value>)",
+        "surface-dim": "rgb(var(--c-surface-dim) / <alpha-value>)",
+        "primary-container": "rgb(var(--c-primary-container) / <alpha-value>)",
+        "secondary-fixed-dim": "rgb(var(--c-secondary-fixed-dim) / <alpha-value>)",
+        "on-tertiary": "rgb(var(--c-on-tertiary) / <alpha-value>)",
+        "primary": "rgb(var(--c-primary) / <alpha-value>)",
+        "secondary-fixed": "rgb(var(--c-secondary-fixed) / <alpha-value>)",
+        "surface-tint": "rgb(var(--c-surface-tint) / <alpha-value>)",
+        "inverse-surface": "rgb(var(--c-inverse-surface) / <alpha-value>)",
+        "error-container": "rgb(var(--c-error-container) / <alpha-value>)",
+        "primary-fixed-dim": "rgb(var(--c-primary-fixed-dim) / <alpha-value>)",
+        "on-primary-container": "rgb(var(--c-on-primary-container) / <alpha-value>)",
+        "on-background": "rgb(var(--c-on-background) / <alpha-value>)",
+        "inverse-primary": "rgb(var(--c-inverse-primary) / <alpha-value>)",
+        "on-primary-fixed": "rgb(var(--c-on-primary-fixed) / <alpha-value>)",
+        "on-secondary-fixed-variant": "rgb(var(--c-on-secondary-fixed-variant) / <alpha-value>)",
+        "tertiary": "rgb(var(--c-tertiary) / <alpha-value>)",
+        "on-primary-fixed-variant": "rgb(var(--c-on-primary-fixed-variant) / <alpha-value>)",
+        "surface-container-low": "rgb(var(--c-surface-container-low) / <alpha-value>)",
+        "on-tertiary-fixed": "rgb(var(--c-on-tertiary-fixed) / <alpha-value>)",
+        "on-surface": "rgb(var(--c-on-surface) / <alpha-value>)",
+        "outline": "rgb(var(--c-outline) / <alpha-value>)",
+        "surface-container-highest": "rgb(var(--c-surface-container-highest) / <alpha-value>)",
+        "surface-container": "rgb(var(--c-surface-container) / <alpha-value>)",
+        "error": "rgb(var(--c-error) / <alpha-value>)",
+        "surface-variant": "rgb(var(--c-surface-variant) / <alpha-value>)",
+        "surface-bright": "rgb(var(--c-surface-bright) / <alpha-value>)",
+        "secondary": "rgb(var(--c-secondary) / <alpha-value>)",
+        "on-error-container": "rgb(var(--c-on-error-container) / <alpha-value>)",
+        "on-tertiary-container": "rgb(var(--c-on-tertiary-container) / <alpha-value>)",
+
+      },
+      borderRadius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px" },
+      spacing: { "margin-mobile": "1.25rem", "space-xs": "0.375rem", "space-xl": "3.5rem", "space-lg": "2rem", "gutter-mobile": "1rem", "space-md": "1.25rem", "gutter": "1.75rem", "space-sm": "0.75rem", "margin": "3rem" },
+      fontFamily: {
+        "body-lg": ["Plus Jakarta Sans"], "headline-md": ["Syne"], "display-xl-mobile": ["Syne"], "headline-lg": ["Syne"], "display-lg-mobile": ["Syne"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "label-md": ["Space Grotesk"], "body-sm": ["Plus Jakarta Sans"], "display-xl": ["Syne"], "display-lg": ["Syne"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Space Grotesk"]
+      },
+      fontSize: {
+        "body-lg": ["1.125rem", { lineHeight: "1.75rem", fontWeight: "400" }],
+        "headline-md": ["1.5rem", { lineHeight: "1.875rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+        "display-xl-mobile": ["2.75rem", { lineHeight: "3rem", letterSpacing: "-0.03em", fontWeight: "800" }],
+        "headline-lg": ["2rem", { lineHeight: "2.375rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "display-lg-mobile": ["2.25rem", { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "body-md": ["0.9375rem", { lineHeight: "1.5rem", fontWeight: "400" }],
+        "label-lg": ["0.875rem", { lineHeight: "1rem", letterSpacing: "0.04em", fontWeight: "600" }],
+        "label-md": ["0.75rem", { lineHeight: "0.875rem", letterSpacing: "0.06em", fontWeight: "500" }],
+        "body-sm": ["0.8125rem", { lineHeight: "1.375rem", fontWeight: "400" }],
+        "display-xl": ["4.5rem", { lineHeight: "4.75rem", letterSpacing: "-0.04em", fontWeight: "800" }],
+        "display-lg": ["3.25rem", { lineHeight: "3.5rem", letterSpacing: "-0.03em", fontWeight: "700" }],
+        "headline-sm": ["1.25rem", { lineHeight: "1.625rem", fontWeight: "600" }],
+        "label-sm": ["0.6875rem", { lineHeight: "0.75rem", letterSpacing: "0.08em", fontWeight: "500" }]
+      }
+    }
+  }
+}
+
+  // Start Project Modal Logic
+  const openProjectBtn = document.getElementById('openStartProjectBtn');
+  const projectModal = document.getElementById('startProjectModal');
+  const projectModalInner = document.getElementById('startProjectModalInner');
+  const closeProjectModal = document.getElementById('closeProjectModal');
+  const startProjectForm = document.getElementById('startProjectForm');
+
+  if(openProjectBtn && projectModal) {
+      openProjectBtn.addEventListener('click', () => {
+          projectModal.classList.remove('hidden');
+          setTimeout(() => {
+              projectModalInner.classList.remove('scale-95', 'opacity-0');
+              projectModalInner.classList.add('scale-100', 'opacity-100');
+          }, 10);
+      });
+
+      closeProjectModal.addEventListener('click', () => {
+          projectModalInner.classList.remove('scale-100', 'opacity-100');
+          projectModalInner.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => projectModal.classList.add('hidden'), 200);
+      });
+
+      startProjectForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('newProjectName').value;
+          const desc = document.getElementById('newProjectDesc').value;
+          try {
+              const { createProject } = await import('/src/firebase.js');
+              await createProject({ name, description: desc });
+              alert("Project created successfully!");
+              window.location.reload();
+          } catch (error) {
+              console.error(error);
+              alert("Failed to create project: " + error.message);
+          }
+      });
+  }
+
+
+  const profileBtns = document.querySelectorAll('.profile-logout-btn');
+  profileBtns.forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          if(confirm("Are you sure you want to log out?")) {
+              try {
+                  const { logout } = await import('/src/firebase.js');
+                  await logout();
+                  window.location.replace('login.html');
+              } catch (err) {
+                  alert("Error logging out!");
+              }
+          }
+      });
+  });
+
+</script>
+</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-white min-h-screen relative overflow-x-hidden"><header class="fixed top-0 left-0 right-0 z-50 px-gutter-mobile lg:px-margin pt-space-sm"><div class="h-20 w-full max-w-[1800px] mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"><div class="flex items-center gap-space-sm justify-start overflow-hidden"><img alt="ProjectMate Emblem" class="h-8 w-auto object-contain transition-transform hover:scale-105 duration-300 drop-shadow-[0_0_12px_rgba(208,188,255,0.45)]" src="https://lh3.googleusercontent.com/aida/AEtjO1WR7L2-u7mjNh8k0o7Tivl3NXnjQSHm0cSn_R3mlkAWY_eqT5XJmm_4WC7dwcdR0kY6WU-ueXAPxeX7U-hUb59vRJxhFGX_R_7cQ3sxVTU1dbBZ7ZvLgc7WROohwtyCvoJKttx8lRahgvZ05tMfodgBx027JmQD8MFZ092YUhjvX5isnNmhTbbs-HIXGKB1NCVHdospV_IzoJrGbeZIX9q5m_q_oOrzta_7zZyHIv6RVtP0h5bGmKmNyrkE"/><span class="font-headline-md text-headline-md tracking-tight uppercase text-on-surface select-none">PROJECTMATE</span></div><div class="hidden xl:flex items-center bg-surface-container/70 flex-none backdrop-blur-2xl rounded-full p-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10"><nav class="flex items-center gap-1 whitespace-nowrap" data-active-classes="bg-primary-container text-white rounded-full"><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md transition-all bg-primary-container text-white rounded-full shadow-[0_0_16px_rgba(139,92,246,0.6)]" data-path="overview" href="overview.html">Overview</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="command-hub" href="command-hub.html">Command Hub</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="task-constellation" href="task-constellation.html">Task Constellation</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="team-orbit" href="team-orbit.html">Team Orbit</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="journey" href="journey.html">Journey</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="squad-chat" href="squad-chat.html" class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md transition-all bg-primary-container text-white rounded-full shadow-[0_0_16px_rgba(139,92,246,0.6)]">Squad Chat</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="emergency-sos" href="emergency-sos.html">Emergency SOS</a></nav></div><div class="flex items-center gap-2 justify-end">
+  <button id="navThemeToggle" class="w-10 h-10 rounded-full bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high flex items-center justify-center border border-white/10 transition-all text-on-surface" title="Toggle Theme"><span class="material-symbols-outlined text-[18px]">light_mode</span></button>
+  <button class="flex items-center gap-2 px-3 py-2 bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant hover:text-on-surface border border-white/10" type="button"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-label-sm font-medium">Search</span><kbd class="hidden md:inline font-mono text-[10px] text-on-surface opacity-60">⌘K</kbd></button>
+  <button class="w-10 h-10 flex items-center justify-center bg-surface-container/80 backdrop-blur-xl rounded-full border border-white/10 relative hover:bg-surface-container-high transition-all text-on-surface" title="Notifications">
+    <span class="material-symbols-outlined text-[18px]">notifications</span>
+    <span class="absolute top-2 right-2 flex h-2 w-2">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+    </span>
+  </button>
+  <a href="#" class="pl-1 pr-4 py-1 rounded-full bg-primary flex items-center gap-2 shadow-[0_0_12px_rgba(208,188,255,0.35)] hover:scale-105 transition-transform profile-logout-btn" title="Click to Log out">
+    <div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">
+      <span class="material-symbols-outlined text-on-primary text-[16px]">person</span>
+    </div>
+    <span class="font-label-sm text-on-primary font-bold tracking-wide user-name-display">Riddhi</span>
+  </a>
+</div></div></header><main class="w-full pt-28 pb-0 bg-surface h-screen overflow-hidden">
+  <div class="max-w-[1600px] mx-auto px-4 lg:px-8 h-full pb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 h-full">
+      
+      <!-- Left Sidebar: Channels -->
+      <div class="flex flex-col gap-6 h-full bg-surface-container/50 border border-white/5 rounded-3xl p-4 overflow-y-auto">
+        <div>
+          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3 px-2">Project Channels</h3>
+          <div class="flex flex-col gap-1">
+            <button class="w-full text-left px-4 py-2.5 rounded-xl bg-primary/20 text-primary font-bold transition-all"># general</button>
+            <button class="w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all"># design-doubts</button>
+            <button class="w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all"># backend-bugs</button>
+            <button class="w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all"># presentation</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3 px-2">Direct Messages</h3>
+          <div class="flex flex-col gap-1">
+            <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface hover:bg-surface-container-high transition-all">
+              <div class="relative">
+                <div class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center text-white font-bold text-sm">A</div>
+                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-[#141218]"></div>
+              </div>
+              <span>Anushka</span>
+            </button>
+            <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface hover:bg-surface-container-high transition-all">
+              <div class="relative">
+                <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-sm">O</div>
+                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-yellow-500 rounded-full border-2 border-[#141218]"></div>
+              </div>
+              <span>Om</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Chat Interface -->
+      <div class="flex flex-col h-full bg-surface-container/50 border border-white/5 rounded-3xl relative overflow-hidden">
+        
+        <!-- Chat Header -->
+        <div class="h-16 border-b border-white/10 flex items-center px-6 shrink-0 bg-surface-container">
+          <div class="flex flex-col">
+            <h2 class="font-bold text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">tag</span>general</h2>
+            <p class="text-xs text-on-surface-variant">Central hub for project discussions and doubts</p>
+          </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6" id="chatMessages">
+          
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-tertiary flex items-center justify-center text-white font-bold">A</div>
+            <div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-bold text-on-surface">Anushka</span>
+                <span class="text-[10px] text-on-surface-variant">10:42 AM</span>
+              </div>
+              <p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block">Hey team! I have a doubt about the Firebase connection. Does anyone know if we are using Realtime DB or Firestore?</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-secondary flex items-center justify-center text-white font-bold">O</div>
+            <div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-bold text-on-surface">Om</span>
+                <span class="text-[10px] text-on-surface-variant">10:45 AM</span>
+              </div>
+              <p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block">We are using Firestore for this! Riddhi just pushed the config earlier today.</p>
+            </div>
+          </div>
+
+          <!-- Current User Message (Riddhi) -->
+          <div class="flex gap-4 flex-row-reverse">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">R</div>
+            <div class="flex flex-col items-end">
+              <div class="flex items-baseline gap-2 flex-row-reverse">
+                <span class="font-bold text-on-surface user-name-display">Riddhi</span>
+                <span class="text-[10px] text-on-surface-variant">10:48 AM</span>
+              </div>
+              <p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]">Yep! Firestore is live. Let me know if you need help with the database queries.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 shrink-0 bg-surface-container">
+          <form id="chatForm" class="relative flex items-center">
+            <button type="button" class="absolute left-3 w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+              <span class="material-symbols-outlined">add_circle</span>
+            </button>
+            <input type="text" placeholder="Message #general..." class="w-full h-12 bg-surface-container-highest border border-white/10 rounded-full pl-14 pr-16 text-on-surface focus:outline-none focus:border-primary transition-all">
+            <button type="submit" class="absolute right-2 w-10 h-10 flex items-center justify-center bg-primary text-on-primary rounded-full hover:scale-105 transition-transform shadow-[0_0_8px_rgba(208,188,255,0.4)]">
+              <span class="material-symbols-outlined text-[20px]">send</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main><footer class="w-full bg-surface-container-lowest py-space-lg mb-20"><div class="max-w-[1800px] mx-auto flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase"><p>PROJECTMATE 2025</p><div class="flex items-center gap-space-md"><span class="hover:text-on-surface transition-colors cursor-pointer">Documentation</span></div></div></footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const htmlEl = document.documentElement;
+    const navBtn = document.getElementById('navThemeToggle');
+    if (!navBtn) return;
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
+    } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+        navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
+    }
+    navBtn.addEventListener('click', () => {
+        if (htmlEl.classList.contains('dark')) {
+            htmlEl.classList.remove('dark');
+            htmlEl.classList.add('light');
+            localStorage.setItem('theme', 'light');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
+        } else {
+            htmlEl.classList.add('dark');
+            htmlEl.classList.remove('light');
+            localStorage.setItem('theme', 'dark');
+            navBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
+        }
+    });
+});
+
+  // Start Project Modal Logic
+  const openProjectBtn = document.getElementById('openStartProjectBtn');
+  const projectModal = document.getElementById('startProjectModal');
+  const projectModalInner = document.getElementById('startProjectModalInner');
+  const closeProjectModal = document.getElementById('closeProjectModal');
+  const startProjectForm = document.getElementById('startProjectForm');
+
+  if(openProjectBtn && projectModal) {
+      openProjectBtn.addEventListener('click', () => {
+          projectModal.classList.remove('hidden');
+          setTimeout(() => {
+              projectModalInner.classList.remove('scale-95', 'opacity-0');
+              projectModalInner.classList.add('scale-100', 'opacity-100');
+          }, 10);
+      });
+
+      closeProjectModal.addEventListener('click', () => {
+          projectModalInner.classList.remove('scale-100', 'opacity-100');
+          projectModalInner.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => projectModal.classList.add('hidden'), 200);
+      });
+
+      startProjectForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('newProjectName').value;
+          const desc = document.getElementById('newProjectDesc').value;
+          try {
+              const { createProject } = await import('/src/firebase.js');
+              await createProject({ name, description: desc });
+              alert("Project created successfully!");
+              window.location.reload();
+          } catch (error) {
+              console.error(error);
+              alert("Failed to create project: " + error.message);
+          }
+      });
+  }
+
+
+  const profileBtns = document.querySelectorAll('.profile-logout-btn');
+  profileBtns.forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          if(confirm("Are you sure you want to log out?")) {
+              try {
+                  const { logout } = await import('/src/firebase.js');
+                  await logout();
+                  window.location.replace('login.html');
+              } catch (err) {
+                  alert("Error logging out!");
+              }
+          }
+      });
+  });
+
+</script>
+
+<!-- Task Details Modal -->
+<div id="taskModal" class="fixed inset-0 z-[100] hidden items-center justify-center pointer-events-none">
+  <!-- Backdrop -->
+  <div id="taskModalBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-auto"></div>
+  
+  <!-- Modal Content -->
+  <div id="taskModalContent" class="relative bg-surface-container-high/90 backdrop-blur-2xl border border-white/10 p-space-lg rounded-3xl shadow-2xl max-w-lg w-full mx-4 transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto flex flex-col gap-space-md">
+    <div class="flex items-start justify-between">
+      <div>
+        <span id="modalCategory" class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Category</span>
+        <h3 id="modalTitle" class="font-headline-md text-headline-md text-on-surface mt-1 font-bold">Task Title</h3>
+      </div>
+      <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:text-primary transition-colors border border-white/10 hover:border-primary/40 cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+    
+    <div class="flex items-center gap-2">
+      <span id="modalStatus" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[12px] font-semibold shadow-sm">Status</span>
+      <span id="modalTime" class="text-outline font-label-sm text-[12px]">Est. Time</span>
+    </div>
+    
+    <div class="bg-surface-container/50 border border-white/5 rounded-2xl p-space-md mt-2">
+      <h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-2">Description</h4>
+      <p id="modalDesc" class="font-body-md text-body-md text-on-surface-variant">Description goes here...</p>
+    </div>
+    
+    <div class="flex items-center justify-end gap-space-sm mt-4">
+      <button class="px-6 py-2.5 rounded-full bg-primary/10 text-primary font-label-md hover:bg-primary/20 transition-colors border border-primary/20">Assign to me</button>
+      <button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-label-md shadow-[0_4px_12px_rgba(208,188,255,0.25)] hover:shadow-[0_6px_16px_rgba(208,188,255,0.4)] transition-all">Start Task</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Modal Logic
+    const modal = document.getElementById('taskModal');
+    const backdrop = document.getElementById('taskModalBackdrop');
+    const content = document.getElementById('taskModalContent');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    if (modal && backdrop && content && closeBtn) {
+        const openModal = (title, category, status, time, desc) => {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalCategory').textContent = category;
+            document.getElementById('modalStatus').textContent = status;
+            document.getElementById('modalTime').textContent = time;
+            document.getElementById('modalDesc').textContent = desc;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('opacity-0', 'scale-95');
+            }, 10);
+        };
+
+        const closeModal = () => {
+            backdrop.classList.add('opacity-0');
+            content.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h4')?.textContent || 'Task Details';
+                const catEl = card.querySelector('span.text-outline');
+                const category = catEl ? catEl.textContent : 'Task';
+                const statusEl = card.querySelector('span.bg-secondary-container, span.bg-primary-container, span.bg-tertiary-container, span.bg-surface-container-highest');
+                const status = statusEl ? statusEl.textContent : 'Pending';
+                const desc = card.querySelector('p')?.textContent || 'No description provided.';
+                const timeEl = card.querySelector('.mt-space-md > span:last-child');
+                const time = timeEl ? timeEl.textContent : '';
+
+                openModal(title, category, status, time, desc);
+            });
+        });
+    }
+});
+
+  // Start Project Modal Logic
+  const openProjectBtn = document.getElementById('openStartProjectBtn');
+  const projectModal = document.getElementById('startProjectModal');
+  const projectModalInner = document.getElementById('startProjectModalInner');
+  const closeProjectModal = document.getElementById('closeProjectModal');
+  const startProjectForm = document.getElementById('startProjectForm');
+
+  if(openProjectBtn && projectModal) {
+      openProjectBtn.addEventListener('click', () => {
+          projectModal.classList.remove('hidden');
+          setTimeout(() => {
+              projectModalInner.classList.remove('scale-95', 'opacity-0');
+              projectModalInner.classList.add('scale-100', 'opacity-100');
+          }, 10);
+      });
+
+      closeProjectModal.addEventListener('click', () => {
+          projectModalInner.classList.remove('scale-100', 'opacity-100');
+          projectModalInner.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => projectModal.classList.add('hidden'), 200);
+      });
+
+      startProjectForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('newProjectName').value;
+          const desc = document.getElementById('newProjectDesc').value;
+          try {
+              const { createProject } = await import('/src/firebase.js');
+              await createProject({ name, description: desc });
+              alert("Project created successfully!");
+              window.location.reload();
+          } catch (error) {
+              console.error(error);
+              alert("Failed to create project: " + error.message);
+          }
+      });
+  }
+
+
+  const profileBtns = document.querySelectorAll('.profile-logout-btn');
+  profileBtns.forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          if(confirm("Are you sure you want to log out?")) {
+              try {
+                  const { logout } = await import('/src/firebase.js');
+                  await logout();
+                  window.location.replace('login.html');
+              } catch (err) {
+                  alert("Error logging out!");
+              }
+          }
+      });
+  });
+
+</script>
+
+
+<script type="module">
+  import { auth, db } from '/src/firebase.js';
+  import { onAuthStateChanged } from 'firebase/auth';
+  import { doc, getDoc } from 'firebase/firestore';
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = '/login.html';
+    } else {
+      // Fetch user data from firestore to update header
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if(userDoc.exists()) {
+         const userData = userDoc.data();
+         const nameEls = document.querySelectorAll('.user-name-display');
+         nameEls.forEach(el => el.textContent = userData.name);
+      }
+    }
+  });
+
+  // Start Project Modal Logic
+  const openProjectBtn = document.getElementById('openStartProjectBtn');
+  const projectModal = document.getElementById('startProjectModal');
+  const projectModalInner = document.getElementById('startProjectModalInner');
+  const closeProjectModal = document.getElementById('closeProjectModal');
+  const startProjectForm = document.getElementById('startProjectForm');
+
+  if(openProjectBtn && projectModal) {
+      openProjectBtn.addEventListener('click', () => {
+          projectModal.classList.remove('hidden');
+          setTimeout(() => {
+              projectModalInner.classList.remove('scale-95', 'opacity-0');
+              projectModalInner.classList.add('scale-100', 'opacity-100');
+          }, 10);
+      });
+
+      closeProjectModal.addEventListener('click', () => {
+          projectModalInner.classList.remove('scale-100', 'opacity-100');
+          projectModalInner.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => projectModal.classList.add('hidden'), 200);
+      });
+
+      startProjectForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('newProjectName').value;
+          const desc = document.getElementById('newProjectDesc').value;
+          try {
+              const { createProject } = await import('/src/firebase.js');
+              await createProject({ name, description: desc });
+              alert("Project created successfully!");
+              window.location.reload();
+          } catch (error) {
+              console.error(error);
+              alert("Failed to create project: " + error.message);
+          }
+      });
+  }
+
+
+  const profileBtns = document.querySelectorAll('.profile-logout-btn');
+  profileBtns.forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          if(confirm("Are you sure you want to log out?")) {
+              try {
+                  const { logout } = await import('/src/firebase.js');
+                  await logout();
+                  window.location.replace('login.html');
+              } catch (err) {
+                  alert("Error logging out!");
+              }
+          }
+      });
+  });
+
+</script>
+
+
+<!-- Start Project Modal -->
+<div id="startProjectModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center">
+  <div class="bg-surface-container w-full max-w-md rounded-3xl border border-white/10 p-6 shadow-2xl transform transition-all scale-95 opacity-0" id="startProjectModalInner">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-xl font-bold text-on-surface">Start a New Project</h3>
+      <button id="closeProjectModal" class="text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <form id="startProjectForm" class="flex flex-col gap-4">
+      <div>
+        <label class="block text-sm font-medium text-on-surface-variant mb-1">Project Name</label>
+        <input type="text" id="newProjectName" required class="w-full bg-surface-container-highest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="e.g. Hyperion Pavilion">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-on-surface-variant mb-1">Description</label>
+        <textarea id="newProjectDesc" required rows="3" class="w-full bg-surface-container-highest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="Briefly describe the project goals..."></textarea>
+      </div>
+      <button type="submit" class="w-full mt-4 bg-primary text-on-primary py-3 rounded-full font-bold hover:bg-primary-fixed transition-colors">
+        Create Project
+      </button>
+    </form>
+  </div>
+</div>
+
+
+<!-- Toast Notification System -->
+<div id="toastContainer" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2"></div>
+<style>
+  .toast {
+      background-color: rgba(20, 18, 24, 0.95);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      font-size: 14px;
+      font-weight: 500;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+  }
+</style>
+
+
+<script>
+  window.showToast = function(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast flex items-center gap-2 text-primary';
+      toast.innerHTML = <span class="material-symbols-outlined text-[18px]">info</span> ;
+      container.appendChild(toast);
+      
+      // Animate in
+      setTimeout(() => toast.classList.add('show'), 10);
+      
+      // Animate out and remove
+      setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 300);
+      }, 3000);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+      // Launch Your Squad Button -> Goes to Command Hub
+      const launchBtn = document.querySelector('button.btn-3d');
+      if (launchBtn && launchBtn.textContent.includes('Launch Your Squad')) {
+          launchBtn.addEventListener('click', () => window.location.href = 'command-hub.html');
+      }
+
+      // Team Member Cards -> Goes to Team Orbit
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach(card => {
+          card.addEventListener('click', () => window.location.href = 'team-orbit.html');
+      });
+
+      // Tasks Cards -> Goes to Task Constellation
+      // Task cards usually have the bg-surface-container border etc. Let's target the inner grid items.
+      const taskBoxes = document.querySelectorAll('.grid-cols-2 .bg-surface-container, .grid-cols-1 .bg-surface-container');
+      taskBoxes.forEach(box => {
+          // If it's a specific task or chaos card
+          box.style.cursor = 'pointer';
+          box.addEventListener('click', (e) => {
+              if (e.target.closest('button')) return; // Ignore if they clicked a button inside
+              window.location.href = 'task-constellation.html';
+          });
+      });
+
+      // All unlinked buttons should show a toast!
+      const allButtons = document.querySelectorAll('button:not(#openStartProjectBtn):not(#closeProjectModal):not([type="submit"]):not(.profile-logout-btn):not(.btn-3d)');
+      allButtons.forEach(btn => {
+          if (!btn.hasAttribute('data-has-listener')) {
+              btn.setAttribute('data-has-listener', 'true');
+              btn.addEventListener('click', (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  // Check icon to decide message
+                  if(btn.textContent.includes('light_mode') || btn.textContent.includes('dark_mode')) {
+                      showToast("Theme switched!");
+                  } else if (btn.textContent.includes('search')) {
+                      showToast("Search command palette opening...");
+                  } else if (btn.textContent.includes('notifications')) {
+                      showToast("You have 3 new alerts!");
+                  } else if (btn.textContent.includes('bolt') || btn.textContent.includes('add')) {
+                      showToast("Action triggered!");
+                  } else {
+                      showToast("Feature coming soon in backend phase!");
+                  }
+              });
+          }
+      });
+  });
+</script>
+
+</body>
+</html>
