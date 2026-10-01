@@ -2045,7 +2045,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(!container) return;
       const toast = document.createElement('div');
       toast.className = 'toast flex items-center gap-3 px-4 py-3 rounded-xl border border-white/10 shadow-lg text-on-surface font-label-md tracking-wider transform translate-y-4 opacity-0 transition-all duration-300';
-      toast.innerHTML = <span class="material-symbols-outlined text-primary">info</span><span></span>;
+      toast.innerHTML = `<span class="material-symbols-outlined text-primary">info</span><span>${message}</span>`;
       container.appendChild(toast);
       
       requestAnimationFrame(() => {
@@ -2118,14 +2118,14 @@ document.addEventListener('DOMContentLoaded', () => {
               if(ids.length === 0) return;
               
               if(window.showToast) {
-                  window.showToast(Collaboration request sent to  via GitHub!);
+                  window.showToast(`Collaboration request sent to ${ids.join(', ')} via GitHub!`);
               }
 
               ids.forEach(id => {
-                  invitedMembersList.innerHTML += <div class="flex items-center gap-2 bg-primary/20 border border-primary/50 text-primary px-3 py-1.5 rounded-full text-sm font-bold animate-pulse" data-id="">
+                  invitedMembersList.innerHTML += `<div class="flex items-center gap-2 bg-primary/20 border border-primary/50 text-primary px-3 py-1.5 rounded-full text-sm font-bold animate-pulse" data-id="${id}">
                     <span class="material-symbols-outlined text-[16px]">check_circle</span>
-                    
-                  </div>;
+                    ${id}
+                  </div>`;
               });
               inviteInput.value = '';
           });
@@ -2145,12 +2145,12 @@ document.addEventListener('DOMContentLoaded', () => {
               const id = mentorIdInput.value.trim();
               if(name && id) {
                   if(window.showToast) {
-                      window.showToast(Added Mentor: );
+                      window.showToast(`Added Mentor: ${name}`);
                   }
-                  mentorsList.innerHTML += <div class="flex items-center gap-2 bg-secondary/20 border border-secondary/50 text-secondary px-3 py-1.5 rounded-full text-sm font-bold animate-pulse" data-name="" data-id="">
+                  mentorsList.innerHTML += `<div class="flex items-center gap-2 bg-secondary/20 border border-secondary/50 text-secondary px-3 py-1.5 rounded-full text-sm font-bold animate-pulse" data-name="${name}" data-id="${id}">
                     <span class="material-symbols-outlined text-[16px]">school</span>
-                     ()
-                  </div>;
+                    ${name} (${id})
+                  </div>`;
                   mentorNameInput.value = '';
                   mentorIdInput.value = '';
               }
