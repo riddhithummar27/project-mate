@@ -213,7 +213,7 @@ tailwind.config = {
 
 </div>
 
-<form class="flex flex-col gap-space-md" onsubmit="event.preventDefault();">
+<form id="loginForm" class="flex flex-col gap-space-md">
 
 <div class="flex flex-col gap-space-xs">
 
@@ -359,5 +359,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+
+<script type="module">
+  import { login } from '/src/firebase.js';
+  const loginForm = document.getElementById('loginForm');
+  if(loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('email').value;
+          const password = document.getElementById('password').value;
+          try {
+              const user = await login(email, password);
+              console.log("Logged in:", user);
+              window.location.href = '/overview.html';
+          } catch (error) {
+              console.error(error);
+              alert("Login failed: " + error.message);
+          }
+      });
+  }
+</script>
+
 </body>
 </html>
