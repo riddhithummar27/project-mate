@@ -267,7 +267,7 @@ tailwind.config = {
 
 </div>
 
-<button class="w-full h-12 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg rounded-full transition-all duration-150 flex items-center justify-center gap-space-xs cursor-pointer shadow-sm" type="button">
+<button id="googleAuthBtn" class="w-full h-12 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg rounded-full transition-all duration-150 flex items-center justify-center gap-space-xs cursor-pointer shadow-sm" type="button">
 
 <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
 
@@ -383,6 +383,22 @@ document.addEventListener("DOMContentLoaded", () => {
           } catch (error) {
               console.error(error);
               alert("Login failed: " + error.message);
+          }
+      });
+  }
+
+  
+  const googleBtn = document.getElementById('googleAuthBtn');
+  if(googleBtn) {
+      googleBtn.addEventListener('click', async () => {
+          try {
+              const { loginWithGoogle } = await import('/src/firebase.js');
+              const user = await loginWithGoogle();
+              console.log("Google Auth successful:", user);
+              window.location.href = '/overview.html';
+          } catch (error) {
+              console.error(error);
+              alert("Google authentication failed: " + error.message);
           }
       });
   }

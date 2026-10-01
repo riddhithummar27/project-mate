@@ -377,6 +377,22 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
+  
+  const googleBtn = document.getElementById('googleAuthBtn');
+  if(googleBtn) {
+      googleBtn.addEventListener('click', async () => {
+          try {
+              const { loginWithGoogle } = await import('/src/firebase.js');
+              const user = await loginWithGoogle();
+              console.log("Google Auth successful:", user);
+              window.location.href = '/overview.html';
+          } catch (error) {
+              console.error(error);
+              alert("Google authentication failed: " + error.message);
+          }
+      });
+  }
+
   const githubBtn = document.getElementById('githubAuthBtn');
   if(githubBtn) {
       githubBtn.addEventListener('click', async () => {

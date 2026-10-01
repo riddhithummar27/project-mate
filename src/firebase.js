@@ -1,5 +1,5 @@
 ﻿import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, GithubAuthProvider, signInWithPopup } from 'firebase/auth';
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, GithubAuthProvider, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -16,6 +16,7 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 const githubProvider = new GithubAuthProvider();
+const googleProvider = new GoogleAuthProvider();
 
 // Authentication Helpers
 export const login = async (email, password) => {
@@ -53,6 +54,27 @@ export const loginWithGithub = async () => {
         if (!userDocSnap.exists()) {
             await setDoc(userDocRef, {
                 name: user.displayName || user.email?.split('@')[0] || 'GitHub User',
+                email: user.email,
+                role: 'student',
+                createdAt: new Date()
+            });
+        }
+        return user;
+    } catch (error) {
+        throw error;
+    }
+};
+
+
+export const loginWithGoogle = async () => {
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+        const userDocRef = doc(db, 'users', user.uid);
+        const userDocSnap = await getDoc(userDocRef);
+        if (!userDocSnap.exists()) {
+            await setDoc(userDocRef, {
+                name: user.displayName || user.email?.split('@')[0] || 'Google User',
                 email: user.email,
                 role: 'student',
                 createdAt: new Date()
