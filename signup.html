@@ -179,6 +179,12 @@ tailwind.config = {
   }
 }
 </script>
+
+<script>
+  window.onerror = function(message, source, lineno, colno, error) {
+      console.error("Global Error:", message, error);
+  };
+</script>
 </head><body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col justify-between selection:bg-primary selection:text-on-primary"><header class="fixed top-0 left-0 right-0 z-50 px-gutter-mobile lg:px-margin pt-space-sm"><div class="h-20 w-full max-w-[1800px] mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"><div class="flex items-center gap-space-sm justify-start overflow-hidden"><img alt="ProjectMate Emblem" class="h-8 w-auto object-contain transition-transform hover:scale-105 duration-300 drop-shadow-[0_0_12px_rgba(208,188,255,0.45)]" src="https://lh3.googleusercontent.com/aida/AEtjO1WR7L2-u7mjNh8k0o7Tivl3NXnjQSHm0cSn_R3mlkAWY_eqT5XJmm_4WC7dwcdR0kY6WU-ueXAPxeX7U-hUb59vRJxhFGX_R_7cQ3sxVTU1dbBZ7ZvLgc7WROohwtyCvoJKttx8lRahgvZ05tMfodgBx027JmQD8MFZ092YUhjvX5isnNmhTbbs-HIXGKB1NCVHdospV_IzoJrGbeZIX9q5m_q_oOrzta_7zZyHIv6RVtP0h5bGmKmNyrkE"/><span class="font-headline-md text-headline-md tracking-tight uppercase text-on-surface select-none">PROJECTMATE</span></div><div class="hidden xl:flex items-center bg-surface-container/70 flex-none backdrop-blur-2xl rounded-full p-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10"><nav class="flex items-center gap-1 whitespace-nowrap" data-active-classes="bg-primary-container text-white rounded-full"><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="overview" href="overview.html">Overview</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="command-hub" href="command-hub.html">Command Hub</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="task-constellation" href="task-constellation.html">Task Constellation</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="team-orbit" href="team-orbit.html">Team Orbit</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="journey" href="journey.html">Journey</a><a class="px-3 2xl:px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all rounded-full" data-path="emergency-sos" href="emergency-sos.html">Emergency SOS</a></nav></div><div class="flex items-center gap-2 justify-end">
   <button id="navThemeToggle" class="w-10 h-10 rounded-full bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high flex items-center justify-center border border-white/10 transition-all text-on-surface" title="Toggle Theme"><span class="material-symbols-outlined text-[18px]">light_mode</span></button>
   <button class="flex items-center gap-2 px-3 py-2 bg-surface-container/80 backdrop-blur-xl hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant hover:text-on-surface border border-white/10" type="button"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-label-sm font-medium">Search</span><kbd class="hidden md:inline font-mono text-[10px] text-on-surface opacity-60">⌘K</kbd></button>
@@ -369,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
           try {
               const user = await signup(email, password, name);
               console.log("Signed up:", user);
-              window.location.href = '/overview.html';
+              window.location.href = 'overview.html';
           } catch (error) {
               console.error(error);
               alert("Signup failed: " + error.message);
@@ -385,10 +391,10 @@ document.addEventListener("DOMContentLoaded", () => {
               const { loginWithGoogle } = await import('/src/firebase.js');
               const user = await loginWithGoogle();
               console.log("Google Auth successful:", user);
-              window.location.href = '/overview.html';
+              window.location.href = 'overview.html';
           } catch (error) {
               console.error(error);
-              alert("Google authentication failed: " + error.message);
+              alert("Google Auth Error: " + error.message); console.error(error);
           }
       });
   }
@@ -401,10 +407,10 @@ document.addEventListener("DOMContentLoaded", () => {
               const { loginWithGithub } = await import('/src/firebase.js');
               const user = await loginWithGithub();
               console.log("GitHub Auth successful:", user);
-              window.location.href = '/overview.html';
+              window.location.href = 'overview.html';
           } catch (error) {
               console.error(error);
-              alert("GitHub authentication failed: " + error.message);
+              alert("GitHub Auth Error: " + error.message); console.error(error);
           }
       });
   }
