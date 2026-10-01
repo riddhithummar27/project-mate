@@ -256,12 +256,20 @@
       startProjectForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = document.getElementById('newProjectName').value;
-          const desc = document.getElementById('newProjectDesc').value;
-          try {
-              const { createProject } = await import('/src/firebase.js');
-              await createProject({ name, description: desc });
-              alert("Project created successfully!");
-              window.location.reload();
+            const desc = document.getElementById('newProjectDesc').value;
+            const repo = document.getElementById('newProjectRepo').value;
+            const membersList = document.getElementById('invitedMembersList');
+            const members = Array.from(membersList.children).map(child => child.dataset.id).filter(Boolean);
+            
+            if(!name) {
+                alert("Project name is required.");
+                return;
+            }
+            try {
+                const { createProject } = await import('/src/firebase.js');
+                await createProject({ name, description: desc, repo, members });
+                window.location.href = 'command-hub.html';
+
           } catch (error) {
               console.error(error);
               alert("Failed to create project: " + error.message);
@@ -490,12 +498,20 @@ tailwind.config = {
       startProjectForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = document.getElementById('newProjectName').value;
-          const desc = document.getElementById('newProjectDesc').value;
-          try {
-              const { createProject } = await import('/src/firebase.js');
-              await createProject({ name, description: desc });
-              alert("Project created successfully!");
-              window.location.reload();
+            const desc = document.getElementById('newProjectDesc').value;
+            const repo = document.getElementById('newProjectRepo').value;
+            const membersList = document.getElementById('invitedMembersList');
+            const members = Array.from(membersList.children).map(child => child.dataset.id).filter(Boolean);
+            
+            if(!name) {
+                alert("Project name is required.");
+                return;
+            }
+            try {
+                const { createProject } = await import('/src/firebase.js');
+                await createProject({ name, description: desc, repo, members });
+                window.location.href = 'command-hub.html';
+
           } catch (error) {
               console.error(error);
               alert("Failed to create project: " + error.message);
@@ -1986,12 +2002,20 @@ document.addEventListener("DOMContentLoaded", () => {
       startProjectForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = document.getElementById('newProjectName').value;
-          const desc = document.getElementById('newProjectDesc').value;
-          try {
-              const { createProject } = await import('/src/firebase.js');
-              await createProject({ name, description: desc });
-              alert("Project created successfully!");
-              window.location.reload();
+            const desc = document.getElementById('newProjectDesc').value;
+            const repo = document.getElementById('newProjectRepo').value;
+            const membersList = document.getElementById('invitedMembersList');
+            const members = Array.from(membersList.children).map(child => child.dataset.id).filter(Boolean);
+            
+            if(!name) {
+                alert("Project name is required.");
+                return;
+            }
+            try {
+                const { createProject } = await import('/src/firebase.js');
+                await createProject({ name, description: desc, repo, members });
+                window.location.href = 'command-hub.html';
+
           } catch (error) {
               console.error(error);
               alert("Failed to create project: " + error.message);
@@ -2129,12 +2153,20 @@ document.addEventListener('DOMContentLoaded', () => {
       startProjectForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = document.getElementById('newProjectName').value;
-          const desc = document.getElementById('newProjectDesc').value;
-          try {
-              const { createProject } = await import('/src/firebase.js');
-              await createProject({ name, description: desc });
-              alert("Project created successfully!");
-              window.location.reload();
+            const desc = document.getElementById('newProjectDesc').value;
+            const repo = document.getElementById('newProjectRepo').value;
+            const membersList = document.getElementById('invitedMembersList');
+            const members = Array.from(membersList.children).map(child => child.dataset.id).filter(Boolean);
+            
+            if(!name) {
+                alert("Project name is required.");
+                return;
+            }
+            try {
+                const { createProject } = await import('/src/firebase.js');
+                await createProject({ name, description: desc, repo, members });
+                window.location.href = 'command-hub.html';
+
           } catch (error) {
               console.error(error);
               alert("Failed to create project: " + error.message);
@@ -2206,12 +2238,20 @@ document.addEventListener('DOMContentLoaded', () => {
       startProjectForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = document.getElementById('newProjectName').value;
-          const desc = document.getElementById('newProjectDesc').value;
-          try {
-              const { createProject } = await import('/src/firebase.js');
-              await createProject({ name, description: desc });
-              alert("Project created successfully!");
-              window.location.reload();
+            const desc = document.getElementById('newProjectDesc').value;
+            const repo = document.getElementById('newProjectRepo').value;
+            const membersList = document.getElementById('invitedMembersList');
+            const members = Array.from(membersList.children).map(child => child.dataset.id).filter(Boolean);
+            
+            if(!name) {
+                alert("Project name is required.");
+                return;
+            }
+            try {
+                const { createProject } = await import('/src/firebase.js');
+                await createProject({ name, description: desc, repo, members });
+                window.location.href = 'command-hub.html';
+
           } catch (error) {
               console.error(error);
               alert("Failed to create project: " + error.message);

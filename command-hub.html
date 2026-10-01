@@ -3437,6 +3437,24 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 </script>
 
+
+<script type="module">
+    import { getLatestProject } from '/src/firebase.js';
+    
+    document.addEventListener('DOMContentLoaded', async () => {
+        const project = await getLatestProject();
+        if(project) {
+            // Update the main header
+            const h1 = document.querySelector('h1.font-display-xl');
+            if(h1) {
+                h1.innerHTML = ACTIVE PROJECT,<br/><span class="text-primary-container"></span>;
+            }
+            
+            // Optionally update the subtitle if we want to show description or something, but let's stick to title for now.
+        }
+    });
+</script>
+
 </body>
 
 </html>

@@ -1,6 +1,6 @@
 ﻿import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, GithubAuthProvider, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc, collection, query, where, orderBy, limit, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: "AIzaSyCXg897jTVFen_i_piz2oVMeLsGUPjZ_Vo",
@@ -115,4 +115,17 @@ export const triggerSOS = async (projectId, userId, reason) => {
         status: 'active',
         createdAt: new Date()
     });
+};
+
+
+export const getLatestProject = async () => {
+    try {
+        const q = query(collection(db, 'projects'), orderBy('createdAt', 'desc'), limit(1));
+        const snapshot = await getDocs(q);
+        if(snapshot.empty) return null;
+        return { id: snapshot.docs[0].id, ...snapshot.docs[0].data() };
+    } catch(err) {
+        console.error("Error fetching project:", err);
+        return null;
+    }
 };
