@@ -197,7 +197,7 @@
             // Simulate saving data
             const btn = form.querySelector('button[type="submit"]');
             const originalText = btn.innerHTML;
-            btn.innerHTML = <span class="material-symbols-outlined animate-spin">sync</span> Saving...;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Saving...';
             
             setTimeout(() => {
                 // Redirect back to overview after saving
@@ -218,16 +218,28 @@
                 try {
                     const { logout } = await import('./src/firebase.js');
                     await logout();
-                    window.location.replace('login.html');
+                    window.location.replace('index.html');
                 } catch (err) {
                     console.error("Logout err:", err);
                     // Even if firebase fails (e.g. offline), let's route to login
-                    window.location.replace('login.html');
+                    window.location.replace('index.html');
                 }
             }
         });
     });
 </script>
 
+
+<script type="module">
+  import { auth } from '/src/firebase.js';
+  import { onAuthStateChanged } from 'firebase/auth';
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.replace('index.html');
+    }
+  });
+</script>
+<script type="module" src="./src/engine.js"></script>
 </body>
+
 </html>
