@@ -2006,7 +2006,21 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="invitedMembersList" class="flex flex-wrap gap-2 mt-3 empty:hidden"></div>
       </div>
 
-      <button type="submit" class="w-full mt-4 bg-primary text-white py-3 rounded-xl font-bold shadow-[0_0_16px_rgba(139,92,246,0.4)] hover:scale-[1.02] transition-transform">
+      
+        <!-- Mentor Section -->
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Mentor Name & GitHub ID</label>
+          <div class="flex gap-2">
+            <input type="text" id="mentorNameInput" placeholder="Mentor Name (e.g. Dr. Smith)" class="w-1/2 bg-surface-container-highest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors">
+            <input type="text" id="mentorIdInput" placeholder="GitHub ID" class="w-1/2 bg-surface-container-highest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors">
+            <button type="button" id="addMentorBtn" class="px-6 py-3 rounded-xl bg-secondary text-white font-bold transition-transform hover:scale-105 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px]">school</span> Add
+            </button>
+          </div>
+          <div id="mentorsList" class="flex flex-wrap gap-2 mt-3 empty:hidden"></div>
+        </div>
+
+        <button type="submit" class="w-full mt-4 bg-primary text-white py-3 rounded-xl font-bold shadow-[0_0_16px_rgba(139,92,246,0.4)] hover:scale-[1.02] transition-transform">
         Ignite Project
       </button>
     </form>
