@@ -1075,31 +1075,7 @@ document.addEventListener('DOMContentLoaded', () => {
           });
       });
 
-      // All unlinked buttons should show a toast!
-      const allButtons = document.querySelectorAll('button:not(#openStartProjectBtn):not(#closeProjectModal):not([type="submit"]):not(.profile-logout-btn):not(.btn-3d)');
-      allButtons.forEach(btn => {
-          if (!btn.hasAttribute('data-has-listener')) {
-              btn.setAttribute('data-has-listener', 'true');
-              btn.addEventListener('click', (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  // Check icon to decide message
-                  if(btn.textContent.includes('light_mode') || btn.textContent.includes('dark_mode')) {
-                      showToast("Theme switched!");
-                  } else if (btn.textContent.includes('search')) {
-                      showToast("Search command palette opening...");
-                  } else if (btn.textContent.includes('notifications')) {
-                      showToast("You have 3 new alerts!");
-                  } else if (btn.textContent.includes('bolt') || btn.textContent.includes('add')) {
-                      showToast("Action triggered!");
-                  } else {
-                      showToast("Feature coming soon in backend phase!");
-                  }
-              });
-          }
-      });
-  });
-</script>
+      </script>
 
 
 <script id="theme-logic">
