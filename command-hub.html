@@ -1951,6 +1951,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <script id="theme-logic">
   document.addEventListener('DOMContentLoaded', () => {
+      // Notifications Link
+      const notifBtns = document.querySelectorAll('button');
+      notifBtns.forEach(btn => {
+          if (btn.textContent.includes('notifications') && btn.innerHTML.includes('material-symbols')) {
+              btn.addEventListener('click', (e) => {
+                  e.preventDefault();
+                  window.location.href = 'notifications.html';
+              });
+          }
+      });
+
     const themeBtn = document.getElementById('navThemeToggle');
     if(themeBtn) {
       themeBtn.addEventListener('click', (e) => {
