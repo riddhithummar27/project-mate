@@ -232,34 +232,80 @@
 
 </style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
   // Start Project Modal Logic
-  const openProjectBtn = document.getElementById('openStartProjectBtn');
-  const projectModal = document.getElementById('startProjectModal');
-  const projectModalInner = document.getElementById('startProjectModalInner');
-  const closeProjectModal = document.getElementById('closeProjectModal');
-  const startProjectForm = document.getElementById('startProjectForm');
+    const openProjectBtn = document.getElementById('openStartProjectBtn');
+    const projectModal = document.getElementById('startProjectModal');
+    const projectModalInner = document.getElementById('startProjectModalInner');
+    const closeProjectModal = document.getElementById('closeProjectModal');
+    const startProjectForm = document.getElementById('startProjectForm');
+    
+    // Squad Logic
+    const inviteInput = document.getElementById('inviteInput');
+    const inviteBtn = document.getElementById('inviteBtn');
+    const invitedMembersList = document.getElementById('invitedMembersList');
+    
+    if(inviteBtn) {
+        inviteBtn.addEventListener('click', () => {
+            const ids = inviteInput.value.split(',').map(s => s.trim()).filter(Boolean);
+            ids.forEach(id => {
+                invitedMembersList.innerHTML += <div class="flex items-center gap-2 bg-primary/20 border border-primary/50 text-primary px-3 py-1.5 rounded-full text-sm font-bold animate-pulse" data-id="">
+                  <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                  
+                </div>;
+            });
+            inviteInput.value = '';
+        });
+    }
 
-  if(openProjectBtn && projectModal) {
-      openProjectBtn.addEventListener('click', () => {
-          projectModal.classList.remove('hidden');
-          setTimeout(() => {
-              projectModalInner.classList.remove('scale-95', 'opacity-0');
-              projectModalInner.classList.add('scale-100', 'opacity-100');
-          }, 10);
-      });
+    // Mentor Logic
+    const mentorNameInput = document.getElementById('mentorNameInput');
+    const mentorIdInput = document.getElementById('mentorIdInput');
+    const addMentorBtn = document.getElementById('addMentorBtn');
+    const mentorsList = document.getElementById('mentorsList');
 
-      closeProjectModal.addEventListener('click', () => {
-          projectModalInner.classList.remove('scale-100', 'opacity-100');
-          projectModalInner.classList.add('scale-95', 'opacity-0');
-          setTimeout(() => projectModal.classList.add('hidden'), 200);
-      });
+    if(addMentorBtn) {
+        addMentorBtn.addEventListener('click', () => {
+            const name = mentorNameInput.value.trim();
+            const id = mentorIdInput.value.trim();
+            if(name && id) {
+                mentorsList.innerHTML += <div class="flex items-center gap-2 bg-secondary/20 border border-secondary/50 text-secondary px-3 py-1.5 rounded-full text-sm font-bold animate-pulse" data-name="" data-id="">
+                  <span class="material-symbols-outlined text-[16px]">school</span>
+                   ()
+                </div>;
+                mentorNameInput.value = '';
+                mentorIdInput.value = '';
+            }
+        });
+    }
 
-      startProjectForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const name = document.getElementById('newProjectName').value;
+    if(openProjectBtn && projectModal) {
+        openProjectBtn.addEventListener('click', () => {
+            projectModal.classList.remove('hidden');
+            setTimeout(() => {
+                projectModalInner.classList.remove('scale-95', 'opacity-0');
+                projectModalInner.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        });
+
+        closeProjectModal.addEventListener('click', () => {
+            projectModalInner.classList.remove('scale-100', 'opacity-100');
+            projectModalInner.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => projectModal.classList.add('hidden'), 200);
+        });
+
+        startProjectForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('newProjectName').value;
             const desc = document.getElementById('newProjectDesc').value;
             const repo = document.getElementById('newProjectRepo').value;
-            const membersList = document.getElementById('invitedMembersList');
-            const members = Array.from(membersList.children).map(child => child.dataset.id).filter(Boolean);
+            
+            // Get Squad
+            const members = Array.from(invitedMembersList.children).map(child => child.dataset.id).filter(Boolean);
+            
+            // Get Mentors
+            const mentors = Array.from(mentorsList.children).map(child => ({
+                name: child.dataset.name,
+                id: child.dataset.id
+            })).filter(m => m.id);
             
             if(!name) {
                 alert("Project name is required.");
@@ -267,33 +313,15 @@
             }
             try {
                 const { createProject } = await import('/src/firebase.js');
-                await createProject({ name, description: desc, repo, members });
+                await createProject({ name, description: desc, repo, members, mentors });
                 window.location.href = 'command-hub.html';
 
-          } catch (error) {
-              console.error(error);
-              alert("Failed to create project: " + error.message);
-          }
-      });
-  }
-
-
-  const profileBtns = document.querySelectorAll('.profile-logout-btn');
-  profileBtns.forEach(btn => {
-      btn.addEventListener('click', async (e) => {
-          e.preventDefault();
-          if(confirm("Are you sure you want to log out?")) {
-              try {
-                  const { logout } = await import('/src/firebase.js');
-                  await logout();
-                  window.location.replace('login.html');
-              } catch (err) {
-                  alert("Error logging out!");
-              }
-          }
-      });
-  });
-
+            } catch (error) {
+                console.error(error);
+                alert("Failed to create project: " + error.message);
+            }
+        });
+    }
 </script><style>
 :root {
   --c-on-secondary-container: 255 159 145;
@@ -2326,7 +2354,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </button>
     </form>
   </div>
-</div>v>
+</div>
 </div>
 
 
