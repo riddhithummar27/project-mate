@@ -1,5 +1,5 @@
 ﻿import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, GithubAuthProvider, signInWithPopup } from 'firebase/auth';
 import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, addDoc, updateDoc } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -15,6 +15,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+const githubProvider = new GithubAuthProvider();
 
 // Authentication Helpers
 export const login = async (email, password) => {
@@ -37,6 +38,27 @@ export const signup = async (email, password, name) => {
             createdAt: new Date()
         });
         return userCredential.user;
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const loginWithGithub = async () => {
+    try {
+        const result = await signInWithPopup(auth, githubProvider);
+        const user = result.user;
+        // Check if user document exists, if not create one
+        const userDocRef = doc(db, 'users', user.uid);
+        const userDocSnap = await getDoc(userDocRef);
+        if (!userDocSnap.exists()) {
+            await setDoc(userDocRef, {
+                name: user.displayName || user.email?.split('@')[0] || 'GitHub User',
+                email: user.email,
+                role: 'student',
+                createdAt: new Date()
+            });
+        }
+        return user;
     } catch (error) {
         throw error;
     }
