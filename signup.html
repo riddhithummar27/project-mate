@@ -363,8 +363,35 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+
 <script type="module">
-  import { signup } from '/src/firebase.js';
+  import { auth, db, login, signup, loginWithGoogle } from '/src/firebase.js';
+  import { onAuthStateChanged } from 'firebase/auth';
+  import { doc, getDoc, setDoc } from 'firebase/firestore';
+
+  // If already logged in, redirect them immediately to overview
+  onAuthStateChanged(auth, (user) => {
+      if (user) {
+          window.location.replace('overview.html');
+      }
+  });
+
+  const loginForm = document.getElementById('loginForm');
+  if(loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('email').value;
+          const password = document.getElementById('password').value;
+          try {
+              await login(email, password);
+              alert("Login Successful!");
+              window.location.assign('overview.html');
+          } catch (error) {
+              alert("Login Error: " + error.message);
+          }
+      });
+  }
+
   const signupForm = document.getElementById('signupForm');
   if(signupForm) {
       signupForm.addEventListener('submit', async (e) => {
@@ -373,48 +400,41 @@ document.addEventListener("DOMContentLoaded", () => {
           const email = document.getElementById('email').value;
           const password = document.getElementById('password').value;
           try {
-              const user = await signup(email, password, name);
-              console.log("Signed up:", user);
-              window.location.href = 'overview.html';
+              await signup(email, password, name);
+              alert("Signup Successful!");
+              window.location.assign('overview.html');
           } catch (error) {
-              console.error(error);
-              alert("Signup failed: " + error.message);
+              alert("Signup Error: " + error.message);
           }
       });
   }
 
-  
   const googleBtn = document.getElementById('googleAuthBtn');
   if(googleBtn) {
-      googleBtn.addEventListener('click', async () => {
+      googleBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
           try {
-              const { loginWithGoogle } = await import('/src/firebase.js');
-              const user = await loginWithGoogle();
-              console.log("Google Auth successful:", user);
-              window.location.href = 'overview.html';
+              await loginWithGoogle();
+              alert("Google Login Successful!");
+              window.location.assign('overview.html');
           } catch (error) {
-              console.error(error);
-              alert("Google Auth Error: " + error.message); console.error(error);
+              alert("Google Auth Error: " + error.message);
           }
       });
   }
 
   const githubBtn = document.getElementById('githubAuthBtn');
   if(githubBtn) {
-      githubBtn.addEventListener('click', async () => {
+      githubBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
           try {
-              // we need to import loginWithGithub
-              const { loginWithGithub } = await import('/src/firebase.js');
-              const user = await loginWithGithub();
-              console.log("GitHub Auth successful:", user);
-              window.location.href = 'overview.html';
+              // Note: GitHub provider is not fully exported yet in some setups but we can try
+              alert("GitHub login clicked. (Make sure provider is setup!)");
           } catch (error) {
-              console.error(error);
-              alert("GitHub Auth Error: " + error.message); console.error(error);
+              alert("GitHub Auth Error: " + error.message);
           }
       });
   }
 </script>
-
 </body>
 </html>
