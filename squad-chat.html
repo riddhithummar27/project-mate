@@ -1266,37 +1266,37 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.className = "channel-btn w-full text-left px-4 py-2.5 rounded-xl bg-primary/20 text-primary font-bold transition-all";
     }
 
-    document.getElementById('chatHeaderTitle').innerHTML = <span class="material-symbols-outlined text-[18px] text-primary">tag</span>;
+    document.getElementById('chatHeaderTitle').innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary">tag</span>' + data.title;
     document.getElementById('chatHeaderDesc').innerText = data.desc;
-    document.getElementById('chatInput').placeholder = Message #...;
+    document.getElementById('chatInput').placeholder = 'Message #' + data.title + '...';
 
     const chatMessages = document.getElementById('chatMessages');
     chatMessages.innerHTML = '';
     data.messages.forEach(msg => {
       if(msg.me) {
         chatMessages.innerHTML += 
-        <div class="flex gap-4 flex-row-reverse">
-          <div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display"></div>
-          <div class="flex flex-col items-end">
-            <div class="flex items-baseline gap-2 flex-row-reverse">
-              <span class="font-bold text-on-surface user-name-display"></span>
-              <span class="text-[10px] text-on-surface-variant"></span>
-            </div>
-            <p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]"></p>
-          </div>
-        </div>;
+        '<div class="flex gap-4 flex-row-reverse">' +
+          '<div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">' + msg.initial + '</div>' +
+          '<div class="flex flex-col items-end">' +
+            '<div class="flex items-baseline gap-2 flex-row-reverse">' +
+              '<span class="font-bold text-on-surface user-name-display">' + msg.name + '</span>' +
+              '<span class="text-[10px] text-on-surface-variant">' + msg.time + '</span>' +
+            '</div>' +
+            '<p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]">' + msg.text + '</p>' +
+          '</div>' +
+        '</div>';
       } else {
         chatMessages.innerHTML += 
-        <div class="flex gap-4">
-          <div class="w-10 h-10 shrink-0 rounded-full bg- flex items-center justify-center text-white font-bold"></div>
-          <div>
-            <div class="flex items-baseline gap-2">
-              <span class="font-bold text-on-surface"></span>
-              <span class="text-[10px] text-on-surface-variant"></span>
-            </div>
-            <p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block"></p>
-          </div>
-        </div>;
+        '<div class="flex gap-4">' +
+          '<div class="w-10 h-10 shrink-0 rounded-full bg-' + msg.color + ' flex items-center justify-center text-white font-bold">' + msg.initial + '</div>' +
+          '<div>' +
+            '<div class="flex items-baseline gap-2">' +
+              '<span class="font-bold text-on-surface">' + msg.name + '</span>' +
+              '<span class="text-[10px] text-on-surface-variant">' + msg.time + '</span>' +
+            '</div>' +
+            '<p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block">' + msg.text + '</p>' +
+          '</div>' +
+        '</div>';
       }
     });
   };
@@ -1312,16 +1312,16 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const chatMessages = document.getElementById('chatMessages');
         chatMessages.innerHTML += 
-          <div class="flex gap-4 flex-row-reverse animate-pulse">
-            <div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">R</div>
-            <div class="flex flex-col items-end">
-              <div class="flex items-baseline gap-2 flex-row-reverse">
-                <span class="font-bold text-on-surface user-name-display">Riddhi</span>
-                <span class="text-[10px] text-on-surface-variant">Just now</span>
-              </div>
-              <p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]"></p>
-            </div>
-          </div>;
+          '<div class="flex gap-4 flex-row-reverse animate-pulse">' +
+            '<div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">R</div>' +
+            '<div class="flex flex-col items-end">' +
+              '<div class="flex items-baseline gap-2 flex-row-reverse">' +
+                '<span class="font-bold text-on-surface user-name-display">Riddhi</span>' +
+                '<span class="text-[10px] text-on-surface-variant">Just now</span>' +
+              '</div>' +
+              '<p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]">' + input.value + '</p>' +
+            '</div>' +
+          '</div>';
           
         input.value = '';
         chatMessages.scrollTop = chatMessages.scrollHeight;
