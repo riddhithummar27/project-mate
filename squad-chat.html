@@ -577,10 +577,10 @@ tailwind.config = {
         <div>
           <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3 px-2">Project Channels</h3>
           <div class="flex flex-col gap-1">
-            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl bg-primary/20 text-primary font-bold transition-all" data-channel="general"># general</button>
-            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all" data-channel="design_doubts"># design-doubts</button>
-            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all" data-channel="backend_bugs"># backend-bugs</button>
-            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all" data-channel="presentation"># presentation</button>
+            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl bg-primary/20 text-primary font-bold transition-all" data-channel="general" onclick="window.switchChannel('general', this)"># general</button>
+            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all" data-channel="design_doubts" onclick="window.switchChannel('design_doubts', this)"># design-doubts</button>
+            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all" data-channel="backend_bugs" onclick="window.switchChannel('backend_bugs', this)"># backend-bugs</button>
+            <button class="channel-btn w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all" data-channel="presentation" onclick="window.switchChannel('presentation', this)"># presentation</button>
           </div>
         </div>
 
