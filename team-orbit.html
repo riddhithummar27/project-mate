@@ -493,6 +493,37 @@ tailwind.config = {
   });
 
 </script>
+
+<style id="light-theme-vars">
+  html.light-mode {
+    --c-surface: 250 248 255;
+    --c-background: 250 248 255;
+    --c-surface-container-highest: 235 230 245;
+    --c-surface-container-high: 240 235 250;
+    --c-surface-container: 245 242 255;
+    --c-surface-container-low: 248 245 255;
+    --c-surface-container-lowest: 255 255 255;
+    --c-on-surface: 20 15 30;
+    --c-on-surface-variant: 80 75 90;
+    --c-on-background: 20 15 30;
+    --c-primary: 100 50 220;
+    --c-primary-container: 220 200 255;
+    --c-on-primary-container: 40 10 100;
+  }
+  html.light-mode body {
+    color: rgb(20, 15, 30);
+  }
+  html.light-mode .text-on-surface {
+    color: rgb(20, 15, 30);
+  }
+  html.light-mode .text-on-surface-variant {
+    color: rgb(80, 75, 90);
+  }
+  html.light-mode .border-white\/10, html.light-mode .border-white\/5 {
+    border-color: rgba(0,0,0,0.1);
+  }
+</style>
+
 </head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen relative overflow-x-hidden">
 
 <!-- Interactive Canvas for Stardust & Glowing Particle Cursor Sparks -->
@@ -1748,6 +1779,28 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   });
 
+</script>
+
+
+<script id="theme-logic">
+  document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn = document.getElementById('navThemeToggle');
+    if(themeBtn) {
+      themeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        document.documentElement.classList.toggle('light-mode');
+        const icon = themeBtn.querySelector('span');
+        if(document.documentElement.classList.contains('light-mode')) {
+          icon.textContent = 'dark_mode';
+          if(window.showToast) window.showToast('Switched to Light Mode!');
+        } else {
+          icon.textContent = 'light_mode';
+          if(window.showToast) window.showToast('Switched to Dark Mode!');
+        }
+      });
+    }
+  });
 </script>
 
 </body>
