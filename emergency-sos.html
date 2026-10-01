@@ -497,7 +497,7 @@ tailwind.config = {
     <div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">
       <span class="material-symbols-outlined text-on-primary text-[16px]">person</span>
     </div>
-    <span class="font-label-sm text-on-primary font-bold tracking-wide">Riddhi</span>
+    <span class="font-label-sm text-on-primary font-bold tracking-wide user-name-display">Riddhi</span>
   </a>
 </div></div></header><main class="w-full pt-20 pb-32 bg-surface"><div class="flex flex-col w-full px-gutter-mobile lg:px-margin">
 
@@ -1963,5 +1963,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+
+<script type="module">
+  import { auth, db } from '/src/firebase.js';
+  import { onAuthStateChanged } from 'firebase/auth';
+  import { doc, getDoc } from 'firebase/firestore';
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = '/login.html';
+    } else {
+      // Fetch user data from firestore to update header
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if(userDoc.exists()) {
+         const userData = userDoc.data();
+         const nameEls = document.querySelectorAll('.user-name-display');
+         nameEls.forEach(el => el.textContent = userData.name);
+      }
+    }
+  });
+</script>
+
 </body>
 </html>
