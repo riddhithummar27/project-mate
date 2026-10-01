@@ -1706,89 +1706,28 @@ tailwind.config = {
         // Gradient under the active continuous wave
 
         const grad = wCtx.createLinearGradient(0, 0, 0, h);
-
         grad.addColorStop(0, 'rgba(160, 120, 255, 0.35)');
-
         grad.addColorStop(1, 'rgba(160, 120, 255, 0)');
-
-
-
+        
         wCtx.beginPath();
-
-        wCtx.moveTo(0, h);
-
-
-
-        const points = 60;
-
-        for (let i = 0; i <= points; i++) {
-
-          const x = (i / points) * w;
-
-          // Compound sinusoidal waves simulating seismic commits activity
-
-          const y = (h * 0.55) + 
-
-                    Math.sin(i * 0.35 + waveOffset) * 22 + 
-
-                    Math.cos(i * 0.18 - waveOffset * 0.8) * 14 +
-
-                    Math.sin(i * 0.8 + waveOffset * 1.5) * 8;
-
-          if (i === 0) wCtx.lineTo(x, y);
-
-          else wCtx.lineTo(x, y);
-
+        wCtx.moveTo(0, h / 2);
+        for(let x = 0; x < w; x++) {
+            // Complex waveform (fundamental + harmonic)
+            const freq = 0.005;
+            const amp = 30;
+            const y = (h / 2) + Math.sin(x * freq + waveOffset) * amp + Math.sin(x * freq * 2.5 + waveOffset * 1.5) * (amp * 0.4);
+            wCtx.lineTo(x, y);
         }
-
-
-
-        wCtx.lineTo(w, h);
-
-        wCtx.closePath();
-
-        wCtx.fillStyle = grad;
-
-        wCtx.fill();
-
-
-
-        // Wave stroke with luminous neon glow
-
-        wCtx.beginPath();
-
-        for (let i = 0; i <= points; i++) {
-
-          const x = (i / points) * w;
-
-          const y = (h * 0.55) + 
-
-                    Math.sin(i * 0.35 + waveOffset) * 22 + 
-
-                    Math.cos(i * 0.18 - waveOffset * 0.8) * 14 +
-
-                    Math.sin(i * 0.8 + waveOffset * 1.5) * 8;
-
-          if (i === 0) wCtx.moveTo(x, y);
-
-          else wCtx.lineTo(x, y);
-
-        }
-
-        wCtx.strokeStyle = '#d0bcff';
-
-        wCtx.lineWidth = 2.5;
-
-        wCtx.shadowColor = '#a078ff';
-
-        wCtx.shadowBlur = 10;
-
+        wCtx.lineWidth = 3;
+        wCtx.strokeStyle = 'rgba(208, 188, 255, 0.9)'; // Neon primary
         wCtx.stroke();
-
-        wCtx.shadowBlur = 0; // reset
-
-
-
+        
+        // Fill area under the wave
+        wCtx.lineTo(w, h);
+        wCtx.lineTo(0, h);
+        wCtx.fillStyle = grad;
+        wCtx.fill();
+        
         requestAnimationFrame(renderWaveform);
 
       }
