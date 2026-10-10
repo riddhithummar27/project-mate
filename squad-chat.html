@@ -230,48 +230,7 @@
 
 }
 
-</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
-  // Start Project Modal Logic
-  const openProjectBtn = document.getElementById('openStartProjectBtn');
-  const projectModal = document.getElementById('startProjectModal');
-  const projectModalInner = document.getElementById('startProjectModalInner');
-  const closeProjectModal = document.getElementById('closeProjectModal');
-  const startProjectForm = document.getElementById('startProjectForm');
-
-  if(openProjectBtn && projectModal) {
-      openProjectBtn.addEventListener('click', () => {
-          projectModal.classList.remove('hidden');
-          setTimeout(() => {
-              projectModalInner.classList.remove('scale-95', 'opacity-0');
-              projectModalInner.classList.add('scale-100', 'opacity-100');
-          }, 10);
-      });
-
-      closeProjectModal.addEventListener('click', () => {
-          projectModalInner.classList.remove('scale-100', 'opacity-100');
-          projectModalInner.classList.add('scale-95', 'opacity-0');
-          setTimeout(() => projectModal.classList.add('hidden'), 200);
-      });
-
-      startProjectForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const name = document.getElementById('newProjectName').value;
-          const desc = document.getElementById('newProjectDesc').value;
-          try {
-              const { createProject } = await import('/src/firebase.js');
-              await createProject({ name, description: desc });
-              alert("Project created successfully!");
-              window.location.reload();
-          } catch (error) {
-              console.error(error);
-              alert("Failed to create project: " + error.message);
-          }
-      });
-  }
-
-
-
-</script><style>
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><style>
 :root {
   --c-on-secondary-container: 255 159 145;
   --c-inverse-on-surface: 51 46 59;
@@ -557,19 +516,35 @@ tailwind.config = {
         <div>
           <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3 px-2">Direct Messages</h3>
           <div class="flex flex-col gap-1">
-            <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface hover:bg-surface-container-high transition-all">
-              <div class="relative">
-                <div class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center text-white font-bold text-sm">A</div>
-                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-[#141218]"></div>
+            <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-on-surface hover:bg-surface-container-high transition-all group">
+              <div class="relative shrink-0">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Anushka" class="w-9 h-9 rounded-full object-cover border border-white/10 group-hover:scale-105 transition-transform">
+                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#141218] shadow-[0_0_8px_rgba(52,211,153,0.8)]"></div>
               </div>
-              <span>Anushka</span>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold">Anushka</span>
+                <span class="text-[10px] text-emerald-400">Online</span>
+              </div>
             </button>
-            <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-on-surface hover:bg-surface-container-high transition-all">
-              <div class="relative">
-                <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-sm">O</div>
-                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-yellow-500 rounded-full border-2 border-[#141218]"></div>
+            <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-on-surface hover:bg-surface-container-high transition-all group">
+              <div class="relative shrink-0">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Om" class="w-9 h-9 rounded-full object-cover border border-white/10 group-hover:scale-105 transition-transform">
+                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-amber-400 rounded-full border-2 border-[#141218] shadow-[0_0_8px_rgba(251,191,36,0.8)]"></div>
               </div>
-              <span>Om</span>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold">Om</span>
+                <span class="text-[10px] text-amber-400">Away</span>
+              </div>
+            </button>
+            <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-on-surface hover:bg-surface-container-high transition-all group">
+              <div class="relative shrink-0">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80" alt="Harshil" class="w-9 h-9 rounded-full object-cover border border-white/10 group-hover:scale-105 transition-transform">
+                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-slate-500 rounded-full border-2 border-[#141218]"></div>
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold">Harshil</span>
+                <span class="text-[10px] text-outline">Offline</span>
+              </div>
             </button>
           </div>
         </div>
@@ -589,37 +564,60 @@ tailwind.config = {
         <!-- Messages Area -->
         <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6" id="chatMessages">
           
-          <div class="flex gap-4">
-            <div class="w-10 h-10 shrink-0 rounded-full bg-tertiary flex items-center justify-center text-white font-bold">A</div>
-            <div>
+          <!-- Anushka Message -->
+          <div class="flex gap-4 group">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&auto=format&fit=crop&q=80" alt="Anushka" class="w-10 h-10 shrink-0 rounded-full object-cover border border-white/10 ring-2 ring-tertiary/40">
+            <div class="max-w-2xl">
               <div class="flex items-baseline gap-2">
-                <span class="font-bold text-on-surface">Anushka</span>
+                <span class="font-bold text-on-surface text-sm">Anushka</span>
                 <span class="text-[10px] text-on-surface-variant">10:42 AM</span>
+                <span class="px-2 py-0.2 rounded-full bg-tertiary/20 text-tertiary text-[10px] font-semibold">Designer</span>
               </div>
-              <p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block">Hey team! I have a doubt about the Firebase connection. Does anyone know if we are using Realtime DB or Firestore?</p>
+              <p class="text-on-surface mt-1.5 bg-surface-container-high px-4 py-2.5 rounded-2xl rounded-tl-sm inline-block text-sm leading-relaxed">Hey team! I have a doubt about the Firebase connection. Does anyone know if we are using Realtime DB or Firestore?</p>
             </div>
           </div>
 
-          <div class="flex gap-4">
-            <div class="w-10 h-10 shrink-0 rounded-full bg-secondary flex items-center justify-center text-white font-bold">O</div>
-            <div>
+          <!-- Om Message with Image Preview -->
+          <div class="flex gap-4 group">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80" alt="Om" class="w-10 h-10 shrink-0 rounded-full object-cover border border-white/10 ring-2 ring-secondary/40">
+            <div class="max-w-2xl">
               <div class="flex items-baseline gap-2">
-                <span class="font-bold text-on-surface">Om</span>
+                <span class="font-bold text-on-surface text-sm">Om</span>
                 <span class="text-[10px] text-on-surface-variant">10:45 AM</span>
+                <span class="px-2 py-0.2 rounded-full bg-secondary/20 text-secondary text-[10px] font-semibold">Backend</span>
               </div>
-              <p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block">We are using Firestore for this! Riddhi just pushed the config earlier today.</p>
+              <p class="text-on-surface mt-1.5 bg-surface-container-high px-4 py-2.5 rounded-2xl rounded-tl-sm inline-block text-sm leading-relaxed">We are using Firestore for this! Riddhi just pushed the database config schema earlier today.</p>
+              
+              <!-- Shared Image / Architecture Preview Card -->
+              <div class="mt-3 rounded-2xl overflow-hidden border border-white/10 max-w-md bg-surface-container shadow-xl hover:border-primary/40 transition-all cursor-pointer group/card" onclick="window.open('https://firebase.google.com/docs/firestore', '_blank')">
+                <div class="relative overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80" alt="Firestore Schema" class="w-full h-40 object-cover group-hover/card:scale-105 transition-transform duration-300">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                  <span class="absolute bottom-2 left-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> active_schema.png
+                  </span>
+                </div>
+                <div class="p-3 flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="text-xs font-semibold text-on-surface">Firestore Collections & Security Rules</span>
+                    <span class="text-[11px] text-on-surface-variant">Click to view cloud database documentation</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-primary group-hover/card:translate-x-0.5 transition-transform">open_in_new</span>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- Current User Message (Riddhi) -->
-          <div class="flex gap-4 flex-row-reverse">
-            <div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">R</div>
-            <div class="flex flex-col items-end">
+          <div class="flex gap-4 flex-row-reverse group">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80" alt="Riddhi" class="w-10 h-10 shrink-0 rounded-full object-cover border border-white/10 ring-2 ring-primary/60">
+            <div class="flex flex-col items-end max-w-2xl">
               <div class="flex items-baseline gap-2 flex-row-reverse">
-                <span class="font-bold text-on-surface user-name-display">Riddhi</span>
+                <span class="font-bold text-on-surface text-sm user-name-display">Riddhi</span>
                 <span class="text-[10px] text-on-surface-variant">10:48 AM</span>
+                <span class="px-2 py-0.2 rounded-full bg-primary/20 text-primary text-[10px] font-semibold">Lead</span>
               </div>
-              <p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]">Yep! Firestore is live. Let me know if you need help with the database queries.</p>
+              <p class="text-white mt-1.5 bg-primary px-4 py-2.5 rounded-2xl rounded-tr-sm inline-block text-sm leading-relaxed shadow-[0_4px_16px_rgba(208,188,255,0.25)]">Yep! Firestore is completely live with automatic auth guards. Let me know if you need help with the collections.</p>
             </div>
           </div>
 
@@ -945,7 +943,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <!-- Toast Notification System -->
-<div id="toastContainer" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2"></div>
+<div id="toastContainer" class="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 <style>
   .toast {
       background-color: rgba(20, 18, 24, 0.95);
@@ -960,6 +958,7 @@ document.addEventListener('DOMContentLoaded', () => {
       transform: translateY(100%);
       opacity: 0;
       transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: auto;
   }
   .toast.show {
       transform: translateY(0);
@@ -967,229 +966,226 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 </style>
 
-
 <script>
   window.showToast = function(msg) {
       const container = document.getElementById('toastContainer');
+      if(!container) return;
       const toast = document.createElement('div');
       toast.className = 'toast flex items-center gap-2 text-primary';
-      toast.innerHTML = <span class="material-symbols-outlined text-[18px]">info</span> ;
+      toast.innerHTML = '<span class="material-symbols-outlined text-[18px]">info</span><span>' + msg + '</span>';
       container.appendChild(toast);
-      
-      // Animate in
       setTimeout(() => toast.classList.add('show'), 10);
-      
-      // Animate out and remove
       setTimeout(() => {
           toast.classList.remove('show');
           setTimeout(() => toast.remove(), 300);
       }, 3000);
   };
-
-  document.addEventListener('DOMContentLoaded', () => {
-      // Launch Your Squad Button -> Goes to Command Hub
-      const launchBtn = document.querySelector('button.btn-3d');
-      if (launchBtn && launchBtn.textContent.includes('Launch Your Squad')) {
-          launchBtn.addEventListener('click', () => window.location.href = 'command-hub.html');
-      }
-
-      // Team Member Cards -> Goes to Team Orbit
-      const tiltCards = document.querySelectorAll('.tilt-card');
-      tiltCards.forEach(card => {
-          card.addEventListener('click', () => window.location.href = 'team-orbit.html');
-      });
-
-      // Tasks Cards -> Goes to Task Constellation
-      // Task cards usually have the bg-surface-container border etc. Let's target the inner grid items.
-      const taskBoxes = document.querySelectorAll('.grid-cols-2 .bg-surface-container, .grid-cols-1 .bg-surface-container');
-      taskBoxes.forEach(box => {
-          // If it's a specific task or chaos card
-          box.style.cursor = 'pointer';
-          box.addEventListener('click', (e) => {
-              if (e.target.closest('button')) return; // Ignore if they clicked a button inside
-              window.location.href = 'task-constellation.html';
-          });
-      });
-
-      </script>
-
-
-<script id="theme-logic">
-  document.addEventListener('DOMContentLoaded', () => {
-    const themeBtn = document.getElementById('navThemeToggle');
-    if(themeBtn) {
-      themeBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        document.documentElement.classList.toggle('light-mode');
-        const icon = themeBtn.querySelector('span');
-        if(document.documentElement.classList.contains('light-mode')) {
-          icon.textContent = 'dark_mode';
-          if(window.showToast) window.showToast('Switched to Light Mode!');
-        } else {
-          icon.textContent = 'light_mode';
-          if(window.showToast) window.showToast('Switched to Dark Mode!');
-        }
-      });
-    }
-  });
 </script>
-
-
-<script>
-  const chatData = {
-    general: {
-      title: "general",
-      desc: "Central hub for project discussions and doubts",
-      messages: [
-        { initial: "A", name: "Anushka", time: "10:42 AM", text: "Hey team! I have a doubt about the Firebase connection. Does anyone know if we are using Realtime DB or Firestore?", color: "tertiary" },
-        { initial: "O", name: "Om", time: "10:45 AM", text: "We are using Firestore for this! Riddhi just pushed the config earlier today.", color: "secondary" },
-        { initial: "R", name: "Riddhi", time: "10:48 AM", text: "Yep! Firestore is live. Let me know if you need help with the database queries.", color: "primary", me: true }
-      ]
-    },
-    design_doubts: {
-      title: "design-doubts",
-      desc: "UI/UX, Figma links, and theme discussions",
-      messages: [
-        { initial: "R", name: "Riddhi", time: "09:12 AM", text: "I just pushed the new Light Mode toggle! What do you guys think of the surface colors?", color: "primary", me: true },
-        { initial: "A", name: "Anushka", time: "09:20 AM", text: "It looks super clean! The glassmorphism effect pops really well on the white background.", color: "tertiary" }
-      ]
-    },
-    backend_bugs: {
-      title: "backend-bugs",
-      desc: "Server, database, and auth troubleshooting",
-      messages: [
-        { initial: "H", name: "Harshil", time: "Yesterday", text: "Is anyone else getting a 'Missing Permissions' error on the /users collection?", color: "error" },
-        { initial: "O", name: "Om", time: "Yesterday", text: "Ah my bad, I forgot to switch the Firestore rules to Test Mode. Just fixed it!", color: "secondary" },
-        { initial: "R", name: "Riddhi", time: "Yesterday", text: "Awesome, the login redirect is working perfectly now.", color: "primary", me: true }
-      ]
-    },
-    presentation: {
-      title: "presentation",
-      desc: "Final review and slide deck prep",
-      messages: [
-        { initial: "A", name: "Anushka", time: "11:00 AM", text: "Who is doing the demo for the GitHub Integration feature?", color: "tertiary" },
-        { initial: "R", name: "Riddhi", time: "11:05 AM", text: "I can take that! I'll show how the green squares and Activity feed update in real-time.", color: "primary", me: true }
-      ]
-    }
-  };
-
-  const channelBtns = document.querySelectorAll('.channel-btn');
-  const chatMessages = document.getElementById('chatMessages');
-  const chatHeaderTitle = document.getElementById('chatHeaderTitle');
-  const chatHeaderDesc = document.getElementById('chatHeaderDesc');
-  const chatInput = document.getElementById('chatInput');
-
-  channelBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Update Active State
-      channelBtns.forEach(b => {
-        b.className = "channel-btn w-full text-left px-4 py-2.5 rounded-xl text-on-surface hover:bg-surface-container-high transition-all";
-      });
-      btn.className = "channel-btn w-full text-left px-4 py-2.5 rounded-xl bg-primary/20 text-primary font-bold transition-all";
-
-      // Fetch Data
-      const channelId = btn.dataset.channel;
-      const data = chatData[channelId];
-      
-      // Update Header
-      chatHeaderTitle.innerHTML = <span class="material-symbols-outlined text-[18px] text-primary">tag</span>;
-      chatHeaderDesc.innerText = data.desc;
-      chatInput.placeholder = Message #...;
-
-      // Update Messages
-      chatMessages.innerHTML = '';
-      data.messages.forEach(msg => {
-        if(msg.me) {
-          chatMessages.innerHTML += 
-          <div class="flex gap-4 flex-row-reverse">
-            <div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display"></div>
-            <div class="flex flex-col items-end">
-              <div class="flex items-baseline gap-2 flex-row-reverse">
-                <span class="font-bold text-on-surface user-name-display"></span>
-                <span class="text-[10px] text-on-surface-variant"></span>
-              </div>
-              <p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]"></p>
-            </div>
-          </div>;
-        } else {
-          chatMessages.innerHTML += 
-          <div class="flex gap-4">
-            <div class="w-10 h-10 shrink-0 rounded-full bg- flex items-center justify-center text-white font-bold"></div>
-            <div>
-              <div class="flex items-baseline gap-2">
-                <span class="font-bold text-on-surface"></span>
-                <span class="text-[10px] text-on-surface-variant"></span>
-              </div>
-              <p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block"></p>
-            </div>
-          </div>;
-        }
-      });
-    });
-  });
-
-  // Handle fake sending message
-  const chatForm = document.getElementById('chatForm');
-  chatForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if(!chatInput.value.trim()) return;
-    
-    chatMessages.innerHTML += 
-      <div class="flex gap-4 flex-row-reverse animate-pulse">
-        <div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">R</div>
-        <div class="flex flex-col items-end">
-          <div class="flex items-baseline gap-2 flex-row-reverse">
-            <span class="font-bold text-on-surface user-name-display">Riddhi</span>
-            <span class="text-[10px] text-on-surface-variant">Just now</span>
-          </div>
-          <p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]"></p>
-        </div>
-      </div>;
-      
-    chatInput.value = '';
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  });
-</script>
-
 
 <script id="chatLogic">
+  const avatars = {
+    Anushka: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&auto=format&fit=crop&q=80",
+    Om: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80",
+    Harshil: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80",
+    Riddhi: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80"
+  };
+
   window.chatDataStore = {
     general: {
       title: "general",
       desc: "Central hub for project discussions and doubts",
       messages: [
-        { initial: "A", name: "Anushka", time: "10:42 AM", text: "Hey team! I have a doubt about the Firebase connection. Does anyone know if we are using Realtime DB or Firestore?", color: "tertiary" },
-        { initial: "O", name: "Om", time: "10:45 AM", text: "We are using Firestore for this! Riddhi just pushed the config earlier today.", color: "secondary" },
-        { initial: "R", name: "Riddhi", time: "10:48 AM", text: "Yep! Firestore is live. Let me know if you need help with the database queries.", color: "primary", me: true }
+        {
+          name: "Anushka",
+          time: "10:42 AM",
+          role: "Designer",
+          text: "Hey team! I have a doubt about the Firebase connection. Does anyone know if we are using Realtime DB or Firestore?",
+          roleColor: "tertiary"
+        },
+        {
+          name: "Om",
+          time: "10:45 AM",
+          role: "Backend",
+          text: "We are using Firestore for this! Riddhi just pushed the database config schema earlier today.",
+          roleColor: "secondary",
+          attachment: {
+            type: "image",
+            img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80",
+            title: "Firestore Collections & Security Rules",
+            subtitle: "Click to view cloud database documentation",
+            tag: "active_schema.png",
+            url: "https://firebase.google.com/docs/firestore"
+          }
+        },
+        {
+          name: "Riddhi",
+          time: "10:48 AM",
+          role: "Lead",
+          text: "Yep! Firestore is completely live with automatic auth guards. Let me know if you need help with the collections.",
+          roleColor: "primary",
+          me: true
+        }
       ]
     },
     design_doubts: {
       title: "design-doubts",
       desc: "UI/UX, Figma links, and theme discussions",
       messages: [
-        { initial: "R", name: "Riddhi", time: "09:12 AM", text: "I just pushed the new Light Mode toggle! What do you guys think of the surface colors?", color: "primary", me: true },
-        { initial: "A", name: "Anushka", time: "09:20 AM", text: "It looks super clean! The glassmorphism effect pops really well on the white background.", color: "tertiary" }
+        {
+          name: "Riddhi",
+          time: "09:12 AM",
+          role: "Lead",
+          text: "I just pushed the new Light Mode toggle! What do you guys think of the surface colors?",
+          roleColor: "primary",
+          me: true
+        },
+        {
+          name: "Anushka",
+          time: "09:20 AM",
+          role: "Designer",
+          text: "It looks super clean! The glassmorphism effect pops really well on the white background. Here is the latest Figma design system with all active components:",
+          roleColor: "tertiary",
+          attachment: {
+            type: "link",
+            title: "ProjectMate-Design-System-3D.fig",
+            subtitle: "Figma Prototype &bull; Open Canvas &rarr;",
+            icon: "palette",
+            url: "https://www.figma.com"
+          }
+        }
       ]
     },
     backend_bugs: {
       title: "backend-bugs",
       desc: "Server, database, and auth troubleshooting",
       messages: [
-        { initial: "H", name: "Harshil", time: "Yesterday", text: "Is anyone else getting a 'Missing Permissions' error on the /users collection?", color: "error" },
-        { initial: "O", name: "Om", time: "Yesterday", text: "Ah my bad, I forgot to switch the Firestore rules to Test Mode. Just fixed it!", color: "secondary" },
-        { initial: "R", name: "Riddhi", time: "Yesterday", text: "Awesome, the login redirect is working perfectly now.", color: "primary", me: true }
+        {
+          name: "Harshil",
+          time: "Yesterday",
+          role: "Fullstack",
+          text: "Is anyone else getting a 'Missing Permissions' error on the /users collection?",
+          roleColor: "secondary"
+        },
+        {
+          name: "Om",
+          time: "Yesterday",
+          role: "Backend",
+          text: "Ah my bad, I forgot to switch the Firestore rules to Test Mode. Just fixed it and pushed to GitHub!",
+          roleColor: "secondary"
+        },
+        {
+          name: "Riddhi",
+          time: "Yesterday",
+          role: "Lead",
+          text: "Awesome, the login redirect is working perfectly now.",
+          roleColor: "primary",
+          me: true
+        }
       ]
     },
     presentation: {
       title: "presentation",
       desc: "Final review and slide deck prep",
       messages: [
-        { initial: "A", name: "Anushka", time: "11:00 AM", text: "Who is doing the demo for the GitHub Integration feature?", color: "tertiary" },
-        { initial: "R", name: "Riddhi", time: "11:05 AM", text: "I can take that! I'll show how the green squares and Activity feed update in real-time.", color: "primary", me: true }
+        {
+          name: "Anushka",
+          time: "11:00 AM",
+          role: "Designer",
+          text: "Who is doing the demo for the GitHub Integration feature?",
+          roleColor: "tertiary"
+        },
+        {
+          name: "Riddhi",
+          time: "11:05 AM",
+          role: "Lead",
+          text: "I can take that! I've loaded the pitch deck right here for the final demo:",
+          roleColor: "primary",
+          me: true,
+          attachment: {
+            type: "link",
+            title: "ProjectMate_Final_Demo_Deck.pptx",
+            subtitle: "16 Slides &bull; Launch Presentation Mode &rarr;",
+            icon: "slideshow",
+            url: "presentation.html"
+          }
+        }
       ]
     }
   };
+
+  function renderMessageHTML(msg) {
+    const avatarUrl = avatars[msg.name] || avatars["Riddhi"];
+    let attachmentHTML = '';
+    
+    if (msg.attachment) {
+      if (msg.attachment.type === 'image') {
+        attachmentHTML = `
+          <div class="mt-3 rounded-2xl overflow-hidden border border-white/10 max-w-md bg-surface-container shadow-xl hover:border-primary/40 transition-all cursor-pointer group/card" onclick="window.open('${msg.attachment.url}', '_blank')">
+            <div class="relative overflow-hidden">
+              <img src="${msg.attachment.img}" alt="${msg.attachment.title}" class="w-full h-40 object-cover group-hover/card:scale-105 transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+              <span class="absolute bottom-2 left-3 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${msg.attachment.tag || 'attachment'}
+              </span>
+            </div>
+            <div class="p-3 flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="text-xs font-semibold text-on-surface">${msg.attachment.title}</span>
+                <span class="text-[11px] text-on-surface-variant">${msg.attachment.subtitle}</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-primary group-hover/card:translate-x-0.5 transition-transform">open_in_new</span>
+            </div>
+          </div>
+        `;
+      } else if (msg.attachment.type === 'link') {
+        attachmentHTML = `
+          <div class="mt-2.5 p-3.5 bg-surface-container rounded-2xl border border-white/10 flex items-center gap-3.5 hover:border-primary/50 transition-all cursor-pointer shadow-md group/card" onclick="window.open('${msg.attachment.url}', '_blank')">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/30 to-primary-container/20 flex items-center justify-center text-primary shrink-0 border border-white/10">
+              <span class="material-symbols-outlined text-[20px]">${msg.attachment.icon || 'link'}</span>
+            </div>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="text-xs font-bold text-on-surface truncate group-hover/card:text-primary transition-colors">${msg.attachment.title}</span>
+              <span class="text-[11px] text-on-surface-variant flex items-center gap-1">${msg.attachment.subtitle}</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    if (msg.me) {
+      return `
+        <div class="flex gap-4 flex-row-reverse group animate-fadeIn">
+          <img src="${avatarUrl}" alt="${msg.name}" class="w-10 h-10 shrink-0 rounded-full object-cover border border-white/10 ring-2 ring-primary/60">
+          <div class="flex flex-col items-end max-w-2xl">
+            <div class="flex items-baseline gap-2 flex-row-reverse">
+              <span class="font-bold text-on-surface text-sm user-name-display">${msg.name}</span>
+              <span class="text-[10px] text-on-surface-variant">${msg.time}</span>
+              <span class="px-2 py-0.2 rounded-full bg-primary/20 text-primary text-[10px] font-semibold">${msg.role || 'Member'}</span>
+            </div>
+            <p class="text-white mt-1.5 bg-primary px-4 py-2.5 rounded-2xl rounded-tr-sm inline-block text-sm leading-relaxed shadow-[0_4px_16px_rgba(208,188,255,0.25)]">${msg.text}</p>
+            ${attachmentHTML}
+          </div>
+        </div>
+      `;
+    } else {
+      const ringColor = msg.roleColor === 'tertiary' ? 'ring-tertiary/40' : (msg.roleColor === 'secondary' ? 'ring-secondary/40' : 'ring-primary/40');
+      const badgeBg = msg.roleColor === 'tertiary' ? 'bg-tertiary/20 text-tertiary' : (msg.roleColor === 'secondary' ? 'bg-secondary/20 text-secondary' : 'bg-primary/20 text-primary');
+      return `
+        <div class="flex gap-4 group animate-fadeIn">
+          <img src="${avatarUrl}" alt="${msg.name}" class="w-10 h-10 shrink-0 rounded-full object-cover border border-white/10 ring-2 ${ringColor}">
+          <div class="max-w-2xl">
+            <div class="flex items-baseline gap-2">
+              <span class="font-bold text-on-surface text-sm">${msg.name}</span>
+              <span class="text-[10px] text-on-surface-variant">${msg.time}</span>
+              <span class="px-2 py-0.2 rounded-full ${badgeBg} text-[10px] font-semibold">${msg.role || 'Member'}</span>
+            </div>
+            <p class="text-on-surface mt-1.5 bg-surface-container-high px-4 py-2.5 rounded-2xl rounded-tl-sm inline-block text-sm leading-relaxed">${msg.text}</p>
+            ${attachmentHTML}
+          </div>
+        </div>
+      `;
+    }
+  }
 
   window.switchChannel = function(channelId, btn) {
     const data = window.chatDataStore[channelId];
@@ -1202,67 +1198,65 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.className = "channel-btn w-full text-left px-4 py-2.5 rounded-xl bg-primary/20 text-primary font-bold transition-all";
     }
 
-    document.getElementById('chatHeaderTitle').innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary">tag</span>' + data.title;
-    document.getElementById('chatHeaderDesc').innerText = data.desc;
-    document.getElementById('chatInput').placeholder = 'Message #' + data.title + '...';
+    const titleEl = document.getElementById('chatHeaderTitle');
+    if(titleEl) titleEl.innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary">tag</span>' + data.title;
+    
+    const descEl = document.getElementById('chatHeaderDesc');
+    if(descEl) descEl.innerText = data.desc;
+    
+    const inputEl = document.getElementById('chatInput');
+    if(inputEl) inputEl.placeholder = 'Message #' + data.title + '...';
 
     const chatMessages = document.getElementById('chatMessages');
-    chatMessages.innerHTML = '';
-    data.messages.forEach(msg => {
-      if(msg.me) {
-        chatMessages.innerHTML += 
-        '<div class="flex gap-4 flex-row-reverse">' +
-          '<div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">' + msg.initial + '</div>' +
-          '<div class="flex flex-col items-end">' +
-            '<div class="flex items-baseline gap-2 flex-row-reverse">' +
-              '<span class="font-bold text-on-surface user-name-display">' + msg.name + '</span>' +
-              '<span class="text-[10px] text-on-surface-variant">' + msg.time + '</span>' +
-            '</div>' +
-            '<p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]">' + msg.text + '</p>' +
-          '</div>' +
-        '</div>';
-      } else {
-        chatMessages.innerHTML += 
-        '<div class="flex gap-4">' +
-          '<div class="w-10 h-10 shrink-0 rounded-full bg-' + msg.color + ' flex items-center justify-center text-white font-bold">' + msg.initial + '</div>' +
-          '<div>' +
-            '<div class="flex items-baseline gap-2">' +
-              '<span class="font-bold text-on-surface">' + msg.name + '</span>' +
-              '<span class="text-[10px] text-on-surface-variant">' + msg.time + '</span>' +
-            '</div>' +
-            '<p class="text-on-surface mt-1 bg-surface-container-high px-4 py-2 rounded-2xl rounded-tl-sm inline-block">' + msg.text + '</p>' +
-          '</div>' +
-        '</div>';
-      }
-    });
+    if(chatMessages) {
+      chatMessages.innerHTML = '';
+      data.messages.forEach(msg => {
+        chatMessages.innerHTML += renderMessageHTML(msg);
+      });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
   };
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Chat Message Submit Handler
     const form = document.getElementById('chatForm');
     if(form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        e.stopPropagation();
         const input = document.getElementById('chatInput');
-        if(!input.value.trim()) return;
+        if(!input || !input.value.trim()) return;
         
+        const messageText = input.value.trim();
         const chatMessages = document.getElementById('chatMessages');
-        chatMessages.innerHTML += 
-          '<div class="flex gap-4 flex-row-reverse animate-pulse">' +
-            '<div class="w-10 h-10 shrink-0 rounded-full bg-primary flex items-center justify-center text-white font-bold user-name-display">R</div>' +
-            '<div class="flex flex-col items-end">' +
-              '<div class="flex items-baseline gap-2 flex-row-reverse">' +
-                '<span class="font-bold text-on-surface user-name-display">Riddhi</span>' +
-                '<span class="text-[10px] text-on-surface-variant">Just now</span>' +
-              '</div>' +
-              '<p class="text-white mt-1 bg-primary px-4 py-2 rounded-2xl rounded-tr-sm inline-block shadow-[0_0_12px_rgba(208,188,255,0.3)]">' + input.value + '</p>' +
-            '</div>' +
-          '</div>';
-          
+        if(chatMessages) {
+          const newMsg = {
+            name: "Riddhi",
+            time: "Just now",
+            role: "Lead",
+            text: messageText,
+            me: true
+          };
+          chatMessages.innerHTML += renderMessageHTML(newMsg);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
         input.value = '';
-        chatMessages.scrollTop = chatMessages.scrollHeight;
       });
     }
+
+    // Direct Messages Click Handler
+    document.querySelectorAll('.bg-surface-container\/50 .flex-col button:has(img)').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.querySelector('.font-semibold')?.textContent || 'Direct Message';
+        const titleEl = document.getElementById('chatHeaderTitle');
+        if(titleEl) titleEl.innerHTML = '<span class="material-symbols-outlined text-[18px] text-emerald-400">chat</span>' + name;
+        const descEl = document.getElementById('chatHeaderDesc');
+        if(descEl) descEl.innerText = 'Direct conversation with ' + name;
+        const inputEl = document.getElementById('chatInput');
+        if(inputEl) inputEl.placeholder = 'Message ' + name + '...';
+        if(window.showToast) window.showToast('Opened conversation with ' + name);
+      });
+    });
   });
 </script>
 
