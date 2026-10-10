@@ -1927,24 +1927,24 @@ document.addEventListener('DOMContentLoaded', async () => {
             const url = commitObj.html_url;
             const sha = commitObj.sha.substring(0, 7);
             
-            container.innerHTML += 
-                <a href="" target="_blank" class="tactile-btn flex flex-col gap-2 p-4 bg-surface-container/40 border border-white/10 rounded-2xl hover:bg-surface-container-high transition-colors cursor-pointer group">
+            container.innerHTML += `
+                <a href="${url}" target="_blank" class="tactile-btn flex flex-col gap-2 p-4 bg-surface-container/40 border border-white/10 rounded-2xl hover:bg-surface-container-high transition-colors cursor-pointer group">
                     <div class="flex items-center justify-between">
-                        <span class="font-label-md text-primary bg-primary/10 px-2 py-0.5 rounded text-xs uppercase tracking-wider font-mono"></span>
-                        <span class="font-label-sm text-on-surface-variant opacity-70"></span>
+                        <span class="font-label-md text-primary bg-primary/10 px-2 py-0.5 rounded text-xs uppercase tracking-wider font-mono">${sha}</span>
+                        <span class="font-label-sm text-on-surface-variant opacity-70">${date}</span>
                     </div>
-                    <p class="font-headline-sm text-sm font-bold text-on-surface group-hover:text-primary transition-colors"></p>
+                    <p class="font-headline-sm text-sm font-bold text-on-surface group-hover:text-primary transition-colors">${msg}</p>
                     <div class="flex items-center gap-2 mt-1">
                         <span class="material-symbols-outlined text-[14px] text-on-surface-variant">person</span>
-                        <span class="font-label-sm text-on-surface-variant"></span>
+                        <span class="font-label-sm text-on-surface-variant">${author}</span>
                     </div>
                 </a>
-            ;
+            `;
         });
         
     } catch (err) {
         console.error(err);
-        container.innerHTML = <div class="p-4 bg-error-container/20 border border-error/50 rounded-2xl text-error text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined">warning</span> Failed to load live commits. Check API limits.</div>;
+        container.innerHTML = '<div class="p-4 bg-error-container/20 border border-error/50 rounded-2xl text-error text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined">warning</span> Failed to load live commits. Check API limits.</div>';
     }
 });
 </script>
